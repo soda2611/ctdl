@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTDL Visualizer — Trực quan hóa code C++</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --panel-2: #1f2630;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --yellow: #d29922;
+      --red: #f85149;
+      --purple: #bc8cff;
+      --mono: "Cascadia Code", "Fira Code", Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      height: 52px;
+      padding: 0 18px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    header h1 { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    header .badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 99px;
+      background: rgba(88,166,255,0.15); color: var(--accent); border: 1px solid rgba(88,166,255,0.3);
+    }
+    header a { color: var(--muted); text-decoration: none; font-size: 13px; }
+    header a:hover { color: var(--text); }
+
+    .layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      overflow: hidden;
+    }
+    aside {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 12px 8px;
+    }
+    .group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 10px 10px 4px;
+    }
+    .file-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: var(--mono);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .file-btn:hover { background: var(--panel-2); }
+    .file-btn.active { background: rgba(88,166,255,0.16); color: var(--accent); font-weight: 600; }
+    .file-btn .inc-tag {
+      font-size: 10px; color: var(--purple); background: rgba(188,140,255,0.12);
+      padding: 1px 5px; border-radius: 4px;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      overflow: hidden;
+    }
+    .viz-pane {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .toolbar {
+      padding: 10px 14px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .toolbar input[type="text"], .toolbar input[type="number"] {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: var(--mono);
+      width: 110px;
+    }
+    .toolbar input.wide { width: 190px; }
+    button.btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button.btn:hover { border-color: var(--accent); color: var(--accent); }
+    button.btn.primary { background: var(--accent); color: #0d1117; border-color: var(--accent); font-weight: 600; }
+    button.btn.primary:hover { opacity: 0.9; color: #0d1117; }
+    button.btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+    .canvas-area {
+      flex: 1;
+      padding: 20px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      position: relative;
+    }
+    .status-bar {
+      padding: 9px 14px;
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-family: var(--mono);
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .status-bar strong { color: var(--text); }
+
+    /* Sort bars */
+    .bars-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      height: 240px;
+      width: 100%;
+      padding: 10px;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      max-width: 48px;
+    }
+    .bar {
+      width: 100%;
+      background: var(--accent);
+      border-radius: 6px 6px 0 0;
+      transition: height 0.2s, background 0.2s;
+      min-height: 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0d1117;
+    }
+    .bar.compare { background: var(--yellow); }
+    .bar.swap { background: var(--red); color: #fff; }
+    .bar.sorted { background: var(--green); }
+    .bar.pivot { background: var(--purple); }
+    .bar-idx { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+
+    /* Array boxes (Search & ListArray) */
+    .boxes-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+    }
+    .cell-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .cell {
+      min-width: 52px;
+      height: 52px;
+      padding: 0 10px;
+      border: 2px solid var(--border);
+      background: var(--panel-2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .cell.active { border-color: var(--yellow); background: rgba(210,153,34,0.2); color: var(--yellow); }
+    .cell.found { border-color: var(--green); background: rgba(63,185,80,0.22); color: var(--green); }
+    .cell.dim { opacity: 0.32; }
+    .cell.empty { border-style: dashed; color: var(--muted); font-weight: 400; }
+    .cell-tag { font-size: 11px; font-family: var(--mono); color: var(--muted); }
+    .cell-tag.hi { color: var(--accent); font-weight: 700; }
+
+    /* Linked List nodes */
+    .ll-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .ll-ptr {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(188,140,255,0.16);
+      color: var(--purple);
+      border: 1px solid rgba(188,140,255,0.35);
+    }
+    .ll-node {
+      display: flex;
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--panel-2);
+      font-family: var(--mono);
+    }
+    .ll-node.found { border-color: var(--green); box-shadow: 0 0 0 2px rgba(63,185,80,0.25); }
+    .ll-data { padding: 10px 14px; font-weight: 700; font-size: 15px; border-right: 1px solid var(--border); }
+    .ll-next { padding: 10px 8px; font-size: 11px; color: var(--muted); display: flex; align-items: center; }
+    .ll-arrow { font-family: var(--mono); color: var(--accent); font-weight: 700; font-size: 16px; }
+    .ll-null { font-family: var(--mono); color: var(--red); font-size: 13px; padding: 4px 8px; border: 1px dashed var(--red); border-radius: 6px; }
+
+    /* Stack tower */
+    .stack-wrap {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 6px;
+      min-height: 180px;
+      padding: 12px 24px;
+      border: 2px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      min-width: 150px;
+    }
+    .stack-item {
+      width: 120px;
+      padding: 8px;
+      text-align: center;
+      background: var(--panel-2);
+      border: 2px solid var(--accent);
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-weight: 700;
+    }
+    .stack-item.top { border-color: var(--green); color: var(--green); }
+
+    /* Code pane */
+    .code-pane {
+      display: flex;
+      flex-direction: column;
+      background: #0b0f14;
+      overflow: hidden;
+    }
+    .code-tabs {
+      display: flex;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0 8px;
+      gap: 4px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tabs-left { display: flex; gap: 4px; }
+    .code-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      padding: 9px 12px;
+      font-size: 12px;
+      font-family: var(--mono);
+      cursor: pointer;
+    }
+    .code-tab.active { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+    .code-tab .imported { color: var(--purple); font-size: 10px; margin-left: 4px; }
+    .code-body {
+      flex: 1;
+      overflow: auto;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre;
+      color: #d2dae2;
+      tab-size: 2;
+    }
+    .legend {
+      display: flex; gap: 14px; font-size: 12px; color: var(--muted); flex-wrap: wrap;
+    }
+    .legend span { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      aside { max-height: 170px; border-right: none; border-bottom: 1px solid var(--border); }
+      main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+      .viz-pane { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚡ CTDL Visualizer <span class="badge">C++ Repo Explorer</span></h1>
+    <a href="https://github.com/soda2611/ctdl" target="_blank">github.com/soda2611/ctdl ↗</a>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar"></aside>
+    <main>
+      <section class="viz-pane">
+        <div class="toolbar" id="toolbar"></div>
+        <div class="canvas-area" id="canvas"></div>
+        <div class="status-bar">
+          <span id="statusText">Chọn một file bên trái để bắt đầu</span>
+          <span id="metaText"></span>
+        </div>
+      </section>
+      <section class="code-pane">
+        <div class="code-tabs">
+          <div class="tabs-left" id="codeTabs"></div>
+          <a id="rawLink" href="#" target="_blank" style="font-size:11px;color:var(--muted);text-decoration:none;padding-right:6px;">Mở file ↗</a>
+        </div>
+        <pre class="code-body" id="codeBody">Đang tải code...</pre>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const FILES = [
+      { group: "listadt / array", name: "ListArray.cpp", path: "listadt/array/ListArray.cpp", type: "listarray" },
+      { group: "listadt / array", name: "ArrayStack.cpp", path: "listadt/array/ArrayStack.cpp", type: "stack" },
+      { group: "listadt / array", name: "ArrayQueue.cpp", path: "listadt/array/ArrayQueue.cpp", type: "arrayqueue" },
+
+      { group: "listadt / linkedlist", name: "LinkedList.cpp", path: "listadt/linkedlist/LinkedList.cpp", imports: ["listadt/linkedlist/Node.cpp"], type: "linkedlist" },
+      { group: "listadt / linkedlist", name: "LinkedStack.cpp", path: "listadt/linkedlist/LinkedStack.cpp", imports: ["listadt/linkedlist/Node.cpp"], type: "stack" },
+      { group: "listadt / linkedlist", name: "LinkedQueue.cpp", path: "listadt/linkedlist/LinkedQueue.cpp", imports: ["listadt/linkedlist/Node.cpp"], type: "linkedqueue" },
+
+      { group: "search", name: "linearSearch.cpp", path: "search/linearSearch.cpp", type: "search", algo: "linear" },
+      { group: "search", name: "binarySearch.cpp", path: "search/binarySearch.cpp", type: "search", algo: "binary" },
+      { group: "search", name: "binarySearchRecs.cpp", path: "search/binarySearchRecs.cpp", type: "search", algo: "binary" },
+
+      { group: "sort", name: "interchangeSort.cpp", path: "sort/interchangeSort.cpp", type: "sort", algo: "interchange" },
+      { group: "sort", name: "selectionSort.cpp", path: "sort/selectionSort.cpp", type: "sort", algo: "selection" },
+      { group: "sort", name: "insertionSort.cpp", path: "sort/insertionSort.cpp", type: "sort", algo: "insertion" },
+      { group: "sort", name: "bubbleSort.cpp", path: "sort/bubbleSort.cpp", type: "sort", algo: "bubble" },
+      { group: "sort", name: "shakerSort.cpp", path: "sort/shakerSort.cpp", type: "sort", algo: "shaker" },
+      { group: "sort", name: "shellSort.cpp", path: "sort/shellSort.cpp", type: "sort", algo: "shell" },
+      { group: "sort", name: "heapSort.cpp", path: "sort/heapSort.cpp", type: "sort", algo: "heap" },
+      { group: "sort", name: "mergeSort.cpp", path: "sort/mergeSort.cpp", type: "sort", algo: "merge" },
+      { group: "sort", name: "quickSort.cpp", path: "sort/quickSort.cpp", type: "sort", algo: "quick" },
+      { group: "sort", name: "radixSort.cpp", path: "sort/radixSort.cpp", type: "sort", algo: "radix" }
+    ];
+
+    const codeCache = {};
+    let currentFile = FILES[3]; // LinkedList.cpp default
+    let activeTab = 0;
+    let timer = null;
+
+    // Shared state for visualizers
+    let dsData = [10, 20, 30, 40];
+    let highlightVal = null;
+    let aqState = { cap: 6, arr: [100, 200, null, null, null, null], front: 0, rear: 1, count: 2 };
+    let sortSteps = [], stepIdx = 0, speed = 320;
+
+    function stopAnim() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    // Sidebar render
+    function renderSidebar() {
+      const sb = document.getElementById("sidebar");
+      sb.innerHTML = "";
+      let lastGroup = "";
+      FILES.forEach(f => {
+        if (f.group !== lastGroup) {
+          const g = document.createElement("div");
+          g.className = "group-title";
+          g.textContent = f.group;
+          sb.appendChild(g);
+          lastGroup = f.group;
+        }
+        const btn = document.createElement("button");
+        btn.className = "file-btn" + (f.path === currentFile.path ? " active" : "");
+        btn.innerHTML = `<span>${f.name}</span>${f.imports ? '<span class="inc-tag">+Node</span>' : ''}`;
+        btn.onclick = () => selectFile(f);
+        sb.appendChild(btn);
+      });
+    }
+
+    async function loadSource(path) {
+      if (codeCache[path]) return codeCache[path];
+      try {
+        const res = await fetch("./" + path);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const txt = await res.text();
+        codeCache[path] = txt;
+        return txt;
+      } catch (e) {
+        return `// Không đọc được file qua fetch (${e.message}).\n// Nếu mở trực tiếp bằng file://, hãy chạy qua GitHub Pages hoặc Live Server để xem code tự động.`;
+      }
+    }
+
+    async function renderCodePane() {
+      const tabsEl = document.getElementById("codeTabs");
+      const bodyEl = document.getElementById("codeBody");
+      const rawEl = document.getElementById("rawLink");
+
+      const sources = [{ label: currentFile.name, path: currentFile.path, imported: false }];
+      if (currentFile.imports) {
+        currentFile.imports.forEach(p => {
+          sources.push({ label: p.split("/").pop(), path: p, imported: true });
+        });
+      }
+      if (activeTab >= sources.length) activeTab = 0;
+
+      tabsEl.innerHTML = "";
+      sources.forEach((s, idx) => {
+        const b = document.createElement("button");
+        b.className = "code-tab" + (idx === activeTab ? " active" : "");
+        b.innerHTML = s.label + (s.imported ? '<span class="imported">(imported)</span>' : "");
+        b.onclick = () => { activeTab = idx; renderCodePane(); };
+        tabsEl.appendChild(b);
+      });
+
+      const target = sources[activeTab];
+      rawEl.href = `https://github.com/soda2611/ctdl/blob/main/${target.path}`;
+      bodyEl.textContent = "Đang tải " + target.path + "...";
+      bodyEl.textContent = await loadSource(target.path);
+    }
+
+    function setStatus(msg, meta = "") {
+      document.getElementById("statusText").innerHTML = msg;
+      document.getElementById("metaText").textContent = meta;
+    }
+
+    function selectFile(f) {
+      stopAnim();
+      currentFile = f;
+      activeTab = 0;
+      highlightVal = null;
+      renderSidebar();
+      renderCodePane();
+      initVisualizer();
+    }
+
+    // ================= VISUALIZERS =================
+    function initVisualizer() {
+      const tb = document.getElementById("toolbar");
+      const cv = document.getElementById("canvas");
+      tb.innerHTML = "";
+      cv.innerHTML = "";
+
+      if (currentFile.type === "listarray") setupListArray(tb, cv);
+      else if (currentFile.type === "linkedlist") setupLinkedList(tb, cv);
+      else if (currentFile.type === "stack") setupStack(tb, cv);
+      else if (currentFile.type === "arrayqueue") setupArrayQueue(tb, cv);
+      else if (currentFile.type === "linkedqueue") setupLinkedQueue(tb, cv);
+      else if (currentFile.type === "search") setupSearch(tb, cv);
+      else if (currentFile.type === "sort") setupSort(tb, cv);
+    }
+
+    // 1. ListArray
+    function setupListArray(tb) {
+      dsData = [24, 9, 36, 12];
+      tb.innerHTML = `
+        <input id="laVal" type="number" placeholder="value" value="5" />
+        <input id="laIdx" type="number" placeholder="index" value="2" style="width:75px" />
+        <button class="btn primary" onclick="laAdd()">add(v)</button>
+        <button class="btn" onclick="laInsert()">insert(v, i)</button>
+        <button class="btn danger" onclick="laRemove()">removeAt(i)</button>
+        <button class="btn" onclick="laClear()">clear()</button>
+      `;
+      drawListArray("Khởi tạo ListArray(8) với [24, 9, 36, 12]");
+    }
+    window.laAdd = () => {
+      const v = Number(document.getElementById("laVal").value);
+      if (dsData.length >= 8) return setStatus("Mang da day (capacity = 8)");
+      dsData.push(v);
+      drawListArray(`add(${v}) → thêm vào cuối`);
+    };
+    window.laInsert = () => {
+      const v = Number(document.getElementById("laVal").value);
+      const i = Number(document.getElementById("laIdx").value);
+      if (i < 0 || i > dsData.length || dsData.length >= 8) return setStatus("Sai index hoặc mảng đầy");
+      dsData.splice(i, 0, v);
+      highlightVal = i;
+      drawListArray(`insert(${v}, ${i}) → dời phải từ cuối về ${i}`);
+      highlightVal = null;
+    };
+    window.laRemove = () => {
+      const i = Number(document.getElementById("laIdx").value);
+      if (i < 0 || i >= dsData.length) return setStatus("Sai index");
+      const rm = dsData.splice(i, 1)[0];
+      drawListArray(`removeAt(${i}) → xoá ${rm}, dời trái`);
+    };
+    window.laClear = () => { dsData = []; drawListArray("clear() → size = 0"); };
+
+    function drawListArray(msg) {
+      const cv = document.getElementById("canvas");
+      let html = '<div class="boxes-row">';
+      for (let i = 0; i < 8; i++) {
+        const has = i < dsData.length;
+        const cls = !has ? "cell empty" : (highlightVal === i ? "cell found" : "cell");
+        html += `<div class="cell-wrap"><div class="${cls}">${has ? dsData[i] : "∅"}</div><div class="cell-tag">[${i}]</div></div>`;
+      }
+      html += "</div>";
+      cv.innerHTML = html;
+      setStatus(msg, `size=${dsData.length} / capacity=8`);
+    }
+
+    // 2. LinkedList
+    function setupLinkedList(tb) {
+      dsData = [10, 20, 30, 40];
+      tb.innerHTML = `
+        <input id="llVal" type="number" placeholder="data" value="50" />
+        <button class="btn primary" onclick="llAddFirst()">addFirst</button>
+        <button class="btn primary" onclick="llAddLast()">addLast</button>
+        <button class="btn" onclick="llSearch()">search</button>
+        <button class="btn" onclick="llSort()">selectionSort</button>
+        <button class="btn danger" onclick="llRmFirst()">removeFirst</button>
+        <button class="btn danger" onclick="llRmLast()">removeLast</button>
+      `;
+      drawLinkedList("Khởi tạo LinkedList: 10->20->30->40");
+    }
+    window.llAddFirst = () => { const v = Number(document.getElementById("llVal").value); dsData.unshift(v); drawLinkedList(`addFirst(${v}) → cập nhật _pHead`); };
+    window.llAddLast = () => { const v = Number(document.getElementById("llVal").value); dsData.push(v); drawLinkedList(`addLast(${v}) → nối vào cuối`); };
+    window.llRmFirst = () => { if (dsData.length) dsData.shift(); drawLinkedList("removeFirst() → xoá _pHead cũ"); };
+    window.llRmLast = () => { if (dsData.length) dsData.pop(); drawLinkedList("removeLast() → cắt node cuối"); };
+    window.llSort = () => { dsData.sort((a,b) => a - b); drawLinkedList("selectionSort() → sắp xếp tăng dần"); };
+    window.llSearch = () => {
+      const v = Number(document.getElementById("llVal").value);
+      const idx = dsData.indexOf(v);
+      highlightVal = idx;
+      drawLinkedList(idx >= 0 ? `search(${v}) → tìm thấy ở node #${idx}` : `search(${v}) → NULL (không thấy)`);
+      highlightVal = null;
+    };
+
+    function drawLinkedList(msg) {
+      const cv = document.getElementById("canvas");
+      let html = '<div class="ll-row"><div class="ll-ptr">_pHead</div><span class="ll-arrow">→</span>';
+      dsData.forEach((v, idx) => {
+        html += `<div class="ll-node ${highlightVal === idx ? 'found' : ''}"><div class="ll-data">${v}</div><div class="ll-next">next</div></div><span class="ll-arrow">→</span>`;
+      });
+      html += '<div class="ll-null">NULL</div></div>';
+      cv.innerHTML = html;
+      setStatus(msg, `_iSize = ${dsData.length}`);
+    }
+
+    // 3. Stack (ArrayStack & LinkedStack)
+    function setupStack(tb) {
+      dsData = [10, 20];
+      tb.innerHTML = `
+        <input id="stVal" type="number" value="30" />
+        <button class="btn primary" onclick="stPush()">push(v)</button>
+        <button class="btn danger" onclick="stPop()">pop()</button>
+        <button class="btn" onclick="stPeek()">peek()</button>
+      `;
+      drawStack("Stack (LIFO): vào sau ra trước");
+    }
+    window.stPush = () => {
+      const v = Number(document.getElementById("stVal").value);
+      if (currentFile.name.includes("Array") && dsData.length >= 6) return setStatus("Stack đầy (capacity=6)");
+      dsData.push(v);
+      drawStack(`push(${v}) → đặt lên đỉnh`);
+    };
+    window.stPop = () => {
+      if (!dsData.length) return setStatus("EMPTY — exit(1)");
+      const v = dsData.pop();
+      drawStack(`pop() → lấy ra ${v}`);
+    };
+    window.stPeek = () => {
+      if (!dsData.length) return setStatus("EMPTY — exit(1)");
+      drawStack(`peek() → đỉnh hiện tại là ${dsData[dsData.length - 1]}`);
+    };
+    function drawStack(msg) {
+      const cv = document.getElementById("canvas");
+      let html = '<div class="stack-wrap">';
+      if (!dsData.length) html += '<span style="color:var(--muted);font-family:var(--mono)">(empty)</span>';
+      dsData.forEach((v, idx) => {
+        const isTop = idx === dsData.length - 1;
+        html += `<div class="stack-item ${isTop ? 'top' : ''}">${v}${isTop ? ' ← TOP' : ''}</div>`;
+      });
+      html += "</div>";
+      cv.innerHTML = html;
+      setStatus(msg, `size = ${dsData.length}`);
+    }
+
+    // 4. ArrayQueue (Circular)
+    function setupArrayQueue(tb) {
+      aqState = { cap: 6, arr: [100, 200, null, null, null, null], front: 0, rear: 1, count: 2 };
+      tb.innerHTML = `
+        <input id="aqVal" type="number" value="300" />
+        <button class="btn primary" onclick="aqEnq()">enQueue(e)</button>
+        <button class="btn danger" onclick="aqDeq()">deQueue()</button>
+        <button class="btn" onclick="aqPeek()">peek()</button>
+        <button class="btn" onclick="aqClr()">clear()</button>
+      `;
+      drawArrayQueue("Circular ArrayQueue (capacity = 6)");
+    }
+    window.aqEnq = () => {
+      if (aqState.count === aqState.cap) return setStatus("Queue đầy");
+      const v = Number(document.getElementById("aqVal").value);
+      if (aqState.count === 0) aqState.front = 0;
+      aqState.rear = (aqState.rear + 1) % aqState.cap;
+      aqState.arr[aqState.rear] = v;
+      aqState.count++;
+      drawArrayQueue(`enQueue(${v}) → rear = (${aqState.rear})`);
+    };
+    window.aqDeq = () => {
+      if (aqState.count === 0) return setStatus("EMPTY — exit(1)");
+      const v = aqState.arr[aqState.front];
+      aqState.arr[aqState.front] = null;
+      if (aqState.front === aqState.rear) aqState.front = aqState.rear = -1;
+      else aqState.front = (aqState.front + 1) % aqState.cap;
+      aqState.count--;
+      drawArrayQueue(`deQueue() → lấy ${v}`);
+    };
+    window.aqPeek = () => {
+      if (aqState.count === 0) return setStatus("EMPTY — exit(1)");
+      drawArrayQueue(`peek() → front = ${aqState.arr[aqState.front]}`);
+    };
+    window.aqClr = () => {
+      aqState = { cap: 6, arr: [null,null,null,null,null,null], front: -1, rear: -1, count: 0 };
+      drawArrayQueue("clear() → front = rear = -1");
+    };
+    function drawArrayQueue(msg) {
+      const cv = document.getElementById("canvas");
+      let html = '<div class="boxes-row">';
+      for (let i = 0; i < aqState.cap; i++) {
+        const v = aqState.arr[i];
+        const tags = [];
+        if (i === aqState.front) tags.push("F");
+        if (i === aqState.rear) tags.push("R");
+        html += `<div class="cell-wrap">
+          <div class="cell ${v === null ? 'empty' : (i === aqState.front ? 'found' : '')}">${v === null ? '∅' : v}</div>
+          <div class="cell-tag ${tags.length ? 'hi' : ''}">[${i}] ${tags.join(",")}</div>
+        </div>`;
+      }
+      html += "</div>";
+      cv.innerHTML = html;
+      setStatus(msg, `front=${aqState.front}, rear=${aqState.rear}, count=${aqState.count}`);
+    }
+
+    // 5. LinkedQueue
+    function setupLinkedQueue(tb) {
+      dsData = [300, 400];
+      tb.innerHTML = `
+        <input id="lqVal" type="number" value="500" />
+        <button class="btn primary" onclick="lqEnq()">enQueue(e)</button>
+        <button class="btn danger" onclick="lqDeq()">deQueue()</button>
+        <button class="btn" onclick="lqPeek()">peek()</button>
+      `;
+      drawLinkedQueue("LinkedQueue (FIFO): vào ở rear, ra ở front");
+    }
+    window.lqEnq = () => { const v = Number(document.getElementById("lqVal").value); dsData.push(v); drawLinkedQueue(`enQueue(${v}) → nối vào rear`); };
+    window.lqDeq = () => {
+      if (!dsData.length) return setStatus("EMPTY — exit(1)");
+      const v = dsData.shift();
+      drawLinkedQueue(`deQueue() → lấy ${v} từ front`);
+    };
+    window.lqPeek = () => {
+      if (!dsData.length) return setStatus("EMPTY — exit(1)");
+      drawLinkedQueue(`peek() → front = ${dsData[0]}`);
+    };
+    function drawLinkedQueue(msg) {
+      const cv = document.getElementById("canvas");
+      let html = '<div class="ll-row"><div class="ll-ptr">front</div><span class="ll-arrow">→</span>';
+      dsData.forEach((v, idx) => {
+        html += `<div class="ll-node ${idx === 0 ? 'found' : ''}"><div class="ll-data">${v}</div><div class="ll-next">next</div></div><span class="ll-arrow">→</span>`;
+      });
+      html += '<div class="ll-null">NULL</div>';
+      if (dsData.length) html += '<div class="ll-ptr" style="margin-left:8px">rear = cuối</div>';
+      html += "</div>";
+      cv.innerHTML = html;
+      setStatus(msg, `iSize = ${dsData.length}`);
+    }
+
+    // 6. Search
+    function setupSearch(tb) {
+      const arr = currentFile.algo === "binary" ? [3, 8, 12, 17, 24, 31, 45, 58, 72] : [24, 9, 36, 12, 5, 41, 18];
+      dsData = arr;
+      tb.innerHTML = `
+        <input id="srTarget" type="number" value="${currentFile.algo === 'binary' ? 31 : 12}" style="width:85px" />
+        <button class="btn primary" onclick="runSearch()">Chạy</button>
+        <button class="btn" onclick="stepSearch()">Bước tiếp</button>
+        <button class="btn" onclick="resetSearch()">Reset</button>
+      `;
+      buildSearchSteps();
+      drawSearchStep();
+    }
+    function buildSearchSteps() {
+      const x = Number(document.getElementById("srTarget")?.value ?? 31);
+      sortSteps = []; stepIdx = 0;
+      if (currentFile.algo === "linear") {
+        for (let i = 0; i < dsData.length; i++) {
+          const hit = dsData[i] === x;
+          sortSteps.push({ active: [i], found: hit ? i : -1, dim: [], msg: `Kiểm tra a[${i}] = ${dsData[i]} ${hit ? '== ' + x + ' (Tìm thấy!)' : '!= ' + x}` });
+          if (hit) return;
+        }
+        sortSteps.push({ active: [], found: -1, dim: [], msg: `Không tìm thấy ${x} → trả về -1` });
+      } else {
+        let l = 0, r = dsData.length - 1;
+        while (l <= r) {
+          const mid = Math.floor((l + r) / 2);
+          const dim = dsData.map((_, i) => (i < l || i > r) ? i : -1).filter(i => i >= 0);
+          if (dsData[mid] === x) {
+            sortSteps.push({ active: [mid], found: mid, dim, l, r, mid, msg: `mid=${mid}, a[${mid}]=${dsData[mid]} == ${x} → Tìm thấy!` });
+            return;
+          }
+          sortSteps.push({ active: [mid], found: -1, dim, l, r, mid, msg: `l=${l}, r=${r}, mid=${mid} (a[mid]=${dsData[mid]} ${dsData[mid] < x ? '<' : '>'} ${x})` });
+          if (dsData[mid] < x) l = mid + 1;
+          else r = mid - 1;
+        }
+        sortSteps.push({ active: [], found: -1, dim: dsData.map((_,i)=>i), msg: `l > r → Không tìm thấy ${x}` });
+      }
+    }
+    window.resetSearch = () => { stopAnim(); buildSearchSteps(); drawSearchStep(); };
+    window.stepSearch = () => {
+      stopAnim();
+      if (stepIdx < sortSteps.length - 1) stepIdx++;
+      drawSearchStep();
+    };
+    window.runSearch = () => {
+      stopAnim(); buildSearchSteps(); drawSearchStep();
+      timer = setInterval(() => {
+        if (stepIdx < sortSteps.length - 1) { stepIdx++; drawSearchStep(); }
+        else stopAnim();
+      }, 650);
+    };
+    function drawSearchStep() {
+      const s = sortSteps[stepIdx] || { active: [], found: -1, dim: [], msg: "" };
+      const cv = document.getElementById("canvas");
+      let html = '<div class="boxes-row">';
+      dsData.forEach((v, i) => {
+        let cls = "cell";
+        if (s.found === i) cls += " found";
+        else if (s.active.includes(i)) cls += " active";
+        else if (s.dim.includes(i)) cls += " dim";
+        const tags = [`[${i}]`];
+        if (s.l === i) tags.push("L");
+        if (s.mid === i) tags.push("M");
+        if (s.r === i) tags.push("R");
+        html += `<div class="cell-wrap"><div class="${cls}">${v}</div><div class="cell-tag ${tags.length>1?'hi':''}">${tags.join(" ")}</div></div>`;
+      });
+      html += "</div>";
+      cv.innerHTML = html;
+      setStatus(s.msg, `Bước ${stepIdx + 1}/${sortSteps.length}`);
+    }
+
+    // 7. Sort
+    function setupSort(tb) {
+      dsData = [38, 15, 47, 9, 29, 12, 42, 21];
+      tb.innerHTML = `
+        <input id="sortInput" class="wide" type="text" value="${dsData.join(', ')}" />
+        <button class="btn primary" onclick="runSort()">▶ Chạy</button>
+        <button class="btn" onclick="stepSort()">Bước</button>
+        <button class="btn" onclick="randSort()">Ngẫu nhiên</button>
+        <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px;">
+          Tốc độ <input type="range" min="60" max="800" value="320" oninput="speed=860-Number(this.value)" style="width:75px" />
+        </label>
+      `;
+      buildSortSteps();
+      drawSortStep();
+    }
+    window.randSort = () => {
+      stopAnim();
+      dsData = Array.from({ length: 8 }, () => Math.floor(Math.random() * 45) + 5);
+      document.getElementById("sortInput").value = dsData.join(", ");
+      buildSortSteps(); drawSortStep();
+    };
+    window.stepSort = () => {
+      stopAnim();
+      if (stepIdx < sortSteps.length - 1) stepIdx++;
+      drawSortStep();
+    };
+    window.runSort = () => {
+      stopAnim();
+      const raw = document.getElementById("sortInput").value.split(/[\s,]+/).map(Number).filter(n => !isNaN(n));
+      if (raw.length >= 2) dsData = raw.slice(0, 14);
+      buildSortSteps(); drawSortStep();
+      timer = setInterval(() => {
+        if (stepIdx < sortSteps.length - 1) { stepIdx++; drawSortStep(); }
+        else stopAnim();
+      }, speed);
+    };
+
+    function buildSortSteps() {
+      const a = [...dsData];
+      const n = a.length;
+      sortSteps = [{ arr: [...a], cmp: [], swp: [], srt: [], piv: [], msg: "Mảng ban đầu" }];
+      const push = (cmp=[], swp=[], srt=[], piv=[], msg="") => sortSteps.push({ arr: [...a], cmp, swp, srt, piv, msg });
+      const algo = currentFile.algo;
+
+      if (algo === "interchange") {
+        for (let i = 0; i < n - 1; i++) {
+          for (let j = i + 1; j < n; j++) {
+            push([i, j], [], [], [], `So sánh a[${i}]=${a[i]} và a[${j}]=${a[j]}`);
+            if (a[i] > a[j]) { [a[i], a[j]] = [a[j], a[i]]; push([], [i, j], [], [], `Hoán vị a[${i}] ↔ a[${j}]`); }
+          }
+        }
+      } else if (algo === "selection") {
+        for (let i = 0; i < n - 1; i++) {
+          let min = i;
+          for (let j = i + 1; j < n; j++) {
+            push([j], [], [], [min], `Tìm min: so sánh a[${j}]=${a[j]} với min a[${min}]=${a[min]}`);
+            if (a[j] < a[min]) min = j;
+          }
+          if (min !== i) { [a[i], a[min]] = [a[min], a[i]]; push([], [i, min], [], [], `Đưa min về vị trí ${i}`); }
+        }
+      } else if (algo === "insertion") {
+        for (let i = 1; i < n; i++) {
+          let x = a[i], pos = i - 1;
+          push([i], [], [], [], `Lưu x = a[${i}] = ${x}`);
+          while (pos >= 0 && a[pos] > x) {
+            a[pos + 1] = a[pos];
+            push([pos], [pos + 1], [], [], `Dời a[${pos}]=${a[pos]} sang phải`);
+            pos--;
+          }
+          a[pos + 1] = x;
+          push([], [], [], [pos + 1], `Chèn x=${x} vào vị trí ${pos + 1}`);
+        }
+      } else if (algo === "bubble") {
+        for (let i = 0; i < n - 1; i++) {
+          for (let j = n - 1; j > i; j--) {
+            push([j - 1, j], [], [], [], `So sánh a[${j-1}] và a[${j}]`);
+            if (a[j - 1] > a[j]) { [a[j - 1], a[j]] = [a[j], a[j - 1]]; push([], [j - 1, j], [], [], `Nổi bọt: đổi a[${j-1}] ↔ a[${j}]`); }
+          }
+        }
+      } else if (algo === "shaker") {
+        let l = 0, r = n - 1, k = 0;
+        while (l < r) {
+          for (let i = l; i < r; i++) {
+            push([i, i + 1], [], [], [], `Lượt đi: so sánh a[${i}] & a[${i+1}]`);
+            if (a[i] > a[i + 1]) { [a[i], a[i + 1]] = [a[i + 1], a[i]]; k = i; push([], [i, i + 1], [], [], `Đổi a[${i}] ↔ a[${i+1}]`); }
+          }
+          r = k;
+          for (let i = r; i > l; i--) {
+            push([i - 1, i], [], [], [], `Lượt về: so sánh a[${i-1}] & a[${i}]`);
+            if (a[i] < a[i - 1]) { [a[i], a[i - 1]] = [a[i - 1], a[i]]; k = i; push([], [i - 1, i], [], [], `Đổi a[${i-1}] ↔ a[${i}]`); }
+          }
+          l = k;
+        }
+      } else if (algo === "shell") {
+        for (let gap = Math.floor(n / 2); gap > 0; gap = Math.floor(gap / 2)) {
+          for (let i = gap; i < n; i++) {
+            let tmp = a[i], j = i;
+            while (j >= gap && a[j - gap] > tmp) {
+              push([j - gap, j], [], [], [], `gap=${gap}: dời a[${j-gap}] sang a[${j}]`);
+              a[j] = a[j - gap];
+              j -= gap;
+            }
+            a[j] = tmp;
+            push([], [j], [], [], `gap=${gap}: đặt ${tmp} vào [${j}]`);
+          }
+        }
+      } else if (algo === "heap") {
+        const heapify = (sz, i) => {
+          let lg = i, l = 2 * i + 1, r = 2 * i + 2;
+          if (l < sz && a[l] > a[lg]) lg = l;
+          if (r < sz && a[r] > a[lg]) lg = r;
+          if (lg !== i) {
+            push([i, lg], [], [], [], `Heapify: đổi a[${i}] ↔ a[${lg}]`);
+            [a[i], a[lg]] = [a[lg], a[i]];
+            push([], [i, lg], [], [], `Sau khi đổi`);
+            heapify(sz, lg);
+          }
+        };
+        for (let i = Math.floor(n / 2) - 1; i >= 0; i--) heapify(n, i);
+        for (let i = n - 1; i > 0; i--) {
+          [a[0], a[i]] = [a[i], a[0]];
+          push([], [0, i], [], [], `Đưa max a[0] về cuối [${i}]`);
+          heapify(i, 0);
+        }
+      } else if (algo === "merge") {
+        const ms = (l, r) => {
+          if (l >= r) return;
+          const m = Math.floor((l + r) / 2);
+          ms(l, m); ms(m + 1, r);
+          const L = a.slice(l, m + 1), R = a.slice(m + 1, r + 1);
+          let i = 0, j = 0, k = l;
+          while (i < L.length && j < R.length) {
+            a[k] = (L[i] <= R[j]) ? L[i++] : R[j++];
+            push([], [k], [], [], `Merge [${l}..${r}] tại vị trí ${k}`);
+            k++;
+          }
+          while (i < L.length) { a[k] = L[i++]; push([], [k], [], [], `Merge phần còn lại`); k++; }
+          while (j < R.length) { a[k] = R[j++]; push([], [k], [], [], `Merge phần còn lại`); k++; }
+        };
+        ms(0, n - 1);
+      } else if (algo === "quick") {
+        const qs = (l, r) => {
+          if (l >= r) return;
+          let i = l, j = r, piv = a[Math.floor((l + r) / 2)];
+          while (i <= j) {
+            while (a[i] < piv) i++;
+            while (a[j] > piv) j--;
+            push([i, j], [], [], [Math.floor((l + r) / 2)], `Pivot=${piv}: i=${i}, j=${j}`);
+            if (i <= j) { [a[i], a[j]] = [a[j], a[i]]; push([], [i, j], [], [], `Đổi a[${i}] ↔ a[${j}]`); i++; j--; }
+          }
+          if (l < j) qs(l, j);
+          if (i < r) qs(i, r);
+        };
+        qs(0, n - 1);
+      } else if (algo === "radix") {
+        const maxV = Math.max(...a);
+        for (let exp = 1; Math.floor(maxV / exp) > 0; exp *= 10) {
+          const out = new Array(n).fill(0), cnt = new Array(10).fill(0);
+          for (let i = 0; i < n; i++) cnt[Math.floor(a[i] / exp) % 10]++;
+          for (let i = 1; i < 10; i++) cnt[i] += cnt[i - 1];
+          for (let i = n - 1; i >= 0; i--) {
+            const d = Math.floor(a[i] / exp) % 10;
+            out[--cnt[d]] = a[i];
+          }
+          for (let i = 0; i < n; i++) { a[i] = out[i]; push([], [i], [], [], `Radix exp=${exp}: xếp lại [${i}]=${a[i]}`); }
+        }
+      }
+
+      push([], [], a.map((_, i) => i), [], "Hoàn tất sắp xếp!");
+      stepIdx = 0;
+    }
+
+    function drawSortStep() {
+      const s = sortSteps[stepIdx];
+      const maxV = Math.max(...s.arr, 1);
+      const cv = document.getElementById("canvas");
+      let html = '<div class="bars-wrap">';
+      s.arr.forEach((v, i) => {
+        let cls = "bar";
+        if (s.srt.includes(i)) cls += " sorted";
+        else if (s.swp.includes(i)) cls += " swap";
+        else if (s.piv.includes(i)) cls += " pivot";
+        else if (s.cmp.includes(i)) cls += " compare";
+        const h = Math.max(24, Math.round((v / maxV) * 195));
+        html += `<div class="bar-col"><div class="${cls}" style="height:${h}px">${v}</div><div class="bar-idx">[${i}]</div></div>`;
+      });
+      html += `</div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--accent)"></i>Bình thường</span>
+          <span><i class="dot" style="background:var(--yellow)"></i>So sánh</span>
+          <span><i class="dot" style="background:var(--red)"></i>Hoán vị / Gán</span>
+          <span><i class="dot" style="background:var(--purple)"></i>Pivot / Min</span>
+          <span><i class="dot" style="background:var(--green)"></i>Đã xong</span>
+        </div>`;
+      cv.innerHTML = html;
+      setStatus(s.msg, `Bước ${stepIdx + 1}/${sortSteps.length}`);
+    }
+
+    // Init
+    selectFile(currentFile);
+  </script>
+</body>
+</html>

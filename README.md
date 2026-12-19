@@ -76,3 +76,5 @@ flowchart LR
 ## 4. Ghi chú (`Note/`)
 
 - [`Buổi 1.md`](Note/Buổi%201.md) — Dấu hiệu nhận biết thuật toán Sort & đáp án bài tập.
+- [`List ADT.md`](Note/List%20ADT.md) — Tóm tắt ListArray, LinkedList, Stack, Queue & mẹo làm bài trên giấy.
+- [`List ADT Code.md`](Note/List%20ADT%20Code.md) — Toàn bộ code lõi List ADT (C++).

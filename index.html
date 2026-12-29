@@ -727,14 +727,15 @@
 
   <header>
     <div class="head">
-      <div class="brand"><i></i>CTDL · COMP1016</div>
+      <div class="brand"><i></i>CTDL · Giải đề</div>
       <nav class="tabs">
         <button class="tab act" data-t="sort">Sort</button>
         <button class="tab" data-t="avl">AVL</button>
         <button class="tab" data-t="dslk">DSLK</button>
-        <button class="tab" data-t="exam">6 Đề</button>
+        <button class="tab" data-t="exam">18 Đề</button>
       </nav>
       <div class="head-actions">
+        <a class="btn" href="lythuyet.html" style="text-decoration:none;" title="Trang trực quan hóa mã nguồn gốc từ slide">Kiến thức gốc ↗</a>
         <label class="spd-ctrl" title="Tốc độ trình diễn (bấm số để đặt lại 1×)">
           <span class="spd-lbl">Tốc độ</span>
           <input type="range" id="spdRange" min="0.25" max="3" step="0.25" value="1" aria-label="Tốc độ trình diễn" />
@@ -753,9 +754,9 @@
         <div class="bar">
           <div class="pills" id="sortPills"></div>
           <div class="ctrl">
-            <button class="btn" onclick="sStep(-1)" aria-label="Bước trước">◀</button>
-            <button class="btn pri play-btn" id="sPlayBtn" onclick="sPlay()">▶ Chạy</button>
-            <button class="btn" onclick="sStep(1)" aria-label="Bước sau">▶</button>
+            <button class="btn" onclick="sStep(-1)" aria-label="Bước trước" title="Lùi 1 bước (←)">◀</button>
+            <button class="btn pri play-btn" id="sPlayBtn" onclick="sPlay()" title="Chạy / Dừng (Space)">▶ Chạy</button>
+            <button class="btn" onclick="sStep(1)" aria-label="Bước sau" title="Tiếp 1 bước (→)">▶</button>
           </div>
         </div>
 
@@ -784,19 +785,11 @@
     <section id="v-avl" class="view hidden">
       <div class="card">
         <div class="bar">
-          <div class="pills">
-            <button class="btn act a-pre" data-k="basic" onclick="loadAVL('basic')">Cơ bản</button>
-            <button class="btn a-pre" data-k="de1" onclick="loadAVL('de1')">Đề 1</button>
-            <button class="btn a-pre" data-k="de2" onclick="loadAVL('de2')">Đề 2</button>
-            <button class="btn a-pre" data-k="de3" onclick="loadAVL('de3')">Đề 3</button>
-            <button class="btn a-pre" data-k="de4" onclick="loadAVL('de4')">Đề 4</button>
-            <button class="btn a-pre" data-k="de5" onclick="loadAVL('de5')">Đề 5</button>
-            <button class="btn a-pre" data-k="de6" onclick="loadAVL('de6')">Đề 6</button>
-          </div>
+          <div class="pills" id="avlPills"></div>
           <div class="ctrl">
-            <button class="btn" onclick="aStep(-1)" aria-label="Bước trước">◀</button>
-            <button class="btn pri play-btn" id="aPlayBtn" onclick="aPlay()">▶ Chạy</button>
-            <button class="btn" onclick="aStep(1)" aria-label="Bước sau">▶</button>
+            <button class="btn" onclick="aStep(-1)" aria-label="Bước trước" title="Lùi 1 bước (←)">◀</button>
+            <button class="btn pri play-btn" id="aPlayBtn" onclick="aPlay()" title="Chạy / Dừng (Space)">▶ Chạy</button>
+            <button class="btn" onclick="aStep(1)" aria-label="Bước sau" title="Tiếp 1 bước (→)">▶</button>
           </div>
         </div>
 
@@ -826,9 +819,9 @@
         <div class="bar">
           <div class="pills" id="llPills"></div>
           <div class="ctrl">
-            <button class="btn" onclick="lStep(-1)" aria-label="Bước trước">◀</button>
-            <button class="btn pri play-btn" id="lPlayBtn" onclick="lPlay()">▶ Chạy</button>
-            <button class="btn" onclick="lStep(1)" aria-label="Bước sau">▶</button>
+            <button class="btn" onclick="lStep(-1)" aria-label="Bước trước" title="Lùi 1 bước (←)">◀</button>
+            <button class="btn pri play-btn" id="lPlayBtn" onclick="lPlay()" title="Chạy / Dừng (Space)">▶ Chạy</button>
+            <button class="btn" onclick="lStep(1)" aria-label="Bước sau" title="Tiếp 1 bước (→)">▶</button>
           </div>
         </div>
         <div class="sub-pills" id="llSubPills"></div>
@@ -907,6 +900,32 @@
       </div>
 
       <div class="card">
+        <div class="bar">
+          <strong class="card-title">12 Đề luyện tập (2026–2027) · Biên soạn Nguyễn Ngọc Phú Tỷ</strong>
+          <span class="card-sub">Bấm vào từng câu để chạy mô phỏng ngay</span>
+        </div>
+        <div class="table-wrap">
+          <table class="exam-table">
+            <thead><tr><th>Đề LT</th><th>Câu 1 · Sort</th><th>Câu 2 · AVL / BST</th><th>Câu 3 · DSLK</th></tr></thead>
+            <tbody>
+              <tr><td><strong>LT 01</strong></td><td><button class="btn" onclick="goSort('lt01')">Interchange ↑</button></td><td><button class="btn" onclick="goAVL('lt01')">AVL sẵn · Xóa 40,6,18 · +2</button></td><td><button class="btn" onclick="goLL('lt01')">QuayVe · Thêm · VIP · Phục vụ · Nhận khách</button></td></tr>
+              <tr><td><strong>LT 02</strong></td><td><button class="btn" onclick="goSort('lt02')">Bubble ↑ (j&lt;i)</button></td><td><button class="btn" onclick="goAVL('lt02')">AVL sẵn · Xóa 15,20,3 · +44</button></td><td><button class="btn" onclick="goLL('lt02')">MayTinh · Dell · Bảo hành · Đưa lên đầu</button></td></tr>
+              <tr><td><strong>LT 03</strong></td><td><button class="btn" onclick="goSort('lt03')">Selection ↑</button></td><td><button class="btn" onclick="goAVL('lt03')">BST LRN → +82,87 → Xóa 52,68</button></td><td><button class="btn" onclick="goLL('lt03')">KyThu · Chèn Elo ↓ · Giải trẻ · Cập nhật Elo</button></td></tr>
+              <tr><td><strong>LT 04</strong></td><td><button class="btn" onclick="goSort('lt04')">Insertion ↑</button></td><td><button class="btn" onclick="goAVL('lt04')">BST NLR → +48,52 → Xóa 44,50</button></td><td><button class="btn" onclick="goLL('lt04')">DoiXe · Chèn ↑ · Lọc DS mới · Bảo trì n cũ</button></td></tr>
+              <tr><td><strong>LT 05</strong></td><td><button class="btn" onclick="goSort('lt05')">Bubble ↑ (j lùi)</button></td><td><button class="btn" onclick="goAVL('lt05')">BST NLR +28,73 → Cân bằng → -28,21</button></td><td><button class="btn" onclick="goLL('lt05')">TaiKhoan · Nạp/Rút ≥50 · Tổng · n gần nhất</button></td></tr>
+              <tr><td><strong>LT 06</strong></td><td><button class="btn" onclick="goSort('lt06')">Selection ↓</button></td><td><button class="btn" onclick="goAVL('lt06')">AVL 10 số · Xóa 22,87</button></td><td><button class="btn" onclick="goLL('lt06')">ChuyenDi · ≤1000 · Xếp lịch · Đảo ngược</button></td></tr>
+              <tr><td><strong>LT 07</strong></td><td><button class="btn" onclick="goSort('lt07')">Interchange ↓ (j lùi)</button></td><td><button class="btn" onclick="goAVL('lt07')">BST LRN +81,45 → Cân bằng → -15,54</button></td><td><button class="btn" onclick="goLL('lt07')">KhachSan · Chèn ↑ · Dài ngày · Hủy quá hạn</button></td></tr>
+              <tr><td><strong>LT 08</strong></td><td><button class="btn" onclick="goSort('lt08')">Bubble ↓ (j&gt;i)</button></td><td><button class="btn" onclick="goAVL('lt08')">AVL 11 số · Xóa 61,54</button></td><td><button class="btn" onclick="goLL('lt08')">XuongIn · Chèn ↑ · Bản in max · In n sớm</button></td></tr>
+              <tr><td><strong>LT 09</strong></td><td><button class="btn" onclick="goSort('lt09')">Selection ↑ (i lùi)</button></td><td><button class="btn" onclick="goAVL('lt09')">AVL 11 số · Xóa 63,91</button></td><td><button class="btn" onclick="goLL('lt09')">KhoTB · Nhập (cộng nếu trùng) · Cần mua · Thanh lý</button></td></tr>
+              <tr><td><strong>LT 10</strong></td><td><button class="btn" onclick="goSort('lt10')">Insertion ↓ (j=i)</button></td><td><button class="btn" onclick="goAVL('lt10')">AVL 11 số · Xóa 20,85</button></td><td><button class="btn" onclick="goLL('lt10')">DaiLy · Chèn ↑ · Sắp hết · Bán n thùng</button></td></tr>
+              <tr><td><strong>LT 11</strong></td><td><button class="btn" onclick="goSort('lt11')">Interchange ↓ (i lùi)</button></td><td><button class="btn" onclick="goAVL('lt11')">AVL 12 số · Xóa 52,75</button></td><td><button class="btn" onclick="goLL('lt11')">SanBong · Chèn không trùng · Giờ trống · Đổi giờ</button></td></tr>
+              <tr><td><strong>LT 12</strong></td><td><button class="btn" onclick="goSort('lt12')">Insertion ↓ (i lùi)</button></td><td><button class="btn" onclick="goAVL('lt12')">BST NRL → Xóa 82,35 → +92,88</button></td><td><button class="btn" onclick="goLL('lt12')">BangKQ · Chèn 2 tiêu chí · Trao giải · Gộp đợt</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
         <strong class="card-title">Chia 90 phút &amp; 5 kiểm tra trước khi nộp</strong>
         <div class="tbar">
           <div style="width:6%;background:var(--soft);color:var(--muted);">5p</div>
@@ -969,13 +988,40 @@
     document.getElementById("spdVal").onclick = () => setSpeed(1);
     setSpeed(speed);
 
+    let curTab = "sort";
     function showTab(t) {
       stop();
+      curTab = t;
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("hidden", v.id !== "v-" + t));
       document.querySelectorAll(".tab").forEach(b => b.classList.toggle("act", b.dataset.t === t));
       if (t === "sort") requestAnimationFrame(() => drawSort());
     }
     document.querySelectorAll(".tab").forEach(b => b.onclick = () => showTab(b.dataset.t));
+
+    document.addEventListener("keydown", e => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const el = document.activeElement;
+      const tag = el ? el.tagName : "";
+      if (tag === "TEXTAREA" || tag === "SELECT" || (el && el.isContentEditable)) return;
+      if (tag === "INPUT" && el.type !== "range") return;
+      if (curTab === "exam") return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (curTab === "sort") sPlay();
+        else if (curTab === "avl") aPlay();
+        else if (curTab === "dslk") lPlay();
+      } else if (e.key === "ArrowLeft" && !(tag === "INPUT" && el.type === "range")) {
+        e.preventDefault();
+        if (curTab === "sort") sStep(-1);
+        else if (curTab === "avl") aStep(-1);
+        else if (curTab === "dslk") lStep(-1);
+      } else if (e.key === "ArrowRight" && !(tag === "INPUT" && el.type === "range")) {
+        e.preventDefault();
+        if (curTab === "sort") sStep(1);
+        else if (curTab === "avl") aStep(1);
+        else if (curTab === "dslk") lStep(1);
+      }
+    });
 
     const bt = document.getElementById("btnTheme");
     const setDark = d => { document.body.classList.toggle("dark", d); bt.textContent = d ? "Nền sáng" : "Nền tối"; localStorage.setItem("ctdl_d", d ? "1" : "0"); };
@@ -1025,6 +1071,54 @@
       {
         id:"d6", label:"Đề 6 · Interchange ↑", algo:"int6", arr:[88,29,19,2,68,76,83,47,10,52], fix:"Ý c: dòng 5 → a[i] < a[j]",
         code:`j = n - 1;\nwhile (j > 0) {\n  i = j - 1;\n  while (i >= 0) {\n    if (a[i] > a[j])\n      swap(a[i], a[j]);\n    i--;\n  }\n  j--;\n}`
+      },
+      {
+        id:"lt01", label:"LT 01 · Interchange ↑", algo:"int_lt1", arr:[33,40,16,9,67,24,12,87,72], fix:"Ý c: dòng 5 → a[j] > a[i]",
+        code:`int i = 0, j;\nwhile (i < n - 1) {\n  j = i + 1;\n  while (j < n) {\n    if (a[j] < a[i])\n      swap(a[i], a[j]);\n    j++;\n  }\n  i++;\n}`
+      },
+      {
+        id:"lt02", label:"LT 02 · Bubble ↑", algo:"bub_lt2", arr:[22,57,8,84,28,39,86,56,21], fix:"Ý c: dòng 5 → a[j] < a[j + 1]",
+        code:`int i = n - 1, j;\nwhile (i > 0) {\n  j = 0;\n  while (j < i) {\n    if (a[j] > a[j + 1])\n      swap(a[j], a[j + 1]);\n    j++;\n  }\n  i--;\n}`
+      },
+      {
+        id:"lt03", label:"LT 03 · Selection ↑", algo:"sel_lt3", arr:[78,19,9,71,12,37,31,18,59], fix:"Ý c: dòng 6 → a[j] > a[m]",
+        code:`int i = 0, j, m;\nwhile (i < n - 1) {\n  m = i;\n  j = i + 1;\n  while (j < n) {\n    if (a[j] < a[m])\n      m = j;\n    j++;\n  }\n  swap(a[i], a[m]);\n  i++;\n}`
+      },
+      {
+        id:"lt04", label:"LT 04 · Insertion ↑", algo:"ins_lt4", arr:[24,8,97,67,63,46,57,81,67], fix:"Ý c: dòng 5 → a[j] < x",
+        code:`int i = 1, j, x;\nwhile (i < n) {\n  x = a[i];\n  j = i - 1;\n  while (j >= 0 && a[j] > x) {\n    a[j + 1] = a[j];\n    j--;\n  }\n  a[j + 1] = x;\n  i++;\n}`
+      },
+      {
+        id:"lt05", label:"LT 05 · Bubble ↑", algo:"bub_lt5", arr:[84,38,84,82,4,66,39,71,51], fix:"Ý c: dòng 5 → a[j - 1] < a[j]",
+        code:`int i = 0, j;\nwhile (i < n - 1) {\n  j = n - 1;\n  while (j > 0) {\n    if (a[j - 1] > a[j])\n      swap(a[j - 1], a[j]);\n    j--;\n  }\n  i++;\n}`
+      },
+      {
+        id:"lt06", label:"LT 06 · Selection ↓", algo:"sel_lt6", arr:[58,35,67,51,85,8,74,43,80], fix:"Ý c: dòng 6 → a[j] < a[vt]",
+        code:`int i = 0, j, vt;\nwhile (i < n - 1) {\n  vt = i;\n  j = i + 1;\n  while (j < n) {\n    if (a[j] > a[vt])\n      vt = j;\n    j++;\n  }\n  if (vt != i)\n    swap(a[i], a[vt]);\n  i++;\n}`
+      },
+      {
+        id:"lt07", label:"LT 07 · Interchange ↓", algo:"int_lt7", arr:[83,64,94,79,46,63,5,79,30], fix:"Ý c: dòng 5 → a[i] > a[j]",
+        code:`int j = n - 1, i;\nwhile (j > 0) {\n  i = j - 1;\n  while (i >= 0) {\n    if (a[i] < a[j])\n      swap(a[i], a[j]);\n    i--;\n  }\n  j--;\n}`
+      },
+      {
+        id:"lt08", label:"LT 08 · Bubble ↓", algo:"bub_lt8", arr:[39,5,96,39,75,56,15,35,86], fix:"Ý c: dòng 5 → a[j] < a[j - 1]",
+        code:`int i = 0, j;\nwhile (i < n - 1) {\n  j = n - 1;\n  while (j > i) {\n    if (a[j] > a[j - 1]) {\n      int temp = a[j];\n      a[j] = a[j - 1];\n      a[j - 1] = temp;\n    }\n    j--;\n  }\n  i++;\n}`
+      },
+      {
+        id:"lt09", label:"LT 09 · Selection ↑", algo:"sel_lt9", arr:[33,21,7,26,60,42,32,89,18], fix:"Ý c: dòng 6 → a[j] < a[m]",
+        code:`int i = n - 1, j, m;\nwhile (i > 0) {\n  m = 0;\n  j = 1;\n  while (j <= i) {\n    if (a[j] > a[m])\n      m = j;\n    j++;\n  }\n  swap(a[i], a[m]);\n  i--;\n}`
+      },
+      {
+        id:"lt10", label:"LT 10 · Insertion ↓", algo:"ins_lt10", arr:[16,42,77,31,71,9,62,85,43], fix:"Ý c: dòng 5 → t < a[j - 1]",
+        code:`int i = 1, j, t;\nwhile (i < n) {\n  t = a[i];\n  j = i;\n  while (j > 0 && t > a[j - 1]) {\n    a[j] = a[j - 1];\n    j--;\n  }\n  a[j] = t;\n  i++;\n}`
+      },
+      {
+        id:"lt11", label:"LT 11 · Interchange ↓", algo:"int_lt11", arr:[35,12,88,84,73,66,73,64,57], fix:"Ý c: dòng 5 → a[i] < a[j]",
+        code:`int i = n - 1, j;\nwhile (i > 0) {\n  j = 0;\n  while (j < i) {\n    if (a[i] > a[j])\n      swap(a[i], a[j]);\n    j++;\n  }\n  i--;\n}`
+      },
+      {
+        id:"lt12", label:"LT 12 · Insertion ↓", algo:"ins_lt12", arr:[43,69,52,87,90,28,48,16,90], fix:"Ý c: dòng 5 → x > a[j]",
+        code:`int i = n - 2, j, x;\nwhile (i >= 0) {\n  x = a[i];\n  j = i + 1;\n  while (j < n && x < a[j]) {\n    a[j - 1] = a[j];\n    j++;\n  }\n  a[j - 1] = x;\n  i--;\n}`
       }
     ];
     let sCur = S_DATA[0], sSteps = [], sPass = [], sIdx = 0, barEls = {};
@@ -1140,15 +1234,16 @@
           R(`B${j-1}`);
         }
         P(2, `Kiểm tra j (${j}) nhỏ hơn (<) n (${n}) → Sai → kết thúc`);
-      } else {
+      } else if (sCur.algo === "int6" || sCur.algo === "int_lt7") {
+        const desc = sCur.algo === "int_lt7";
         let j = n - 1, stepNo = 1; P(1, `Khởi tạo j gán (=) n trừ (-) 1 là ${j}`);
         while (j > 0) {
           P(2, `Kiểm tra j (${j}) lớn hơn (>) 0 → Đúng`, { piv:[j] });
           let i = j - 1; P(3, `Gán (=) i bằng j trừ (-) 1 là ${i}`, { piv:[j], cmp:[i] });
           while (i >= 0) {
             P(4, `Kiểm tra i (${i}) lớn hơn hoặc bằng (>=) 0 → Đúng`, { piv:[j], cmp:[i] });
-            const cond = a[i].v > a[j].v;
-            P(5, `Kiểm tra a[${i}] (${a[i].v}) lớn hơn (>) a[${j}] (${a[j].v}) → ${cond ? "Đúng" : "Sai"}`, { cmp:[i,j] });
+            const cond = desc ? a[i].v < a[j].v : a[i].v > a[j].v;
+            P(5, `Kiểm tra a[${i}] (${a[i].v}) ${desc ? "nhỏ hơn (<)" : "lớn hơn (>)"} a[${j}] (${a[j].v}) → ${cond ? "Đúng" : "Sai"}`, { cmp:[i,j] });
             if (cond) { [a[i], a[j]] = [a[j], a[i]]; P(6, `Hoán vị (swap) a[${i}] và a[${j}]: ${a[i].v} ↔ ${a[j].v}`, { swp:[i,j] }); }
             i--; P(7, `Giảm i đi 1 (i--) còn ${i}`, { piv:[j] });
           }
@@ -1157,6 +1252,186 @@
           R(`B${stepNo++}`);
         }
         P(2, `Kiểm tra j (0) lớn hơn (>) 0 → Sai → kết thúc`);
+      } else if (sCur.algo === "int_lt1") {
+        let i = 0; P(1, `Khởi tạo i gán (=) 0`);
+        while (i < n - 1) {
+          P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n - 1 (${n-1}) → Đúng`, { piv:[i] });
+          let j = i + 1; P(3, `Gán (=) j bằng i cộng (+) 1 là ${j}`, { piv:[i], cmp:[j] });
+          while (j < n) {
+            P(4, `Kiểm tra j (${j}) nhỏ hơn (<) n (${n}) → Đúng`, { piv:[i], cmp:[j] });
+            const cond = a[j].v < a[i].v;
+            P(5, `Kiểm tra a[${j}] (${a[j].v}) nhỏ hơn (<) a[${i}] (${a[i].v}) → ${cond ? "Đúng" : "Sai"}`, { cmp:[i,j] });
+            if (cond) { [a[i], a[j]] = [a[j], a[i]]; P(6, `Hoán vị (swap) a[${i}] và a[${j}]: ${a[i].v} ↔ ${a[j].v}`, { swp:[i,j] }); }
+            j++; P(7, `Tăng j lên 1 (j++) thành ${j}`, { piv:[i] });
+          }
+          P(4, `Kiểm tra j (${j}) nhỏ hơn (<) n (${n}) → Sai → thoát vòng trong`, { piv:[i] });
+          i++; P(9, `Tăng i lên 1 (i++) thành ${i}`); R(`B${i}`);
+        }
+        P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n - 1 (${n-1}) → Sai → kết thúc`);
+      } else if (sCur.algo === "bub_lt2") {
+        let i = n - 1, st = 1; P(1, `Khởi tạo i gán (=) n trừ (-) 1 là ${i}`);
+        while (i > 0) {
+          P(2, `Kiểm tra i (${i}) lớn hơn (>) 0 → Đúng`);
+          let j = 0; P(3, `Gán (=) j bằng 0`);
+          while (j < i) {
+            P(4, `Kiểm tra j (${j}) nhỏ hơn (<) i (${i}) → Đúng`, { cmp:[j,j+1] });
+            const cond = a[j].v > a[j+1].v;
+            P(5, `Kiểm tra a[${j}] (${a[j].v}) lớn hơn (>) a[${j+1}] (${a[j+1].v}) → ${cond ? "Đúng" : "Sai"}`, { cmp:[j,j+1] });
+            if (cond) { [a[j], a[j+1]] = [a[j+1], a[j]]; P(6, `Hoán vị (swap) cặp kề ${a[j].v} ↔ ${a[j+1].v}`, { swp:[j,j+1] }); }
+            j++; P(7, `Tăng j lên 1 (j++) thành ${j}`);
+          }
+          P(4, `Kiểm tra j (${j}) nhỏ hơn (<) i (${i}) → Sai → thoát vòng trong`);
+          i--; P(9, `Giảm i đi 1 (i--) còn ${i}`); R(`B${st++}`);
+        }
+        P(2, `Kiểm tra i (0) lớn hơn (>) 0 → Sai → kết thúc`);
+      } else if (sCur.algo === "sel_lt3" || sCur.algo === "sel_lt6") {
+        const desc = sCur.algo === "sel_lt6", vn = desc ? "vt" : "m";
+        let i = 0; P(1, `Khởi tạo i gán (=) 0`);
+        while (i < n - 1) {
+          P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n - 1 (${n-1}) → Đúng`, { piv:[i] });
+          let m = i; P(3, `Gán (=) ${vn} bằng i (${m})`, { piv:[m] });
+          let j = i + 1; P(4, `Gán (=) j bằng i cộng (+) 1 là ${j}`, { piv:[m], cmp:[j] });
+          while (j < n) {
+            P(5, `Kiểm tra j (${j}) nhỏ hơn (<) n (${n}) → Đúng`, { piv:[m], cmp:[j] });
+            const cond = desc ? a[j].v > a[m].v : a[j].v < a[m].v;
+            P(6, `Kiểm tra a[${j}] (${a[j].v}) ${desc ? "lớn hơn (>)" : "nhỏ hơn (<)"} a[${m}] (${a[m].v}) → ${cond ? "Đúng" : "Sai"}`, { piv:[m], cmp:[j] });
+            if (cond) { m = j; P(7, `Cập nhật ${vn} gán (=) ${m} (${a[m].v})`, { piv:[m] }); }
+            j++; P(8, `Tăng j lên 1 (j++) thành ${j}`, { piv:[m] });
+          }
+          P(5, `Kiểm tra j (${j}) nhỏ hơn (<) n (${n}) → Sai → thoát vòng trong`, { piv:[m] });
+          if (desc) {
+            P(10, `Kiểm tra vt (${m}) khác (!=) i (${i}) → ${m !== i ? "Đúng" : "Sai"}`, { piv:[m], cmp:[i] });
+            if (m !== i) { [a[i], a[m]] = [a[m], a[i]]; P(11, `Hoán vị (swap) a[${i}] và a[${m}]: ${a[i].v} ↔ ${a[m].v}`, { swp:[i,m] }); }
+            i++; P(12, `Tăng i lên 1 (i++) thành ${i}`); R(`B${i}`);
+          } else {
+            [a[i], a[m]] = [a[m], a[i]]; P(10, `Hoán vị (swap) a[${i}] và a[${m}]: ${a[i].v} ↔ ${a[m].v}`, { swp:[i,m] });
+            i++; P(11, `Tăng i lên 1 (i++) thành ${i}`); R(`B${i}`);
+          }
+        }
+        P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n - 1 (${n-1}) → Sai → kết thúc`);
+      } else if (sCur.algo === "ins_lt4") {
+        let i = 1; P(1, `Khởi tạo i gán (=) 1`);
+        while (i < n) {
+          P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n (${n}) → Đúng`);
+          let x = a[i]; P(3, `Lưu khóa x gán (=) a[${i}] (${x.v})`, { piv:[i] });
+          let j = i - 1; P(4, `Gán (=) j bằng i trừ (-) 1 (${j})`, { piv:[i], cmp:[j] });
+          while (true) {
+            const cond = j >= 0 && a[j].v > x.v;
+            P(5, j < 0 ? `Kiểm tra j (${j}) lớn hơn hoặc bằng (>=) 0 → Sai → thoát vòng lặp` : `Kiểm tra j (${j}) lớn hơn hoặc bằng (>=) 0 và (&&) a[${j}] (${a[j].v}) lớn hơn (>) x (${x.v}) → ${cond ? "Đúng" : "Sai → thoát vòng lặp"}`, { cmp: j >= 0 ? [j] : [], piv:[j+1] });
+            if (!cond) break;
+            [a[j], a[j+1]] = [a[j+1], a[j]]; P(6, `Dời a[${j+1}] gán (=) a[${j}] (${a[j+1].v})`, { swp:[j+1], piv:[j] });
+            j--; P(7, `Giảm j đi 1 (j--) còn ${j}`, { piv:[j+1] });
+          }
+          P(9, `Đặt x (${x.v}) vào a[${j+1}] (=)`, { piv:[j+1] });
+          i++; P(10, `Tăng i lên 1 (i++) thành ${i}`); R(`B${i-1}`);
+        }
+        P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n (${n}) → Sai → kết thúc`);
+      } else if (sCur.algo === "bub_lt5") {
+        let i = 0; P(1, `Khởi tạo i gán (=) 0`);
+        while (i < n - 1) {
+          P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n - 1 (${n-1}) → Đúng`);
+          let j = n - 1; P(3, `Gán (=) j bằng n trừ (-) 1 là ${j}`);
+          while (j > 0) {
+            P(4, `Kiểm tra j (${j}) lớn hơn (>) 0 → Đúng`, { cmp:[j-1,j] });
+            const cond = a[j-1].v > a[j].v;
+            P(5, `Kiểm tra a[${j-1}] (${a[j-1].v}) lớn hơn (>) a[${j}] (${a[j].v}) → ${cond ? "Đúng" : "Sai"}`, { cmp:[j-1,j] });
+            if (cond) { [a[j-1], a[j]] = [a[j], a[j-1]]; P(6, `Hoán vị (swap) cặp kề ${a[j-1].v} ↔ ${a[j].v}`, { swp:[j-1,j] }); }
+            j--; P(7, `Giảm j đi 1 (j--) còn ${j}`);
+          }
+          P(4, `Kiểm tra j (0) lớn hơn (>) 0 → Sai → thoát vòng trong`);
+          i++; P(9, `Tăng i lên 1 (i++) thành ${i}`); R(`B${i}`);
+        }
+        P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n - 1 (${n-1}) → Sai → kết thúc`);
+      } else if (sCur.algo === "bub_lt8") {
+        let i = 0; P(1, `Khởi tạo i gán (=) 0`);
+        while (i < n - 1) {
+          P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n - 1 (${n-1}) → Đúng`);
+          let j = n - 1; P(3, `Gán (=) j bằng n trừ (-) 1 là ${j}`);
+          while (j > i) {
+            P(4, `Kiểm tra j (${j}) lớn hơn (>) i (${i}) → Đúng`, { cmp:[j-1,j] });
+            const cond = a[j].v > a[j-1].v;
+            P(5, `Kiểm tra a[${j}] (${a[j].v}) lớn hơn (>) a[${j-1}] (${a[j-1].v}) → ${cond ? "Đúng" : "Sai"}`, { cmp:[j-1,j] });
+            if (cond) {
+              const v1 = a[j].v, v0 = a[j-1].v;
+              P(6, `Lưu temp gán (=) a[${j}] (${v1})`, { swp:[j], cmp:[j-1] });
+              P(7, `Gán (=) a[${j}] bằng a[${j-1}] (${v0})`, { swp:[j-1,j] });
+              [a[j-1], a[j]] = [a[j], a[j-1]];
+              P(8, `Gán (=) a[${j-1}] bằng temp (${v1}) → đổi ${v1} ↔ ${v0}`, { swp:[j-1,j] });
+            }
+            j--; P(10, `Giảm j đi 1 (j--) còn ${j}`);
+          }
+          P(4, `Kiểm tra j (${j}) lớn hơn (>) i (${i}) → Sai → thoát vòng trong`);
+          i++; P(12, `Tăng i lên 1 (i++) thành ${i}`); R(`B${i}`);
+        }
+        P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n - 1 (${n-1}) → Sai → kết thúc`);
+      } else if (sCur.algo === "sel_lt9") {
+        let i = n - 1, st = 1; P(1, `Khởi tạo i gán (=) n trừ (-) 1 là ${i}`);
+        while (i > 0) {
+          P(2, `Kiểm tra i (${i}) lớn hơn (>) 0 → Đúng`, { piv:[i] });
+          let m = 0; P(3, `Gán (=) m bằng 0 (a[0] là ${a[0].v})`, { piv:[0] });
+          let j = 1; P(4, `Gán (=) j bằng 1`, { piv:[0], cmp:[1] });
+          while (j <= i) {
+            P(5, `Kiểm tra j (${j}) nhỏ hơn hoặc bằng (<=) i (${i}) → Đúng`, { piv:[m], cmp:[j] });
+            const cond = a[j].v > a[m].v;
+            P(6, `Kiểm tra a[${j}] (${a[j].v}) lớn hơn (>) a[${m}] (${a[m].v}) → ${cond ? "Đúng" : "Sai"}`, { piv:[m], cmp:[j] });
+            if (cond) { m = j; P(7, `Cập nhật m gán (=) ${m} (${a[m].v})`, { piv:[m] }); }
+            j++; P(8, `Tăng j lên 1 (j++) thành ${j}`, { piv:[m] });
+          }
+          P(5, `Kiểm tra j (${j}) nhỏ hơn hoặc bằng (<=) i (${i}) → Sai → thoát vòng trong`, { piv:[m] });
+          [a[i], a[m]] = [a[m], a[i]]; P(10, `Hoán vị (swap) a[${i}] và a[${m}]: ${a[i].v} ↔ ${a[m].v}`, { swp:[i,m] });
+          i--; P(11, `Giảm i đi 1 (i--) còn ${i}`); R(`B${st++}`);
+        }
+        P(2, `Kiểm tra i (0) lớn hơn (>) 0 → Sai → kết thúc`);
+      } else if (sCur.algo === "ins_lt10") {
+        let i = 1; P(1, `Khởi tạo i gán (=) 1`);
+        while (i < n) {
+          P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n (${n}) → Đúng`);
+          let t = a[i]; P(3, `Lưu khóa t gán (=) a[${i}] (${t.v})`, { piv:[i] });
+          let j = i; P(4, `Gán (=) j bằng i (${j})`, { piv:[j] });
+          while (true) {
+            const cond = j > 0 && t.v > a[j-1].v;
+            P(5, j <= 0 ? `Kiểm tra j (0) lớn hơn (>) 0 → Sai → thoát vòng lặp` : `Kiểm tra j (${j}) lớn hơn (>) 0 và (&&) t (${t.v}) lớn hơn (>) a[${j-1}] (${a[j-1].v}) → ${cond ? "Đúng" : "Sai → thoát vòng lặp"}`, { cmp: j > 0 ? [j-1] : [], piv:[j] });
+            if (!cond) break;
+            [a[j-1], a[j]] = [a[j], a[j-1]]; P(6, `Dời a[${j}] gán (=) a[${j-1}] (${a[j].v})`, { swp:[j], piv:[j-1] });
+            j--; P(7, `Giảm j đi 1 (j--) còn ${j}`, { piv:[j] });
+          }
+          P(9, `Đặt t (${t.v}) vào a[${j}] (=)`, { piv:[j] });
+          i++; P(10, `Tăng i lên 1 (i++) thành ${i}`); R(`B${i-1}`);
+        }
+        P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n (${n}) → Sai → kết thúc`);
+      } else if (sCur.algo === "int_lt11") {
+        let i = n - 1, st = 1; P(1, `Khởi tạo i gán (=) n trừ (-) 1 là ${i}`);
+        while (i > 0) {
+          P(2, `Kiểm tra i (${i}) lớn hơn (>) 0 → Đúng`, { piv:[i] });
+          let j = 0; P(3, `Gán (=) j bằng 0`, { piv:[i], cmp:[0] });
+          while (j < i) {
+            P(4, `Kiểm tra j (${j}) nhỏ hơn (<) i (${i}) → Đúng`, { piv:[i], cmp:[j] });
+            const cond = a[i].v > a[j].v;
+            P(5, `Kiểm tra a[${i}] (${a[i].v}) lớn hơn (>) a[${j}] (${a[j].v}) → ${cond ? "Đúng" : "Sai"}`, { cmp:[i,j] });
+            if (cond) { [a[i], a[j]] = [a[j], a[i]]; P(6, `Hoán vị (swap) a[${i}] và a[${j}]: ${a[i].v} ↔ ${a[j].v}`, { swp:[i,j] }); }
+            j++; P(7, `Tăng j lên 1 (j++) thành ${j}`, { piv:[i] });
+          }
+          P(4, `Kiểm tra j (${j}) nhỏ hơn (<) i (${i}) → Sai → thoát vòng trong`, { piv:[i] });
+          i--; P(9, `Giảm i đi 1 (i--) còn ${i}`); R(`B${st++}`);
+        }
+        P(2, `Kiểm tra i (0) lớn hơn (>) 0 → Sai → kết thúc`);
+      } else {
+        let i = n - 2, st = 1; P(1, `Khởi tạo i gán (=) n trừ (-) 2 là ${i}`);
+        while (i >= 0) {
+          P(2, `Kiểm tra i (${i}) lớn hơn hoặc bằng (>=) 0 → Đúng`);
+          let x = a[i]; P(3, `Lưu khóa x gán (=) a[${i}] (${x.v})`, { piv:[i] });
+          let j = i + 1; P(4, `Gán (=) j bằng i cộng (+) 1 (${j})`, { piv:[i], cmp:[j] });
+          while (true) {
+            const cond = j < n && x.v < a[j].v;
+            P(5, j >= n ? `Kiểm tra j (${j}) nhỏ hơn (<) n (${n}) → Sai → thoát vòng lặp` : `Kiểm tra j (${j}) nhỏ hơn (<) n (${n}) và (&&) x (${x.v}) nhỏ hơn (<) a[${j}] (${a[j].v}) → ${cond ? "Đúng" : "Sai → thoát vòng lặp"}`, { cmp: j < n ? [j] : [], piv:[j-1] });
+            if (!cond) break;
+            [a[j-1], a[j]] = [a[j], a[j-1]]; P(6, `Dời a[${j-1}] gán (=) a[${j}] (${a[j-1].v})`, { swp:[j-1], piv:[j] });
+            j++; P(7, `Tăng j lên 1 (j++) thành ${j}`, { piv:[j-1] });
+          }
+          P(9, `Đặt x (${x.v}) vào a[${j-1}] (=)`, { piv:[j-1] });
+          i--; P(10, `Giảm i đi 1 (i--) còn ${i}`); R(`B${st++}`);
+        }
+        P(2, `Kiểm tra i (-1) lớn hơn hoặc bằng (>=) 0 → Sai → kết thúc`);
       }
       P(0, "Hoàn tất", { srt: a.map((_,i)=>i) });
 
@@ -1229,16 +1504,31 @@
     if (window.ResizeObserver) new ResizeObserver(() => { if (!document.getElementById("v-sort").classList.contains("hidden")) drawSort(); }).observe(document.getElementById("sortBars"));
     else window.addEventListener("resize", () => { if (!document.getElementById("v-sort").classList.contains("hidden")) drawSort(); });
 
-    /* ==================== 2. AVL (SMOOTH NODE & EDGE GLIDE · 1500ms) ==================== */
+    /* ==================== 2. AVL (SMOOTH NODE & EDGE GLIDE · 18 ĐỀ) ==================== */
     const A_PRE = {
-      basic: { init:[40,20,60,10,30,50,70], initMsg:"Cây mẫu 7 nút — Bấm ▶ xem Thêm, Xóa (0/1/2 con) hoặc đọc cây", ins:[55], del:[10,50,40], traceIns:true },
-      de1: { ins:[82,20,63,24,14,48,81,23,69,71,27,80,17,47], del:[81,17] },
-      de2: { ins:[31,78,35,54,11,55,77,40,51,67,85,24,39,23], del:[67,54] },
-      de3: { ins:[15,20,24,10,13,7,30,36,25,42,12,5], del:[20,24] },
-      de4: { init:[41,20,11,29,32,65,50,91,72,99], initMsg:"Câu a: Dựng BST từ NLR (41,20,11,29,32,65,50,91,72,99) — không xoay", bstIns:[40,35], rebalance:true, del:[50,29] },
-      de5: { init:[6,11,12,8,9,7,3,4,2,1], initMsg:"Câu a: Dựng BST từ LRN đọc ngược từ gốc 6 — Cây đã cân bằng", ins:[5,10], del:[9,7] },
-      de6: { init:[5,3,9,2,4,7,11,1,6,8], initMsg:"Cây AVL đề cho (Level: 5,3,9,2,4,7,11,1,6,8) — Bấm ▶ Pre (NLR) xem câu b", del:[4,2,1], afterIns:[15] }
+      basic: { label:"Cơ bản", init:[40,20,60,10,30,50,70], initMsg:"Cây mẫu 7 nút — Bấm ▶ xem Thêm, Xóa (0/1/2 con) hoặc đọc cây", ins:[55], del:[10,50,40], traceIns:true },
+      de1: { label:"Đề 1", ins:[82,20,63,24,14,48,81,23,69,71,27,80,17,47], del:[81,17] },
+      de2: { label:"Đề 2", ins:[31,78,35,54,11,55,77,40,51,67,85,24,39,23], del:[67,54] },
+      de3: { label:"Đề 3", ins:[15,20,24,10,13,7,30,36,25,42,12,5], del:[20,24] },
+      de4: { label:"Đề 4", init:[41,20,11,29,32,65,50,91,72,99], initMsg:"Câu a: Dựng BST từ NLR (41,20,11,29,32,65,50,91,72,99) — không xoay", bstIns:[40,35], rebalance:true, del:[50,29] },
+      de5: { label:"Đề 5", init:[6,11,12,8,9,7,3,4,2,1], initMsg:"Câu a: Dựng BST từ LRN đọc ngược từ gốc 6 — Cây đã cân bằng", ins:[5,10], del:[9,7] },
+      de6: { label:"Đề 6", init:[5,3,9,2,4,7,11,1,6,8], initMsg:"Cây AVL đề cho (Level: 5,3,9,2,4,7,11,1,6,8) — Bấm ▶ Pre (NLR) xem câu b", del:[4,2,1], afterIns:[15] },
+      lt01: { label:"LT 01", init:[22,8,40,6,18,37,52,12,34,50], initMsg:"LT 01: Cây AVL đề cho (Level: 22,8,40,6,18,37,52,12,34,50)", del:[40,6,18], afterIns:[2] },
+      lt02: { label:"LT 02", init:[23,12,50,3,20,47,55,1,15,35], initMsg:"LT 02: Cây AVL đề cho (Level: 23,12,50,3,20,47,55,1,15,35)", del:[15,20,3], afterIns:[44] },
+      lt03: { label:"LT 03", init:[64,80,90,68,13,52,56,16,9,7], initMsg:"LT 03: BST từ LRN đọc ngược từ gốc 64 — Cây đã cân bằng", ins:[82,87], del:[52,68] },
+      lt04: { label:"LT 04", init:[60,34,23,21,50,44,56,80,63,94], initMsg:"LT 04: BST từ NLR (60,34,23,21,50,44,56,80,63,94)", ins:[48,52], del:[44,50] },
+      lt05: { label:"LT 05", init:[56,21,16,41,32,63,60,92,68], initMsg:"LT 05: BST từ NLR (56,21,16,41,32,63,60,92,68)", bstIns:[28,73], rebalance:true, del:[28,21] },
+      lt06: { label:"LT 06", ins:[47,87,80,92,22,9,59,26,50,73], del:[22,87] },
+      lt07: { label:"LT 07", init:[59,75,92,15,47,54,40,9,6], initMsg:"LT 07: BST từ LRN đọc ngược từ gốc 59", bstIns:[81,45], rebalance:true, del:[15,54] },
+      lt08: { label:"LT 08", ins:[54,30,46,73,82,68,70,20,89,61,15], del:[61,54] },
+      lt09: { label:"LT 09", ins:[70,87,72,91,17,63,75,52,59,79,43], del:[63,91] },
+      lt10: { label:"LT 10", ins:[71,12,6,18,3,31,85,20,73,28,34], del:[20,85] },
+      lt11: { label:"LT 11", ins:[79,52,73,49,44,63,75,95,29,86,69,37], del:[52,75] },
+      lt12: { label:"LT 12", init:[57,77,82,74,68,22,35,55,49,28,6,19], initMsg:"LT 12: BST từ NRL (57,77,82,74,68,22,35,55,49,28,6,19)", del:[82,35], afterIns:[92,88] }
     };
+    document.getElementById("avlPills").innerHTML = Object.entries(A_PRE).map(([k, v]) =>
+      `<button class="btn a-pre" data-k="${k}" onclick="loadAVL('${k}')">${v.label}</button>`
+    ).join("");
     let aRoot = null, aSteps = [], aIdx = 0, prevPosMap = {};
     let travMode = null, travSeq = [], travPos = -1;
     const ah = n => n ? n.h : 0, bf = n => n ? ah(n.l) - ah(n.r) : 0;
@@ -2016,6 +2306,246 @@
               { l1:["An(RHM:1)","Binh(TMH:4!)","Chi(CXK:1)"], t1:{}, hi:[1], ln:[14], m:`Dịch pW trỏ sang kế tiếp (->pNext) là NULL` },
               { l1:["An(RHM:1)","Binh(TMH:4!)","Chi(CXK:1)"], t1:{}, hi:[1], ln:[9], m:`Vòng lặp: pW bằng (==) NULL → Sai → Hoàn tất ✓` }
             ]
+          }
+        ]
+      },
+      lt01: {
+        label: "LT 01 · Quầy vé",
+        parts: [
+          {
+            id: "a", label: "a–c. themKhach & tính tiền",
+            code: `int QuayVe::tongTien() {\n  int tong = 0;\n  KhachHang* pW = pHead;\n  while (pW != NULL) {\n    int gia = (pW->sMaLoaiVe=="VP") ? 100 : (pW->sMaLoaiVe=="DO" ? 160 : 70);\n    tong += pW->iSoVe * gia;\n    pW = pW->pNext;\n  }\n  return tong;\n}`,
+            steps: traceLoopAccum(
+              [{lbl:"An(VP:2)",v1:200},{lbl:"Binh(TH:3)",v1:210},{lbl:"Chi(DO:1)",v1:160}],
+              { initLn:2, initMsg:"Khởi tạo tong gán (=) 0", headLn:3, whLn:4, ifLn:5, pred:()=>true,
+                ifMsg:x=>`Xác định giá vé của ${x.lbl} (VP=100, DO=160, TH=70)`,
+                body1:6, b1Msg:(x,t)=>`Cộng dồn (+=) ${x.v1} nghìn vào tong thành ${t} nghìn`,
+                nextLn:7, end1:9, e1Msg:t=>`Trả về (return) tổng tiền là ${t} nghìn đồng ✓` }
+            )
+          },
+          {
+            id: "de", label: "d–e. phucVu & nhanKhach",
+            code: `void QuayVe::nhanKhach(QuayVe& qv) {\n  if (qv.pHead == NULL) return;\n  if (pHead == NULL) {\n    pHead = qv.pHead;\n    pTail = qv.pTail;\n  } else {\n    pTail->pNext = qv.pHead;\n    pTail = qv.pTail;\n  }\n  qv.pHead = qv.pTail = NULL;\n}`,
+            steps: [
+              { l1:["An","Binh"], l2:["Chi","Dung"], l2Title:"Quầy qv (đóng cửa)", t1:{1:"pTail"}, t2:{0:"qv.pHead",1:"qv.pTail"}, ln:[2], m:"Kiểm tra qv.pHead bằng (==) NULL → Sai (quầy qv đang có khách)" },
+              { l1:["An","Binh"], l2:["Chi","Dung"], l2Title:"Quầy qv (đóng cửa)", t1:{0:"pHead",1:"pTail"}, t2:{0:"qv.pHead"}, ln:[3], m:"Kiểm tra pHead bằng (==) NULL → Sai (quầy mở đang có khách)" },
+              { l1:["An","Binh","Chi","Dung"], l2:["Chi","Dung"], l2Title:"Quầy qv (đóng cửa)", t1:{1:"pTail",2:"qv.pHead"}, hi:[2,3], ln:[7], m:"Ngược lại (else): nối pTail trỏ tới (->pNext) bằng (=) qv.pHead (Chi)" },
+              { l1:["An","Binh","Chi","Dung"], l2:["Chi","Dung"], l2Title:"Quầy qv (đóng cửa)", t1:{3:"pTail"}, hi:[2,3], ln:[8], m:"Cập nhật gán (=) pTail bằng qv.pTail (Dung)" },
+              { l1:["An","Binh","Chi","Dung"], l2:[], l2Title:"Quầy qv (đóng cửa)", hi:[0,1,2,3], ln:[10], m:"Gán (=) qv.pHead và qv.pTail bằng NULL — Chuyển khách xong ✓" }
+            ]
+          }
+        ]
+      },
+      lt02: {
+        label: "LT 02 · Máy tính",
+        parts: [
+          {
+            id: "ac", label: "a–c. Lọc máy Dell (DE)",
+            code: `void DSMayTinh::xuatDell() {\n  MayTinh* pW = pHead;\n  while (pW != NULL) {\n    if (pW->sMaHang == "DE")\n      xuat1(pW);\n    pW = pW->pNext;\n  }\n}`,
+            steps: traceLoopAccum(
+              [{lbl:"DE01(Dell)",h:"DE"},{lbl:"AS02(Asus)",h:"AS"},{lbl:"DE05(Dell)",h:"DE"}],
+              { headLn:2, whLn:3, ifLn:4, pred:x=>x.h==="DE",
+                ifMsg:(x,ok)=>`Kiểm tra mã hãng của ${x.lbl} bằng (==) "DE"? → ${ok?"Đúng":"Sai"}`,
+                body1:5, b1Msg:x=>`Gọi xuat1(pW) → in thông tin ${x.lbl} ✓`, nextLn:6 }
+            )
+          },
+          {
+            id: "e", label: "e. Đưa máy gấp lên đầu",
+            code: `void DSMayTinh::duaLenDau(string soMay) {\n  MayTinh *pW = pHead, *pPre = NULL;\n  while (pW != NULL && pW->sSoMay != soMay) {\n    pPre = pW; pW = pW->pNext;\n  }\n  if (pW == NULL || pPre == NULL) return;\n  pPre->pNext = pW->pNext;\n  if (pW == pTail) pTail = pPre;\n  pW->pNext = pHead;\n  pHead = pW;\n}`,
+            steps: [
+              { l1:["DE01","AS02","LE03"], t1:{0:"pW"}, ln:[2], m:`Đưa LE03 lên đầu: gán (=) pW là DE01, pPre là NULL` },
+              { l1:["DE01","AS02","LE03"], t1:{1:"pPre",2:"pW"}, w:[2], ln:[3], m:`Duyệt tới khi pW (LE03) khác (!=) LE03 → Sai (tìm thấy ở cuối!)` },
+              { l1:["DE01","AS02","LE03"], t1:{1:"pPre",2:"pW"}, w:[2], ln:[6], m:`Kiểm tra pW bằng (==) NULL hoặc (||) pPre bằng (==) NULL → Sai` },
+              { l1:["DE01","AS02","LE03"], t1:{1:"pPre",2:"pW"}, w:[2], ln:[7], m:`Gỡ LE03: nối pPre trỏ tới (->pNext) bằng (=) pW->pNext (NULL)` },
+              { l1:["DE01","AS02","LE03"], t1:{1:"pPre/pTail",2:"pW"}, w:[2], ln:[8], m:`Kiểm tra pW bằng (==) pTail → Đúng → cập nhật pTail gán (=) AS02` },
+              { l1:["LE03","DE01","AS02"], t1:{0:"pW",1:"pHead",2:"pTail"}, hi:[0], ln:[9], m:`Nối pW trỏ tới (->pNext) bằng (=) pHead cũ (DE01)` },
+              { l1:["LE03","DE01","AS02"], t1:{0:"pHead",2:"pTail"}, hi:[0], ln:[10], m:`Cập nhật gán (=) pHead bằng LE03 — Hoàn tất ✓` }
+            ]
+          }
+        ]
+      },
+      lt03: {
+        label: "LT 03 · Kỳ thủ",
+        parts: [
+          {
+            id: "a", label: "a. ThemKyThu (Elo ↓)",
+            code: `KyThu* BangXepHang::ThemKyThu(KyThu k) {\n  KyThu *pW = pHead, *pPre = NULL;\n  while (pW != NULL && pW->iElo > k.iElo) {\n    pPre = pW; pW = pW->pNext;\n  }\n  KyThu* pAdd = new KyThu(k);\n  pAdd->pNext = pW;\n  if (pPre == NULL) pHead = pAdd;\n  else pPre->pNext = pAdd;\n  if (pW == NULL) pTail = pAdd;\n  return pAdd;\n}`,
+            steps: traceInsert(["An(2400)","Binh(2200)","Chi(1900)"], "Dung(2100)", s => +s.match(/\d+/)[0] > 2100, (s, ok) => `Elo của ${s} lớn hơn (>) 2100? → ${ok?"Đúng (đi tiếp)":"Sai (dừng!)"}`, false)
+          },
+          {
+            id: "b", label: "b. LietKeGiaiTre (sau 2005)",
+            code: `void BangXepHang::LietKeGiaiTre(int iNam) {\n  KyThu* pW = pHead;\n  while (pW != NULL) {\n    if (pW->iNamSinh > iNam)\n      xuat1(pW);\n    pW = pW->pNext;\n  }\n}`,
+            steps: traceLoopAccum(
+              [{lbl:"An(2002)",y:2002},{lbl:"Binh(2007)",y:2007},{lbl:"Chi(2005)",y:2005}],
+              { headLn:2, whLn:3, ifLn:4, pred:x=>x.y>2005,
+                ifMsg:(x,ok)=>`Kiểm tra năm sinh ${x.lbl} lớn hơn (>) 2005? → ${ok?"Đúng":"Sai"}`,
+                body1:5, b1Msg:x=>`In thông tin kỳ thủ giải trẻ ${x.lbl} ✓`, nextLn:6 }
+            )
+          }
+        ]
+      },
+      lt04: {
+        label: "LT 04 · Đội xe",
+        parts: [
+          {
+            id: "a", label: "a. ThemXe (biển số ↑)",
+            code: `Xe* DoiXe::ThemXe(Xe x) {\n  Xe *pW = pHead, *pPre = NULL;\n  while (pW != NULL && pW->sBienSo < x.sBienSo) {\n    pPre = pW; pW = pW->pNext;\n  }\n  Xe* pAdd = new Xe(x);\n  pAdd->pNext = pW;\n  if (pPre == NULL) pHead = pAdd;\n  else pPre->pNext = pAdd;\n  if (pW == NULL) pTail = pAdd;\n  return pAdd;\n}`,
+            steps: traceInsert(["51A-10","51A-40","51A-90"], "51A-60", s => s < "51A-60", (s, ok) => `${s} nhỏ hơn (<) 51A-60 → ${ok?"Đúng":"Sai (dừng!)"}`, false)
+          },
+          {
+            id: "c", label: "c. DuaDiBaoTri (n = 2 cũ nhất)",
+            code: `void DoiXe::DuaDiBaoTri(int n) {\n  while (n > 0 && pHead != NULL) {\n    Xe *pMin = pHead, *pPreMin = NULL;\n    Xe *pW = pHead, *pPre = NULL;\n    while (pW != NULL) {\n      if (pW->iNamSX < pMin->iNamSX) {\n        pMin = pW; pPreMin = pPre;\n      }\n      pPre = pW; pW = pW->pNext;\n    }\n    cout << pMin->sBienSo << " " << pMin->sLoaiXe << endl;\n    if (pPreMin == NULL) pHead = pMin->pNext;\n    else pPreMin->pNext = pMin->pNext;\n    if (pMin == pTail) pTail = pPreMin;\n    delete pMin; n--;\n  }\n}`,
+            steps: tracePopMinN([{lbl:"51A(2020)",out:"51A",d:2020},{lbl:"51B(2017)",out:"51B",d:2017},{lbl:"51C(2019)",out:"51C",d:2019}], 2, false)
+          }
+        ]
+      },
+      lt05: {
+        label: "LT 05 · Tài khoản",
+        parts: [
+          {
+            id: "b", label: "b. thucHienGD (rút ≥ 50)",
+            code: `bool TaiKhoan::thucHienGD(GiaoDich g) {\n  if (g.iLoai == 1) iSoDu += g.iSoTien;\n  else {\n    if (iSoDu - g.iSoTien < 50) return false;\n    iSoDu -= g.iSoTien;\n  }\n  dsGD.themCuoi(g);\n  return true;\n}`,
+            steps: [
+              { l1:["GD1(+200)"], t1:{0:"pTail"}, hi:[0], ln:[1], m:"Số dư hiện tại là 200. Gọi rút 180 (loại bằng (==) 2)" },
+              { l1:["GD1(+200)"], w:[0], ln:[2], m:"Kiểm tra g.iLoai (2) bằng (==) 1 → Sai → sang nhánh rút tiền (else)" },
+              { l1:["GD1(+200)"], w:[0], ln:[4], m:"Kiểm tra 200 trừ (-) 180 bằng 20 nhỏ hơn (<) 50 → Đúng → trả về (return) false!" },
+              { l1:["GD1(+200)"], hi:[0], ln:[1], m:"Gọi rút 100 (loại 2): 200 trừ (-) 100 bằng 100 không nhỏ hơn (<) 50" },
+              { l1:["GD1(+200)"], hi:[0], ln:[5], m:"Giảm số dư (-=) 100 còn 100 nghìn" },
+              { l1:["GD1(+200)","GD2(-100)"], t1:{1:"pTail"}, hi:[1], ln:[7], m:"Thêm GD2(-100) vào cuối danh sách giao dịch" },
+              { l1:["GD1(+200)","GD2(-100)"], hi:[0,1], ln:[8], m:"Trả về (return) true — Giao dịch thành công ✓" }
+            ]
+          },
+          {
+            id: "c", label: "c. tinhTongTien theo loại",
+            code: `long TaiKhoan::tinhTongTien(int iLoai) {\n  long tong = 0;\n  GiaoDich* pW = dsGD.pHead;\n  while (pW != NULL) {\n    if (pW->iLoai == iLoai)\n      tong += pW->iSoTien;\n    pW = pW->pNext;\n  }\n  return tong;\n}`,
+            steps: traceLoopAccum(
+              [{lbl:"Nạp 200",l:1,v1:200},{lbl:"Rút 100",l:2,v1:100},{lbl:"Nạp 150",l:1,v1:150}],
+              { initLn:2, initMsg:"Khởi tạo tong gán (=) 0", headLn:3, whLn:4, ifLn:5, pred:x=>x.l===1,
+                ifMsg:(x,ok)=>`Kiểm tra loại của ${x.lbl} bằng (==) 1 (Nạp)? → ${ok?"Đúng":"Sai"}`,
+                body1:6, b1Msg:(x,t)=>`Cộng dồn (+=) ${x.v1} vào tong thành ${t}`,
+                nextLn:7, end1:9, e1Msg:t=>`Trả về (return) tổng tiền nạp là ${t} nghìn ✓` }
+            )
+          }
+        ]
+      },
+      lt06: {
+        label: "LT 06 · Chuyến đi",
+        parts: [
+          {
+            id: "d", label: "d. daoLichTrinh (đảo DSLK)",
+            code: `void ChuyenDi::daoLichTrinh() {\n  DiaDiem *pPre = NULL, *pCur = pHead;\n  pTail = pHead;\n  while (pCur != NULL) {\n    DiaDiem* pSau = pCur->pNext;\n    pCur->pNext = pPre;\n    pPre = pCur;\n    pCur = pSau;\n  }\n  pHead = pPre;\n}`,
+            steps: [
+              { l1:["A","B","C"], t1:{0:"pCur"}, ln:[2], m:"Khởi tạo pPre gán (=) NULL, pCur gán (=) pHead (A)" },
+              { l1:["A","B","C"], t1:{0:"pCur/pTail"}, ln:[3], m:"Gán (=) pTail mới bằng pHead cũ (A sẽ thành nút cuối)" },
+              { l1:["A","B","C"], t1:{0:"pCur",1:"pSau"}, w:[0], ln:[5], m:"Lượt 1: lưu pSau là B, đổi chiều A->pNext về NULL, tiến pPre=A, pCur=B" },
+              { l1:["B","A","C"], t1:{0:"pCur",1:"pPre",2:"pSau"}, w:[0], ln:[6], m:"Lượt 2: lưu pSau là C, đổi chiều B->pNext trỏ về A" },
+              { l1:["C","B","A"], t1:{0:"pPre",2:"pTail"}, hi:[0,1,2], ln:[10], m:"Lượt 3: đổi C->pNext về B, pCur bằng (==) NULL → gán (=) pHead là C ✓" }
+            ]
+          }
+        ]
+      },
+      lt07: {
+        label: "LT 07 · Khách sạn",
+        parts: [
+          {
+            id: "a", label: "a. ThemPhieu (mã ↑)",
+            code: `PhieuDat* KhachSan::ThemPhieu(PhieuDat pd) {\n  PhieuDat *pW = pHead, *pPre = NULL;\n  while (pW != NULL && pW->sMaPhieu < pd.sMaPhieu) {\n    pPre = pW; pW = pW->pNext;\n  }\n  PhieuDat* pAdd = new PhieuDat(pd);\n  pAdd->pNext = pW;\n  if (pPre == NULL) pHead = pAdd;\n  else pPre->pNext = pAdd;\n  if (pW == NULL) pTail = pAdd;\n  return pAdd;\n}`,
+            steps: traceInsert(["P01","P04","P09"], "P06", s => s < "P06", (s, ok) => `${s} nhỏ hơn (<) P06 → ${ok?"Đúng":"Sai (dừng!)"}`, false)
+          },
+          {
+            id: "c", label: "c. HuyPhieuQuaHan",
+            code: `int KhachSan::HuyPhieuQuaHan(Date homNay) {\n  int dem = 0; PhieuDat *pW = pHead, *pPre = NULL;\n  while (pW != NULL) {\n    PhieuDat* pSau = pW->pNext;\n    if (pW->dNgayNhan.somHon(homNay)) {\n      if (pPre == NULL) pHead = pSau; else pPre->pNext = pSau;\n      if (pW == pTail) pTail = pPre;\n      delete pW; dem++;\n    } else pPre = pW;\n    pW = pSau;\n  }\n  return dem;\n}`,
+            steps: [
+              { l1:["P01(10/12)","P04(29/12)","P09(05/12)"], t1:{0:"pW",1:"pSau"}, w:[0], ln:[4], m:"Hôm nay 20/12: lưu pSau là P04, kiểm tra P01(10/12) sớm hơn (<) 20/12 → Đúng!" },
+              { l1:["P04(29/12)","P09(05/12)"], t1:{0:"pW"}, hi:[0], ln:[8], m:"Gỡ P01 ở đầu (pHead = P04), giải phóng (delete) P01, tăng dem (++) thành 1" },
+              { l1:["P04(29/12)","P09(05/12)"], t1:{0:"pPre",1:"pW"}, w:[1], ln:[9], m:"P04(29/12) không quá hạn → giữ lại, tiến pPre = P04, sang P09(05/12)" },
+              { l1:["P04(29/12)"], hi:[0], ln:[12], m:"P09(05/12) quá hạn ở cuối → pTail = P04, delete P09, dem=2 → trả về 2 ✓" }
+            ]
+          }
+        ]
+      },
+      lt08: {
+        label: "LT 08 · Xưởng in",
+        parts: [
+          {
+            id: "b", label: "b. xuatDonLonNhat",
+            code: `void XuongIn::xuatDonLonNhat() {\n  if (pHead == NULL) return;\n  int mx = pHead->iSoBan;\n  for (DonIn* p = pHead->pNext; p != NULL; p = p->pNext)\n    if (p->iSoBan > mx) mx = p->iSoBan;\n  for (DonIn* p = pHead; p != NULL; p = p->pNext)\n    if (p->iSoBan == mx) xuat1(p);\n}`,
+            steps: [
+              { l1:["D1(200)","D2(500)","D3(500)"], t1:{0:"mx=200"}, ln:[3], m:"Lượt 1 tìm max: khởi tạo mx gán (=) 200" },
+              { l1:["D1(200)","D2(500)","D3(500)"], t1:{1:"p"}, hi:[1], ln:[5], m:"Kiểm tra D2 (500) lớn hơn (>) mx (200) → Đúng → cập nhật mx = 500" },
+              { l1:["D1(200)","D2(500)","D3(500)"], t1:{2:"p"}, hi:[1,2], ln:[7], m:"Lượt 2 duyệt lại: xuất tất cả đơn có số bản bằng (==) 500 → D2, D3 ✓" }
+            ]
+          },
+          {
+            id: "c", label: "c. inDon (n = 2 hạn sớm)",
+            code: `void XuongIn::inDon(int n) {\n  while (n > 0 && pHead != NULL) {\n    DonIn *pMin = pHead, *pPreMin = NULL;\n    DonIn *pW = pHead, *pPre = NULL;\n    while (pW != NULL) {\n      if (pW->dHanGiao.somHon(pMin->dHanGiao)) {\n        pMin = pW; pPreMin = pPre;\n      }\n      pPre = pW; pW = pW->pNext;\n    }\n    cout << pMin->sMaDon << " " << pMin->sTenKhach << endl;\n    if (pPreMin == NULL) pHead = pMin->pNext;\n    else pPreMin->pNext = pMin->pNext;\n    if (pMin == pTail) pTail = pPreMin;\n    delete pMin; n--;\n  }\n}`,
+            steps: tracePopMinN([{lbl:"D1(15/1)",out:"D1",d:20270115},{lbl:"D2(03/1)",out:"D2",d:20270103},{lbl:"D3(10/1)",out:"D3",d:20270110}], 2, false)
+          }
+        ]
+      },
+      lt09: {
+        label: "LT 09 · Thiết bị",
+        parts: [
+          {
+            id: "a", label: "a. nhapTB (cộng nếu trùng mã)",
+            code: `ThietBi* KhoThietBi::nhapTB(ThietBi t) {\n  ThietBi *pW = pHead, *pPre = NULL;\n  while (pW != NULL && pW->sMaTB < t.sMaTB) {\n    pPre = pW; pW = pW->pNext;\n  }\n  if (pW != NULL && pW->sMaTB == t.sMaTB) {\n    pW->iSoLuong += t.iSoLuong;\n    return pW;\n  }\n  ThietBi* pAdd = new ThietBi(t);\n  pAdd->pNext = pW;\n  if (pPre == NULL) pHead = pAdd; else pPre->pNext = pAdd;\n  if (pW == NULL) pTail = pAdd;\n  return pAdd;\n}`,
+            steps: [
+              { l1:["TB1(5)","TB3(8)","TB7(2)"], t1:{0:"pW"}, ln:[2], m:"Nhập TB3(+4): khởi tạo pW gán (=) TB1, pPre gán (=) NULL" },
+              { l1:["TB1(5)","TB3(8)","TB7(2)"], t1:{0:"pPre",1:"pW"}, hi:[1], ln:[3], m:"TB1 < TB3 → tiến sang TB3; tại TB3: TB3 < TB3 → Sai → dừng vòng lặp" },
+              { l1:["TB1(5)","TB3(8)","TB7(2)"], t1:{0:"pPre",1:"pW"}, w:[1], ln:[6], m:"Kiểm tra pW khác (!=) NULL và (&&) mã bằng (==) TB3 → Đúng (trùng mã!)" },
+              { l1:["TB1(5)","TB3(12)","TB7(2)"], t1:{1:"pW"}, hi:[1], ln:[7], m:"Cộng dồn (+=) 4 vào số lượng TB3: 8 + 4 = 12 (không tạo nút mới)" },
+              { l1:["TB1(5)","TB3(12)","TB7(2)"], t1:{1:"pW"}, hi:[1], ln:[8], m:"Trả về (return) con trỏ pW (TB3) — Hoàn tất ✓" }
+            ]
+          }
+        ]
+      },
+      lt10: {
+        label: "LT 10 · Đại lý sữa",
+        parts: [
+          {
+            id: "c", label: "c. BanSua (n = 7 thùng)",
+            code: `void DaiLy::BanSua(int n) {\n  while (n > 0 && pHead != NULL) {\n    LoSua *pMin = timHanSomNhat();\n    int lay = (pMin->iSoThung <= n) ? pMin->iSoThung : n;\n    cout << pMin->sMaLo << " " << lay << endl;\n    pMin->iSoThung -= lay;\n    n -= lay;\n    if (pMin->iSoThung == 0) xoaNode(pMin);\n  }\n}`,
+            steps: [
+              { l1:["L1(5th · 10/1)","L2(6th · 02/1)","L3(4th · 20/1)"], t1:{1:"pMin"}, w:[1], ln:[3], m:"Cần bán n = 7 thùng: tìm lô hạn sớm nhất → L2 (6 thùng, 02/1)" },
+              { l1:["L1(5th · 10/1)","L2(6th · 02/1)","L3(4th · 20/1)"], t1:{1:"pMin"}, w:[1], ln:[4], m:"L2 có 6 nhỏ hơn hoặc bằng (<=) 7 → lấy hết 6 thùng ở L2" },
+              { l1:["L1(5th · 10/1)","L3(4th · 20/1)"], res:["L2: 6 thùng"], resTitle:"Đã bán & cập nhật kho", ln:[8], m:"L2 còn 0 thùng → xóa lô L2 khỏi danh sách; n giảm (-=) còn 1 thùng" },
+              { l1:["L1(4th · 10/1)","L3(4th · 20/1)"], res:["L2: 6 thùng","L1: 1 thùng"], resTitle:"Đã bán & cập nhật kho", hi:[0], ln:[6], m:"Lượt 2: lấy 1 thùng ở L1 (còn 4 thùng), n bằng (==) 0 → Hoàn tất ✓" }
+            ]
+          }
+        ]
+      },
+      lt11: {
+        label: "LT 11 · Sân bóng",
+        parts: [
+          {
+            id: "a", label: "a. ThemLuot (không trùng giờ)",
+            code: `LuotThue* SanBong::ThemLuot(LuotThue t) {\n  LuotThue *pW = pHead, *pPre = NULL;\n  while (pW != NULL && pW->iBatDau < t.iBatDau) {\n    pPre = pW; pW = pW->pNext;\n  }\n  if (pPre != NULL && pPre->iKetThuc > t.iBatDau) return NULL;\n  if (pW != NULL && t.iKetThuc > pW->iBatDau) return NULL;\n  LuotThue* pAdd = new LuotThue(t);\n  pAdd->pNext = pW;\n  if (pPre == NULL) pHead = pAdd; else pPre->pNext = pAdd;\n  if (pW == NULL) pTail = pAdd;\n  return pAdd;\n}`,
+            steps: [
+              { l1:["7h-9h","14h-16h"], t1:{0:"pPre",1:"pW"}, ln:[3], m:"Thêm lượt 9h-11h: 7 < 9 → tiến pPre = 7h-9h, dừng tại pW = 14h-16h" },
+              { l1:["7h-9h","14h-16h"], t1:{0:"pPre",1:"pW"}, hi:[0], ln:[6], m:"Kiểm tra pPre->iKetThuc (9) lớn hơn (>) 9 → Sai (chạm biên 9h được phép!)" },
+              { l1:["7h-9h","14h-16h"], t1:{0:"pPre",1:"pW"}, hi:[1], ln:[7], m:"Kiểm tra t.iKetThuc (11) lớn hơn (>) pW->iBatDau (14) → Sai (không trùng!)" },
+              { l1:["7h-9h","9h-11h","14h-16h"], t1:{0:"pPre",1:"pAdd",2:"pW"}, hi:[1], ln:[12], m:"Cấp phát (new) và chèn 9h-11h giữa pPre và pW → trả về pAdd ✓" }
+            ]
+          }
+        ]
+      },
+      lt12: {
+        label: "LT 12 · Giải chạy",
+        parts: [
+          {
+            id: "a", label: "a. ThemKetQua (2 tiêu chí)",
+            code: `VanDongVien* BangKetQua::ThemKetQua(VanDongVien v) {\n  VanDongVien *pW = pHead, *pPre = NULL;\n  while (pW != NULL &&\n    (pW->iThoiGian < v.iThoiGian ||\n    (pW->iThoiGian == v.iThoiGian && pW->iSoAo < v.iSoAo))) {\n    pPre = pW; pW = pW->pNext;\n  }\n  VanDongVien* pAdd = new VanDongVien(v);\n  pAdd->pNext = pW;\n  if (pPre == NULL) pHead = pAdd;\n  else pPre->pNext = pAdd;\n  if (pW == NULL) pTail = pAdd;\n  return pAdd;\n}`,
+            steps: traceInsert(
+              ["#12(300s)","#05(320s)","#19(320s)","#08(350s)"], "#11(320s)",
+              s => { const m = s.match(/#(\d+)\((\d+)s\)/); const t = +m[2], a = +m[1]; return t < 320 || (t === 320 && a < 11); },
+              (s, ok) => `${s} đứng trước #11(320s)? → ${ok?"Đúng (đi tiếp)":"Sai (dừng!)"}`,
+              true
+            )
+          },
+          {
+            id: "c", label: "c. GopKetQua (2 đợt)",
+            code: `void BangKetQua::GopKetQua(BangKetQua& b) {\n  VanDongVien *p1 = pHead, *p2 = b.pHead;\n  pHead = pTail = NULL;\n  while (p1 != NULL || p2 != NULL) {\n    VanDongVien* pMin;\n    if (p2 == NULL || (p1 != NULL && dungTruoc(*p1, *p2))) {\n      pMin = p1; p1 = p1->pNext;\n    } else { pMin = p2; p2 = p2->pNext; }\n    if (pHead == NULL) pHead = pMin; else pTail->pNext = pMin;\n    pTail = pMin;\n  }\n  b.pHead = b.pTail = NULL;\n}`,
+            steps: traceMerge(["300s","325s","360s"], ["310s","340s"])
           }
         ]
       }

@@ -628,7 +628,7 @@
               <button type="button" class="act" data-pane="code">Code từng dòng</button>
               <button type="button" data-pane="table">Bảng vòng ngoài</button>
             </div>
-            <div class="side-head mob-p-code"><span>Mã nguồn gốc từ Slide 2026–2027</span><strong id="sortFix" style="color:var(--accent);"></strong></div>
+            <div class="side-head mob-p-code"><span>Mã nguồn chuẩn (phiên bản xuôi)</span><strong id="sortFix" style="color:var(--accent);"></strong></div>
             <div class="code-box compact mob-p-code" id="sortCode"></div>
             <div class="side-head mob-p-table"><span>Bảng vòng ngoài (bấm để nhảy)</span></div>
             <div class="scroll mob-p-table" id="sortTable"></div>
@@ -636,9 +636,9 @@
         </div>
       </div>
       <div class="tips">
-        <div class="tip"><b>Interchange &amp; Selection</b><strong>Interchange</strong>: so <code>a[j]</code> với <code>a[i]</code> và hoán vị ngay trong vòng trong. <strong>Selection</strong>: chỉ ghi nhớ <code>min</code>, hoán vị 1 lần ngoài vòng trong.</div>
-        <div class="tip sage"><b>Insertion &amp; Bubble</b><strong>Insertion</strong>: lưu <code>x = a[i]</code>, dời phần tử sang phải (không swap). <strong>Bubble</strong>: duyệt từ cuối, đổi chỗ 2 phần tử kề nhau <code>a[j]</code> và <code>a[j-1]</code>.</div>
-        <div class="tip"><b>Đảo chiều tăng ↔ giảm</b>Trong cả 4 thuật toán gốc của Slide, chỉ cần đảo duy nhất <strong>1 dấu so sánh</strong> (<code>&lt;</code> ↔ <code>&gt;</code>) giữa hai phần tử mảng.</div>
+        <div class="tip"><b>Interchange &amp; Selection</b><strong>Interchange</strong>: duyệt xuôi so <code>a[i]</code> với <code>a[j]</code> và hoán vị ngay trong vòng trong. <strong>Selection</strong>: chỉ ghi nhớ <code>min</code>, hoán vị 1 lần ngoài vòng trong.</div>
+        <div class="tip sage"><b>Insertion &amp; Bubble</b><strong>Insertion</strong>: lưu <code>x = a[i]</code>, dời phần tử sang phải (không swap). <strong>Bubble</strong>: duyệt xuôi từ đầu, đổi chỗ 2 phần tử kề nhau <code>a[j]</code> và <code>a[j+1]</code> để đẩy số lớn về cuối.</div>
+        <div class="tip"><b>Đảo chiều tăng ↔ giảm</b>Trong cả 4 thuật toán sắp xếp, chỉ cần đảo duy nhất <strong>1 dấu so sánh</strong> (<code>&lt;</code> ↔ <code>&gt;</code>) giữa hai phần tử mảng.</div>
       </div>
     </section>
 
@@ -890,20 +890,20 @@
     /* ==================== 2. SORT (4 CANONICAL SLIDE ALGORITHMS) ==================== */
     const S_DATA = [
       {
-        id:"int", label:"Đổi chỗ trực tiếp · Interchange", fix:"Giảm dần: dòng 5 → a[j] > a[i]", arr:[45, 22, 78, 16, 63, 31, 54],
-        code:`void interchangeSort(int a[], int n) {\n  int i, j;\n  for (i = 0; i < n - 1; i++)\n    for (j = i + 1; j < n; j++)\n      if (a[j] < a[i])\n        swap(a[i], a[j]);\n}`
+        id:"int", label:"Đổi chỗ trực tiếp · Interchange", fix:"Giảm dần: dòng 5 → a[i] < a[j]", arr:[45, 22, 78, 16, 63, 31, 54],
+        code:`void interchangeSort(int a[], int n) {\n  int i, j;\n  for (i = 0; i < n - 1; i++)\n    for (j = i + 1; j < n; j++)\n      if (a[i] > a[j])\n        swap(a[i], a[j]);\n}`
       },
       {
         id:"sel", label:"Sắp xếp chọn · Selection", fix:"Giảm dần: dòng 5 → a[j] > a[min]", arr:[45, 22, 78, 16, 63, 31, 54],
-        code:`void selectionSort(int a[], int n) {\n  for (int i = 0; i < n - 1; i++) {\n    int min = i;\n    for (int j = i + 1; j < n; j++)\n      if (a[j] < a[min])\n        min = j;\n    if (min != i)\n      swap(a[min], a[i]);\n  }\n}`
+        code:`void selectionSort(int a[], int n) {\n  for (int i = 0; i < n - 1; i++) {\n    int min = i;\n    for (int j = i + 1; j < n; j++)\n      if (a[j] < a[min])\n        min = j;\n    if (min != i)\n      swap(a[i], a[min]);\n  }\n}`
       },
       {
         id:"ins", label:"Sắp xếp chèn · Insertion", fix:"Giảm dần: dòng 4 → a[pos - 1] < x", arr:[45, 22, 78, 16, 63, 31, 54],
         code:`void insertionSort(int a[], int n) {\n  for (int i = 1; i < n; i++) {\n    int x = a[i], pos;\n    for (pos = i; pos > 0 && a[pos - 1] > x; pos--)\n      a[pos] = a[pos - 1];\n    a[pos] = x;\n  }\n}`
       },
       {
-        id:"bub", label:"Sắp xếp nổi bọt · Bubble", fix:"Giảm dần: dòng 5 → a[j] > a[j - 1]", arr:[45, 22, 78, 16, 63, 31, 54],
-        code:`void BubbleSort(int a[], int n) {\n  int i, j;\n  for (i = 0; i < n - 1; i++)\n    for (j = n - 1; j > i; j--)\n      if (a[j] < a[j - 1])\n        swap(a[j], a[j - 1]);\n}`
+        id:"bub", label:"Sắp xếp nổi bọt · Bubble", fix:"Giảm dần: dòng 5 → a[j] < a[j + 1]", arr:[45, 22, 78, 16, 63, 31, 54],
+        code:`void bubbleSort(int a[], int n) {\n  int i, j;\n  for (i = 0; i < n - 1; i++)\n    for (j = 0; j < n - 1 - i; j++)\n      if (a[j] > a[j + 1])\n        swap(a[j], a[j + 1]);\n}`
       }
     ];
     let sCur = S_DATA[0], sSteps = [], sPass = [], sIdx = 0, barEls = {};
@@ -928,8 +928,8 @@
           P(3, `Vòng ngoài: i (${i}) nhỏ hơn (<) n - 1 (${n-1}) → Đúng`, { piv:[i] });
           for (let j = i + 1; j < n; j++) {
             P(4, `Vòng trong: j (${j}) nhỏ hơn (<) n (${n}) → Đúng`, { piv:[i], cmp:[j] });
-            const c = a[j].v < a[i].v;
-            P(5, `Kiểm tra a[${j}] (${a[j].v}) nhỏ hơn (<) a[${i}] (${a[i].v}) → ${c ? "Đúng" : "Sai"}`, { cmp:[i,j] });
+            const c = a[i].v > a[j].v;
+            P(5, `Kiểm tra a[${i}] (${a[i].v}) lớn hơn (>) a[${j}] (${a[j].v}) → ${c ? "Đúng" : "Sai"}`, { cmp:[i,j] });
             if (c) { [a[i], a[j]] = [a[j], a[i]]; P(6, `Hoán vị (swap) a[${i}] và a[${j}]: ${a[i].v} ↔ ${a[j].v}`, { swp:[i,j] }); }
           }
           P(4, `Hết vòng trong của i = ${i}`, { piv:[i] }); R(`B${i+1}`);
@@ -946,7 +946,7 @@
             if (c) { min = j; P(6, `Cập nhật min gán (=) ${min} (${a[min].v})`, { piv:[min] }); }
           }
           P(7, `Kiểm tra min (${min}) khác (!=) i (${i}) → ${min !== i ? "Đúng" : "Sai"}`, { piv:[min], cmp:[i] });
-          if (min !== i) { [a[i], a[min]] = [a[min], a[i]]; P(8, `Hoán vị (swap) a[${min}] và a[${i}]: ${a[i].v} ↔ ${a[min].v}`, { swp:[i,min] }); }
+          if (min !== i) { [a[i], a[min]] = [a[min], a[i]]; P(8, `Hoán vị (swap) a[${i}] và a[${min}]: ${a[i].v} ↔ ${a[min].v}`, { swp:[i,min] }); }
           R(`B${i+1}`);
         }
         P(2, `i (${n-1}) nhỏ hơn (<) n - 1 → Sai → kết thúc`);
@@ -968,13 +968,13 @@
       } else {
         for (let i = 0; i < n - 1; i++) {
           P(3, `Vòng ngoài: i (${i}) nhỏ hơn (<) n - 1 (${n-1}) → Đúng`);
-          for (let j = n - 1; j > i; j--) {
-            P(4, `Vòng trong: j (${j}) lớn hơn (>) i (${i}) → Đúng`, { cmp:[j-1,j] });
-            const c = a[j].v < a[j-1].v;
-            P(5, `Kiểm tra a[${j}] (${a[j].v}) nhỏ hơn (<) a[${j-1}] (${a[j-1].v}) → ${c ? "Đúng" : "Sai"}`, { cmp:[j-1,j] });
-            if (c) { [a[j-1], a[j]] = [a[j], a[j-1]]; P(6, `Hoán vị (swap) cặp kề ${a[j-1].v} ↔ ${a[j].v}`, { swp:[j-1,j] }); }
+          for (let j = 0; j < n - 1 - i; j++) {
+            P(4, `Vòng trong: j (${j}) nhỏ hơn (<) n - 1 - i (${n - 1 - i}) → Đúng`, { cmp:[j, j+1] });
+            const c = a[j].v > a[j+1].v;
+            P(5, `Kiểm tra a[${j}] (${a[j].v}) lớn hơn (>) a[${j+1}] (${a[j+1].v}) → ${c ? "Đúng" : "Sai"}`, { cmp:[j, j+1] });
+            if (c) { [a[j], a[j+1]] = [a[j+1], a[j]]; P(6, `Hoán vị (swap) cặp kề ${a[j].v} ↔ ${a[j+1].v}`, { swp:[j, j+1] }); }
           }
-          P(4, `j (${i}) lớn hơn (>) i (${i}) → Sai → kết thúc lượt ${i+1}`); R(`B${i+1}`);
+          P(4, `j (${n - 1 - i}) nhỏ hơn (<) ${n - 1 - i} → Sai → kết thúc lượt ${i+1}`); R(`B${i+1}`);
         }
         P(3, `i (${n-1}) nhỏ hơn (<) n - 1 → Sai → kết thúc`);
       }

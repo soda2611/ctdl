@@ -6,43 +6,53 @@
   <title>CTDL · COMP1016</title>
   <style>
     :root {
-      --bg: #f6f5f0;
+      --bg: #fdf7f9;
       --card: #ffffff;
-      --soft: #f1f0ea;
-      --text: #27272a;
-      --muted: #71717a;
-      --border: #e5e4de;
-      --accent: #3b6e5c;
-      --accent-soft: #edf4f1;
-      --accent-line: #a7c7ba;
-      --warn: #b45309;
-      --warn-soft: #fef6e4;
-      --danger: #b91c1c;
-      --danger-soft: #fef2f2;
+      --soft: #fceef3;
+      --text: #2f1f27;
+      --muted: #7d606f;
+      --border: #f2dae4;
+      --accent: #be5278;
+      --accent-fill: #de7a9d;
+      --accent-soft: #fdeff4;
+      --accent-line: #f0adc4;
+      --bar-bg: #f4b8cc;
+      --bar-bd: #e596b1;
+      --bar-tx: #4c1d31;
+      --warn: #b86214;
+      --warn-soft: #fff5e8;
+      --danger: #c03557;
+      --danger-soft: #fff1f4;
       --mono: "Cascadia Code", "Fira Code", Consolas, ui-monospace, monospace;
     }
     body.dark {
-      --bg: #18181b;
-      --card: #222226;
-      --soft: #2a2a30;
-      --text: #ecece8;
-      --muted: #a1a1aa;
-      --border: #323238;
-      --accent: #7db8a2;
-      --accent-soft: #23322c;
-      --accent-line: #497564;
-      --warn: #eab308;
-      --warn-soft: rgba(234, 179, 8, 0.14);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.14);
+      --bg: #1c1519;
+      --card: #261d22;
+      --soft: #31252c;
+      --text: #f9edf2;
+      --muted: #c0a3b0;
+      --border: #3e2e37;
+      --accent: #e588ac;
+      --accent-fill: #c5678c;
+      --accent-soft: #3a2430;
+      --accent-line: #944d6b;
+      --bar-bg: #6c3a4f;
+      --bar-bd: #985571;
+      --bar-tx: #fcecf2;
+      --warn: #f5be4f;
+      --warn-soft: rgba(245, 190, 79, 0.14);
+      --danger: #f58298;
+      --danger-soft: rgba(245, 130, 152, 0.15);
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
+      overflow-x: clip;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.6;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       transition: background 0.25s, color 0.25s;
     }
@@ -53,22 +63,29 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
     .head {
-      max-width: 980px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 10px 18px;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
     }
-    .brand { font-weight: 700; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
-    .brand i { width: 8px; height: 8px; border-radius: 99px; background: var(--accent); display: inline-block; }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand i { width: 8px; height: 8px; border-radius: 99px; background: var(--accent); display: inline-block; flex-shrink: 0; }
     .tabs {
       display: flex;
       gap: 3px;
@@ -76,123 +93,261 @@
       border: 1px solid var(--border);
       padding: 3px;
       border-radius: 999px;
+      flex-shrink: 0;
     }
     .tab {
       background: transparent;
       border: none;
       color: var(--muted);
-      padding: 6px 15px;
+      padding: 6px 16px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 500;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
       transition: background 0.2s, color 0.2s;
     }
     .tab:hover { color: var(--text); }
-    .tab.act { background: var(--accent); color: #fff; }
+    .tab.act { background: var(--accent-fill); color: #fff; }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
 
     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      line-height: 1.25;
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 12.5px;
+      padding: 6px 13px;
+      font-size: 14.5px;
       font-weight: 500;
       cursor: pointer;
       font-family: inherit;
-      transition: all 0.18s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease, opacity 0.18s ease;
     }
     .btn:hover { border-color: var(--accent); color: var(--accent); }
     .btn.act { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
-    .btn.pri { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.pri { background: var(--accent-fill); color: #fff; border-color: var(--accent-fill); }
     .btn.pri:hover { opacity: 0.9; color: #fff; }
+    .play-btn { min-width: 96px; text-align: center; }
+    #btnTheme { min-width: 92px; text-align: center; }
+    #llCopy { min-width: 88px; text-align: center; }
+    .spd-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 7px 4px 12px;
+      font-size: 14px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .spd-ctrl input[type="range"] {
+      width: 72px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+    }
+    .spd-val {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: none;
+      border-radius: 999px;
+      padding: 2px 7px;
+      min-width: 54px;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      text-align: center;
+    }
+    .spd-val:hover { opacity: 0.85; }
 
     /* Layout */
     main {
-      max-width: 980px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 20px 18px 40px;
+      padding: 14px 16px 30px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
+    .view { display: flex; flex-direction: column; gap: 12px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 20px;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.03);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 20px rgba(214, 69, 122, 0.06);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
-    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
     .grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .split { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 14px; }
+    .pills {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      min-width: 0;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 1px 0;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+    .ctrl { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+    .split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 12px; align-items: stretch; }
 
     .stage {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 12px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      min-height: 295px;
+      gap: 10px;
+      min-width: 0;
+      min-height: 360px;
     }
     .side {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 11px 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 365px;
+      min-width: 0;
+      height: 360px;
       overflow: hidden;
     }
-    .scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
-    .stat {
-      font-size: 12.5px;
+    .side-head {
+      font-size: 14px;
       color: var(--muted);
-      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      scrollbar-width: thin;
+      min-height: 0;
+    }
+    .stat {
+      font-size: 15px;
+      color: var(--muted);
+      padding-top: 10px;
       border-top: 1px dashed var(--border);
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      min-height: 54px;
     }
-    .stat b { color: var(--text); animation: fadeUp 0.28s ease; }
+    .stat b {
+      color: var(--text);
+      line-height: 1.55;
+      min-width: 0;
+      animation: fadeUp 0.25s ease;
+    }
+    .stat span {
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: var(--mono);
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
 
     /* Compact Summary Strip */
     .tips {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
-      font-size: 13px;
-      line-height: 1.55;
+      font-size: 15px;
+      line-height: 1.72;
       color: var(--muted);
     }
     .tips.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tip {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px;
+      border-radius: 11px;
+      padding: 12px 15px;
     }
     .tip.sage { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 25%, transparent); color: var(--text); }
-    .tip b { color: var(--accent); display: block; margin-bottom: 3px; font-size: 12.5px; }
+    .tip b { color: var(--accent); display: block; margin-bottom: 5px; font-size: 14.5px; }
     .tip strong { color: var(--text); }
     code {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 14px;
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 1px 5px;
+      padding: 1px 6px;
       border-radius: 5px;
       color: var(--accent);
+    }
+    .card-title { font-size: 17px; }
+    .card-sub { font-size: 14px; color: var(--muted); }
+    .sub-pills {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .sub-pills::-webkit-scrollbar { display: none; }
+    .sub-btn {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: 0.16s;
+    }
+    .sub-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .sub-btn.act { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+    @media (min-width: 1180px) {
+      .sub-btn { font-size: 14.5px; padding: 5px 14px; }
     }
 
     /* ==================== ANIMATED SORT BARS ==================== */
@@ -209,26 +364,32 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform var(--bar-dur, 0.65s) cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
     .b {
       width: 100%;
-      background: var(--accent);
+      background: var(--bar-bg);
+      border: 1.5px solid var(--bar-bd);
+      border-bottom: none;
       border-radius: 8px 8px 0 0;
       min-height: 26px;
       display: flex;
       justify-content: center;
       padding-top: 5px;
-      font-size: 12px;
+      font-size: 14.5px;
       font-weight: 700;
-      color: #fff;
-      transition: background-color 0.35s ease, box-shadow 0.35s ease;
+      color: var(--bar-tx);
+      transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
     }
-    .b.cmp { background: #d97706; }
-    .b.swp { background: #dc2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22); }
-    .b.piv { background: #7c3aed; }
-    .b.srt { background: #16a34a; }
+    .b.cmp { background: #fde2ae; border-color: #e6b45c; color: #6b3f04; }
+    .b.swp { background: #f9adbe; border-color: #e26b88; color: #6e1029; box-shadow: 0 0 0 3px rgba(226, 107, 136, 0.22); }
+    .b.piv { background: #ddd0fa; border-color: #b296ea; color: #3c1e70; }
+    .b.srt { background: #bdeed7; border-color: #6cc9a2; color: #124d36; }
+    body.dark .b.cmp { background: #6b4f20; border-color: #a87d35; color: #fde68a; }
+    body.dark .b.swp { background: #782b41; border-color: #c25170; color: #fecdd3; }
+    body.dark .b.piv { background: #4a3770; border-color: #8465bd; color: #e9d5ff; }
+    body.dark .b.srt { background: #1f5742; border-color: #3f9674; color: #bbf7d0; }
     .idx-row {
       position: absolute;
       bottom: 0;
@@ -239,7 +400,7 @@
     .bi {
       flex: 1;
       text-align: center;
-      font-size: 11px;
+      font-size: 13px;
       color: var(--muted);
       font-family: var(--mono);
     }
@@ -259,96 +420,134 @@
     }
 
     /* ==================== TABLE & LOG ==================== */
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
-    th { color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--border); }
-    td { padding: 6px 8px; border-bottom: 1px solid var(--border); line-height: 1.45; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; text-align: left; font-variant-numeric: tabular-nums; }
+    .pass-table { font-family: var(--mono); font-size: 13.5px; }
+    .exam-table { min-width: 640px; }
+    .exam-table td:first-child { white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--border); line-height: 1.6; }
     tr:last-child td { border-bottom: none; }
     tr.ck { cursor: pointer; transition: background 0.2s; }
     tr.ck:hover { background: var(--card); }
     tr.cur { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 
     .log {
-      padding: 6px 9px;
+      padding: 8px 11px;
       border-radius: 8px;
       background: var(--card);
       border: 1px solid var(--border);
-      font-size: 12px;
-      line-height: 1.45;
+      font-size: 14px;
+      line-height: 1.6;
       cursor: pointer;
       display: flex;
-      gap: 6px;
+      gap: 7px;
       transition: background 0.25s, border-color 0.25s;
     }
     .log:hover { border-color: var(--accent); }
     .log.cur { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
     .log.rot { border-left: 3px solid var(--warn); }
-    .log i { font-style: normal; color: var(--muted); font-family: var(--mono); min-width: 22px; }
+    .log i { font-style: normal; color: var(--muted); font-family: var(--mono); min-width: 28px; font-variant-numeric: tabular-nums; flex-shrink: 0; }
 
     .trav {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px 10px;
+      grid-template-columns: 1fr;
+      gap: 6px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 11.5px;
+      padding: 9px 12px;
+      font-size: 13.5px;
       font-family: var(--mono);
     }
-    .tr-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .tr-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      height: 28px;
+    }
     .tr-btn {
       background: var(--soft);
       border: 1px solid var(--border);
       color: var(--accent);
       border-radius: 999px;
-      padding: 1px 8px;
-      font-size: 11px;
+      padding: 2px 9px;
+      min-width: 104px;
+      text-align: center;
+      font-size: 12.5px;
       font-weight: 650;
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: 0.15s;
     }
     .tr-btn:hover { border-color: var(--accent); }
-    .tr-btn.act { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tr-btn.act { background: var(--accent-fill); color: #fff; border-color: var(--accent-fill); }
+    .tr-seq {
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      min-width: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .tr-seq::-webkit-scrollbar { display: none; }
+    .tr-cur { color: var(--warn); font-weight: 700; }
+    .tr-dim { opacity: 0.35; }
 
     /* ==================== ANIMATED LINKED LIST ==================== */
+    #llViz { display: flex; flex-direction: column; gap: 9px; justify-content: center; flex: 1; min-width: 0; }
     .ll-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
+      border-radius: 11px;
+      padding: 9px 11px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
+      min-width: 0;
       transition: border-color 0.3s;
     }
-    .ll-head { font-size: 12px; font-weight: 650; color: var(--muted); display: flex; justify-content: space-between; }
-    .ll-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .ll-head { font-size: 14px; font-weight: 650; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; }
+    .ll-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
     .ptr {
       font-family: var(--mono);
-      font-size: 11px;
-      padding: 3px 7px;
+      font-size: 13px;
+      padding: 4px 8px;
       border-radius: 6px;
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .nd {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      animation: nodeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      gap: 2px;
+      flex-shrink: 0;
+      animation: nodeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .nd-tag {
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--warn);
-      min-height: 15px;
+      min-height: 17px;
+      white-space: nowrap;
     }
-    .nd-tag.on { animation: ptrDrop 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .nd-tag.on { animation: ptrDrop 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
     .nd-box {
       display: flex;
       border: 1.8px solid var(--border);
@@ -356,7 +555,7 @@
       overflow: hidden;
       background: var(--bg);
       font-family: var(--mono);
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, background 0.3s, box-shadow 0.3s;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, background 0.3s, box-shadow 0.3s;
     }
     .nd-box.hi {
       border-color: var(--accent);
@@ -368,34 +567,63 @@
       background: var(--warn-soft);
       box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.18);
     }
-    .nd-v { padding: 6px 10px; font-weight: 700; font-size: 13.5px; border-right: 1px solid var(--border); }
-    .nd-p { padding: 6px 5px; font-size: 10px; color: var(--muted); display: flex; align-items: center; }
-    .arr { color: var(--accent); font-weight: 700; margin-top: 15px; }
-    .nul { font-family: var(--mono); font-size: 11px; color: var(--danger); padding: 3px 6px; border: 1px dashed var(--danger); border-radius: 6px; margin-top: 15px; }
+    .nd-v { padding: 7px 11px; font-weight: 700; font-size: 15.5px; border-right: 1px solid var(--border); }
+    .nd-p { padding: 7px 6px; font-size: 12px; color: var(--muted); display: flex; align-items: center; }
+    .arr { color: var(--accent); font-weight: 700; margin-top: 17px; flex-shrink: 0; }
+    .nul { font-family: var(--mono); font-size: 13px; color: var(--danger); padding: 4px 7px; border: 1px dashed var(--danger); border-radius: 6px; margin-top: 17px; white-space: nowrap; flex-shrink: 0; }
 
-    pre {
+    pre, .code-box {
       margin: 0;
-      padding: 10px 12px;
+      padding: 8px 0;
       border-radius: 10px;
       background: var(--card);
       border: 1px solid var(--border);
       font-family: var(--mono);
-      font-size: 11.8px;
-      line-height: 1.55;
+      font-size: 13.5px;
+      line-height: 1.65;
       overflow: auto;
       color: var(--text);
       flex: 1;
+      min-height: 0;
+      scrollbar-width: thin;
     }
+    .code-box.compact { flex: 0 0 auto; max-height: 48%; }
+    .cl {
+      display: flex;
+      align-items: baseline;
+      padding: 1px 12px 1px 0;
+      border-left: 3px solid transparent;
+      white-space: pre;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .cl i {
+      font-style: normal;
+      color: var(--muted);
+      opacity: 0.65;
+      min-width: 32px;
+      text-align: right;
+      padding-right: 10px;
+      user-select: none;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .cl.hl {
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .cl.hl i { color: var(--accent); opacity: 1; }
     .tbar {
-      height: 28px;
+      height: 34px;
       border-radius: 9px;
       overflow: hidden;
       display: flex;
-      font-size: 12px;
+      font-size: clamp(11.5px, 1.8vw, 14.5px);
       font-weight: 600;
       border: 1px solid var(--border);
     }
-    .tbar > div { display: flex; align-items: center; justify-content: center; }
+    .tbar > div { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; padding: 0 3px; min-width: 0; }
     .tbar > div + div { border-left: 1px solid var(--border); }
 
     @keyframes fadeUp { from { opacity: 0.35; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
@@ -404,9 +632,94 @@
     @keyframes errRing { 0%, 100% { stroke-width: 2.6; } 50% { stroke-width: 4.4; } }
     @keyframes popNode { 0% { opacity: 0; } 100% { opacity: 1; } }
 
+    @media (min-width: 1180px) {
+      .head { padding: 12px 24px; }
+      .brand { font-size: 18.5px; }
+      .tab { font-size: 16.5px; padding: 8px 22px; }
+      .btn { font-size: 16px; padding: 8px 16px; }
+      .play-btn { min-width: 112px; }
+      #btnTheme { min-width: 108px; }
+      #llCopy { min-width: 102px; }
+      .spd-ctrl { font-size: 15.5px; padding: 5px 10px 5px 14px; }
+      .spd-ctrl input[type="range"] { width: 96px; }
+      .spd-val { font-size: 15px; min-width: 60px; }
+      main { padding: 20px 24px 40px; gap: 18px; }
+      .view { gap: 18px; }
+      .card { padding: 20px 24px; gap: 16px; border-radius: 18px; }
+      .card-title { font-size: 19px; }
+      .card-sub { font-size: 15.5px; }
+      .split { grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.9fr); gap: 18px; }
+      .stage { min-height: 500px; padding: 20px 24px; }
+      .side { height: 500px; padding: 16px 18px; }
+      .side-head { font-size: 16px; }
+      .bars-stage { height: 315px; }
+      .b { font-size: 17px; padding-top: 8px; border-radius: 10px 10px 0 0; }
+      .bi { font-size: 15px; }
+      .stat { font-size: 17.5px; min-height: 62px; }
+      .stat b { line-height: 1.6; }
+      .stat span { font-size: 15.5px; }
+      .trav { font-size: 15.5px; padding: 11px 14px; gap: 8px 16px; }
+      .tr-row { height: 32px; }
+      .tr-btn { font-size: 14.5px; min-width: 122px; padding: 3px 11px; }
+      .log { font-size: 16px; line-height: 1.65; padding: 9px 12px; }
+      pre, .code-box { font-size: 15.5px; line-height: 1.7; padding: 10px 0; }
+      .cl i { min-width: 36px; padding-right: 12px; }
+      .ll-box { padding: 14px 16px; gap: 10px; }
+      .ll-head { font-size: 15.5px; }
+      .nd-v { font-size: 18px; padding: 9px 15px; }
+      .nd-p { font-size: 13.5px; padding: 9px 8px; }
+      .nd-tag { font-size: 14px; min-height: 21px; }
+      .ptr, .nul { font-size: 15px; }
+      table { font-size: 16.5px; }
+      .pass-table { font-size: 15.5px; }
+      th, td { padding: 10px 12px; line-height: 1.65; }
+      .tbar { height: 40px; font-size: 15.5px; }
+      .tips { font-size: 16.5px; line-height: 1.75; gap: 16px; }
+      .tip { padding: 15px 18px; }
+      .tip b { font-size: 16px; margin-bottom: 6px; }
+      code { font-size: 15.5px; }
+    }
+    @media (min-width: 1440px) {
+      .head, main { max-width: 1460px; }
+      .stage { min-height: 545px; }
+      .side { height: 545px; }
+      .bars-stage { height: 355px; }
+      .stat { font-size: 18.5px; }
+      .tips { font-size: 17.5px; line-height: 1.8; }
+      .tip b { font-size: 17px; }
+      code { font-size: 16.5px; }
+      .log, pre, .code-box { font-size: 16.5px; line-height: 1.75; }
+      table { font-size: 17.5px; }
+      .pass-table { font-size: 16.5px; }
+    }
     @media (max-width: 820px) {
       .split, .tips, .tips.c2 { grid-template-columns: 1fr; }
-      .side { max-height: 260px; }
+      .stage { min-height: 300px; }
+      .side { height: auto; max-height: 360px; }
+      .code-box.compact { max-height: 185px; }
+    }
+    @media (max-width: 760px) {
+      .head {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        row-gap: 8px;
+        padding: 8px 12px;
+      }
+      .head-actions { justify-self: end; }
+      .tabs { grid-column: 1 / -1; width: 100%; justify-content: space-between; }
+      .tab { flex: 1; text-align: center; padding: 6px 8px; }
+    }
+    @media (max-width: 580px) {
+      main { padding: 10px 10px 24px; gap: 10px; }
+      .card { padding: 11px 12px; border-radius: 13px; gap: 10px; }
+      .stage { padding: 11px; min-height: 270px; }
+      .bar { flex-direction: column; align-items: stretch; gap: 7px; }
+      .ctrl { justify-content: flex-end; }
+      .trav { grid-template-columns: 1fr; }
+      .spd-lbl { display: none; }
+      .spd-ctrl { padding: 3px 5px 3px 8px; }
+      .spd-ctrl input[type="range"] { width: 58px; }
+      .tbar-long { display: none; }
     }
   </style>
 </head>
@@ -421,21 +734,28 @@
         <button class="tab" data-t="dslk">DSLK</button>
         <button class="tab" data-t="exam">6 Đề</button>
       </nav>
-      <button class="btn" id="btnTheme">Nền tối</button>
+      <div class="head-actions">
+        <label class="spd-ctrl" title="Tốc độ trình diễn (bấm số để đặt lại 1×)">
+          <span class="spd-lbl">Tốc độ</span>
+          <input type="range" id="spdRange" min="0.25" max="3" step="0.25" value="1" aria-label="Tốc độ trình diễn" />
+          <button type="button" class="spd-val" id="spdVal" title="Đặt lại 1×">1×</button>
+        </label>
+        <button class="btn" id="btnTheme">Nền tối</button>
+      </div>
     </div>
   </header>
 
   <main>
 
     <!-- ==================== 1. SORT ==================== -->
-    <section id="v-sort" class="view" style="display:flex;flex-direction:column;gap:14px;">
+    <section id="v-sort" class="view">
       <div class="card">
         <div class="bar">
-          <div class="grp" id="sortPills"></div>
-          <div class="grp">
-            <button class="btn" onclick="sStep(-1)">◀</button>
-            <button class="btn pri" id="sPlayBtn" onclick="sPlay()">▶ Chạy</button>
-            <button class="btn" onclick="sStep(1)">▶</button>
+          <div class="pills" id="sortPills"></div>
+          <div class="ctrl">
+            <button class="btn" onclick="sStep(-1)" aria-label="Bước trước">◀</button>
+            <button class="btn pri play-btn" id="sPlayBtn" onclick="sPlay()">▶ Chạy</button>
+            <button class="btn" onclick="sStep(1)" aria-label="Bước sau">▶</button>
           </div>
         </div>
 
@@ -445,7 +765,9 @@
             <div class="stat"><b id="sortMsg"></b><span id="sortMeta"></span></div>
           </div>
           <div class="side">
-            <div style="font-size:12px;color:var(--muted);">Bảng vòng ngoài (bấm để nhảy) · <strong id="sortFix" style="color:var(--accent);"></strong></div>
+            <div class="side-head"><span>Code chạy từng dòng</span><strong id="sortFix" style="color:var(--accent);"></strong></div>
+            <div class="code-box compact" id="sortCode"></div>
+            <div class="side-head"><span>Bảng vòng ngoài (bấm để nhảy)</span></div>
             <div class="scroll" id="sortTable"></div>
           </div>
         </div>
@@ -459,30 +781,33 @@
     </section>
 
     <!-- ==================== 2. AVL ==================== -->
-    <section id="v-avl" class="view hidden" style="display:flex;flex-direction:column;gap:14px;">
+    <section id="v-avl" class="view hidden">
       <div class="card">
         <div class="bar">
-          <div class="grp">
+          <div class="pills">
             <button class="btn act a-pre" data-k="basic" onclick="loadAVL('basic')">Cơ bản</button>
             <button class="btn a-pre" data-k="de1" onclick="loadAVL('de1')">Đề 1</button>
             <button class="btn a-pre" data-k="de2" onclick="loadAVL('de2')">Đề 2</button>
             <button class="btn a-pre" data-k="de3" onclick="loadAVL('de3')">Đề 3</button>
+            <button class="btn a-pre" data-k="de4" onclick="loadAVL('de4')">Đề 4</button>
+            <button class="btn a-pre" data-k="de5" onclick="loadAVL('de5')">Đề 5</button>
+            <button class="btn a-pre" data-k="de6" onclick="loadAVL('de6')">Đề 6</button>
           </div>
-          <div class="grp">
-            <button class="btn" onclick="aStep(-1)">◀</button>
-            <button class="btn pri" id="aPlayBtn" onclick="aPlay()">▶ Chạy</button>
-            <button class="btn" onclick="aStep(1)">▶</button>
+          <div class="ctrl">
+            <button class="btn" onclick="aStep(-1)" aria-label="Bước trước">◀</button>
+            <button class="btn pri play-btn" id="aPlayBtn" onclick="aPlay()">▶ Chạy</button>
+            <button class="btn" onclick="aStep(1)" aria-label="Bước sau">▶</button>
           </div>
         </div>
 
         <div class="split">
           <div class="stage">
-            <div id="avlSvg" style="width:100%;overflow:auto;display:flex;justify-content:center;"></div>
+            <div id="avlSvg" style="width:100%;overflow:hidden;display:flex;justify-content:center;"></div>
             <div class="trav" id="avlTrav"></div>
             <div class="stat"><b id="avlMsg"></b><span id="avlMeta"></span></div>
           </div>
           <div class="side">
-            <div style="font-size:12px;color:var(--muted);">Các bước thêm &amp; xóa (viền vàng = xoay)</div>
+            <div class="side-head"><span>Các bước thêm &amp; xóa (viền vàng = xoay)</span></div>
             <div class="scroll" id="avlLog"></div>
           </div>
         </div>
@@ -496,33 +821,29 @@
     </section>
 
     <!-- ==================== 3. DSLK ==================== -->
-    <section id="v-dslk" class="view hidden" style="display:flex;flex-direction:column;gap:14px;">
+    <section id="v-dslk" class="view hidden">
       <div class="card">
         <div class="bar">
-          <div class="grp" id="llPills">
-            <button class="btn act" data-k="A">A. Duyệt (3b)</button>
-            <button class="btn" data-k="B">B. Chèn (3a)</button>
-            <button class="btn" data-k="C">C. Tách &gt; 35</button>
-            <button class="btn" data-k="D">D. Trộn ds2</button>
-          </div>
-          <div class="grp">
-            <button class="btn" onclick="lStep(-1)">◀</button>
-            <button class="btn pri" id="lPlayBtn" onclick="lPlay()">▶ Chạy</button>
-            <button class="btn" onclick="lStep(1)">▶</button>
+          <div class="pills" id="llPills"></div>
+          <div class="ctrl">
+            <button class="btn" onclick="lStep(-1)" aria-label="Bước trước">◀</button>
+            <button class="btn pri play-btn" id="lPlayBtn" onclick="lPlay()">▶ Chạy</button>
+            <button class="btn" onclick="lStep(1)" aria-label="Bước sau">▶</button>
           </div>
         </div>
+        <div class="sub-pills" id="llSubPills"></div>
 
         <div class="split">
           <div class="stage">
-            <div id="llViz" style="display:flex;flex-direction:column;gap:10px;"></div>
+            <div id="llViz"></div>
             <div class="stat"><b id="llMsg"></b><span id="llMeta"></span></div>
           </div>
           <div class="side">
-            <div class="bar">
-              <span style="font-size:12px;color:var(--muted);">Khung code tối giản</span>
+            <div class="side-head">
+              <span>Code chạy từng dòng</span>
               <button class="btn" id="llCopy" onclick="copyLL()">Copy</button>
             </div>
-            <pre><code id="llCode"></code></pre>
+            <div class="code-box" id="llCode"></div>
           </div>
         </div>
       </div>
@@ -534,34 +855,64 @@
     </section>
 
     <!-- ==================== 4. 6 ĐỀ ==================== -->
-    <section id="v-exam" class="view hidden" style="display:flex;flex-direction:column;gap:14px;">
+    <section id="v-exam" class="view hidden">
       <div class="card">
         <div class="bar">
-          <strong style="font-size:14.5px;">6 Đề CK (2023–2027) · Cấu trúc 3 – 3 – 4</strong>
-          <span style="font-size:12px;color:var(--muted);">Bấm vào đề để xem mô phỏng ngay</span>
+          <strong class="card-title">6 Đề CK (2023–2027) · Cấu trúc 3 – 3 – 4</strong>
+          <span class="card-sub">Bấm vào đề để xem mô phỏng ngay</span>
         </div>
-        <div style="overflow-x:auto;">
-          <table>
+        <div class="table-wrap">
+          <table class="exam-table">
             <thead><tr><th>Đề</th><th>Câu 1 · Sort (3đ)</th><th>Câu 2 · AVL (3đ)</th><th>Câu 3 · DSLK (4đ)</th></tr></thead>
             <tbody>
-              <tr><td><strong>Đề 1</strong> 26–27</td><td><button class="btn" onclick="goSort('d1')">Insertion ↑</button></td><td><button class="btn" onclick="goAVL('de1')">AVL 14 số · Xóa 81,17</button></td><td>Chèn 2 tiêu chí · TB · <strong>Tách dsLon</strong></td></tr>
-              <tr><td><strong>Đề 2</strong> 26–27</td><td><button class="btn" onclick="goSort('d2')">Selection ↓</button></td><td><button class="btn" onclick="goAVL('de2')">AVL 14 số · Xóa 67,54</button></td><td><strong>Xóa mã</strong> · Tỷ lệ · <strong>Trộn ds2</strong></td></tr>
-              <tr><td><strong>Đề 3</strong> 25–26</td><td><button class="btn" onclick="goSort('d3')">Interchange ↑</button></td><td><button class="btn" onclick="goAVL('de3')">AVL 12 số · Xóa 20,24</button></td><td>Chèn tăng · Liệt kê · Xuất n sớm nhất</td></tr>
-              <tr><td><strong>Đề 4</strong> 24–25</td><td><button class="btn" onclick="goSort('d4')">Bubble ↓</button></td><td>BST từ NLR → Cân bằng → Xóa 50,29</td><td>Chèn tăng · Lọc thuế · Xuất n sớm nhất</td></tr>
-              <tr><td><strong>Đề 5</strong> 23–24</td><td>Insertion ↑ (đổi biến)</td><td>BST từ LRN (ngược) → Thêm 5,10 → Xóa 9,7</td><td>Tự viết class SinhVien · Học phí · Sort giờ</td></tr>
-              <tr><td><strong>Đề 6</strong> 23–24</td><td>Interchange ↑ (j lùi)</td><td>AVL sẵn → Đề xuất (Level) → Xóa 4,2,1</td><td>BenhNhan (5đ): Thêm · Xuất · Lọc · Cảnh báo</td></tr>
+              <tr>
+                <td><strong>Đề 1</strong> 26–27</td>
+                <td><button class="btn" onclick="goSort('d1')">Insertion ↑</button></td>
+                <td><button class="btn" onclick="goAVL('de1')">AVL 14 số · Xóa 81,17</button></td>
+                <td><button class="btn" onclick="goLL('d1')">Chèn 2 tiêu chí · TB · Tách dsLon</button></td>
+              </tr>
+              <tr>
+                <td><strong>Đề 2</strong> 26–27</td>
+                <td><button class="btn" onclick="goSort('d2')">Selection ↓</button></td>
+                <td><button class="btn" onclick="goAVL('de2')">AVL 14 số · Xóa 67,54</button></td>
+                <td><button class="btn" onclick="goLL('d2')">Xóa mã · Tỷ lệ · Trộn ds2</button></td>
+              </tr>
+              <tr>
+                <td><strong>Đề 3</strong> 25–26</td>
+                <td><button class="btn" onclick="goSort('d3')">Interchange ↑</button></td>
+                <td><button class="btn" onclick="goAVL('de3')">AVL 12 số · Xóa 20,24</button></td>
+                <td><button class="btn" onclick="goLL('d3')">Chèn tăng · Quá tải · Xuất n sớm nhất</button></td>
+              </tr>
+              <tr>
+                <td><strong>Đề 4</strong> 24–25</td>
+                <td><button class="btn" onclick="goSort('d4')">Bubble ↓</button></td>
+                <td><button class="btn" onclick="goAVL('de4')">BST NLR → Cân bằng → Xóa 50,29</button></td>
+                <td><button class="btn" onclick="goLL('d4')">Chèn tăng · Lọc thuế · Xuất kho n sớm</button></td>
+              </tr>
+              <tr>
+                <td><strong>Đề 5</strong> 23–24</td>
+                <td><button class="btn" onclick="goSort('d5')">Insertion ↑ (đổi biến)</button></td>
+                <td><button class="btn" onclick="goAVL('de5')">BST LRN → Thêm 5,10 → Xóa 9,7</button></td>
+                <td><button class="btn" onclick="goLL('d5')">SinhVien · Đăng ký · Học phí · Xếp lịch</button></td>
+              </tr>
+              <tr>
+                <td><strong>Đề 6</strong> 23–24</td>
+                <td><button class="btn" onclick="goSort('d6')">Interchange ↑ (j lùi)</button></td>
+                <td><button class="btn" onclick="goAVL('de6')">AVL sẵn → Xóa 4,2,1 → Thêm 15</button></td>
+                <td><button class="btn" onclick="goLL('d6')">BenhNhan · Thêm · Bạc Liêu · Cảnh báo</button></td>
+              </tr>
             </tbody>
           </table>
         </div>
       </div>
 
       <div class="card">
-        <strong style="font-size:14px;">Chia 90 phút &amp; 5 kiểm tra trước khi nộp</strong>
+        <strong class="card-title">Chia 90 phút &amp; 5 kiểm tra trước khi nộp</strong>
         <div class="tbar">
           <div style="width:6%;background:var(--soft);color:var(--muted);">5p</div>
           <div style="width:17%;background:var(--accent-soft);color:var(--accent);">C1: 15p</div>
           <div style="width:31%;background:color-mix(in srgb,var(--accent) 22%,var(--card));color:var(--accent);">C2: 28p</div>
-          <div style="width:37%;background:var(--accent);color:#fff;">C3 (3b→3a→3c): 34p</div>
+          <div style="width:37%;background:var(--accent-fill);color:#fff;">C3<span class="tbar-long"> (3b→3a→3c)</span>: 34p</div>
           <div style="width:9%;background:var(--warn-soft);color:var(--warn);">8p</div>
         </div>
         <div class="tips c2">
@@ -575,16 +926,48 @@
 
   <script>
     let timer = null, playingKind = null, avlAnimFrame = null;
+    let activeTick = null, activeBaseMs = 0;
+    let speed = parseFloat(localStorage.getItem("ctdl_spd")) || 1;
+    const ICO_PLAY = `<svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1.5l8 4.5-8 4.5z"/></svg>Chạy`;
+    const ICO_PAUSE = `<svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg>Dừng`;
     function syncPlayBtns() {
-      document.getElementById("sPlayBtn").textContent = playingKind === "sort" ? "⏸ Dừng" : "▶ Chạy";
-      document.getElementById("aPlayBtn").textContent = playingKind === "avl" ? "⏸ Dừng" : "▶ Chạy";
-      document.getElementById("lPlayBtn").textContent = playingKind === "ll" ? "⏸ Dừng" : "▶ Chạy";
+      document.getElementById("sPlayBtn").innerHTML = playingKind === "sort" ? ICO_PAUSE : ICO_PLAY;
+      document.getElementById("aPlayBtn").innerHTML = playingKind === "avl" ? ICO_PAUSE : ICO_PLAY;
+      document.getElementById("lPlayBtn").innerHTML = playingKind === "ll" ? ICO_PAUSE : ICO_PLAY;
+    }
+    function stepDelay(baseMs) {
+      return Math.max(120, Math.round(baseMs / speed));
+    }
+    function startLoop(kind, baseMs, tickFn) {
+      stop();
+      playingKind = kind;
+      activeTick = tickFn;
+      activeBaseMs = baseMs;
+      syncPlayBtns();
+      timer = setInterval(tickFn, stepDelay(baseMs));
     }
     function stop() {
       if (timer) { clearInterval(timer); timer = null; }
       playingKind = null;
+      activeTick = null;
+      activeBaseMs = 0;
       syncPlayBtns();
     }
+    function setSpeed(val) {
+      speed = Math.min(3, Math.max(0.25, Math.round(val * 4) / 4));
+      localStorage.setItem("ctdl_spd", String(speed));
+      const barDur = Math.min(1.1, Math.max(0.15, 0.65 / speed));
+      document.documentElement.style.setProperty("--bar-dur", barDur.toFixed(2) + "s");
+      document.getElementById("spdRange").value = speed;
+      document.getElementById("spdVal").textContent = speed + "×";
+      if (timer && activeTick && activeBaseMs) {
+        clearInterval(timer);
+        timer = setInterval(activeTick, stepDelay(activeBaseMs));
+      }
+    }
+    document.getElementById("spdRange").oninput = e => setSpeed(parseFloat(e.target.value));
+    document.getElementById("spdVal").onclick = () => setSpeed(1);
+    setSpeed(speed);
 
     function showTab(t) {
       stop();
@@ -599,12 +982,50 @@
     bt.onclick = () => setDark(!document.body.classList.contains("dark"));
     if (localStorage.getItem("ctdl_d") === "1") setDark(true);
 
-    /* ==================== 1. SORT (PERSISTENT GLIDING BARS · 950ms) ==================== */
+    const escHtml = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    function renderCode(elId, src) {
+      document.getElementById(elId).innerHTML = src.split("\n").map((line, i) =>
+        `<div class="cl" data-ln="${i + 1}"><i>${i + 1}</i><span>${escHtml(line)}</span></div>`
+      ).join("");
+    }
+    function highlightCode(elId, lines = []) {
+      const box = document.getElementById(elId);
+      const set = new Set(lines);
+      let first = null;
+      box.querySelectorAll(".cl").forEach(row => {
+        const on = set.has(Number(row.dataset.ln));
+        row.classList.toggle("hl", on);
+        if (on && !first) first = row;
+      });
+      if (first) first.scrollIntoView({ block: "nearest" });
+    }
+
+    /* ==================== 1. SORT (TRUE LINE-BY-LINE DEBUGGER TRACE) ==================== */
     const S_DATA = [
-      { id:"d1", label:"Đề 1 · Insertion ↑", algo:"ins", desc:false, arr:[42,16,75,28,54,16,83,39,21], fix:"Ý c: a[j] < x" },
-      { id:"d2", label:"Đề 2 · Selection ↓", algo:"sel", desc:true,  arr:[58,32,71,24,46,71,19,65,37], fix:"Ý c: a[j] < a[p]" },
-      { id:"d3", label:"Đề 3 · Interchange ↑", algo:"int", desc:false, arr:[3,59,26,52,52,95,73,70,57], fix:"Ý c: a[j] > a[i]" },
-      { id:"d4", label:"Đề 4 · Bubble ↓",    algo:"bub", desc:true,  arr:[27,82,19,82,54,95,26,27,91], fix:"Ý c: a[j] > a[j+1]" }
+      {
+        id:"d1", label:"Đề 1 · Insertion ↑", algo:"ins1", arr:[42,16,75,28,54,16,83,39,21], fix:"Ý c: dòng 5 → a[j] < x",
+        code:`int i = 1;\nwhile (i < n) {\n  int x = a[i];\n  int j = i - 1;\n  while (j >= 0 && a[j] > x) {\n    a[j + 1] = a[j];\n    j--;\n  }\n  a[j + 1] = x; i++;\n}`
+      },
+      {
+        id:"d2", label:"Đề 2 · Selection ↓", algo:"sel2", arr:[58,32,71,24,46,71,19,65,37], fix:"Ý c: dòng 4 → a[j] < a[p]",
+        code:`for (int i = 0; i < n - 1; i++) {\n  int p = i;\n  for (int j = i + 1; j < n; j++) {\n    if (a[j] > a[p])\n      p = j;\n  }\n  if (p != i)\n    swap(a[p], a[i]);\n}`
+      },
+      {
+        id:"d3", label:"Đề 3 · Interchange ↑", algo:"int3", arr:[3,59,26,52,52,95,73,70,57], fix:"Ý c: dòng 5 → a[j] > a[i]",
+        code:`int i = 0, j;\nwhile (i < n - 1) {\n  j = n - 1;\n  while (j > i) {\n    if (a[j] < a[i])\n      swap(a[i], a[j]);\n    j--;\n  }\n  i++;\n}`
+      },
+      {
+        id:"d4", label:"Đề 4 · Bubble ↓", algo:"bub4", arr:[27,82,19,82,54,95,26,27,91], fix:"Ý c: dòng 5 → a[j] > a[j + 1]",
+        code:`i = n - 1;\nwhile (i > 0) {\n  j = 0;\n  while (j < n - 1) {\n    if (a[j] < a[j + 1]) {\n      int temp = a[j];\n      a[j] = a[j + 1];\n      a[j + 1] = temp;\n    }\n    j++;\n  }\n  i--;\n}`
+      },
+      {
+        id:"d5", label:"Đề 5 · Insertion ↑", algo:"ins5", arr:[18,90,91,85,10,92,71,4], fix:"Ý c: dòng 4 → t > a[i]",
+        code:`j = 1;\nwhile (j < n) {\n  i = j - 1; t = a[j];\n  while (i >= 0 && t < a[i]) {\n    a[i + 1] = a[i];\n    i--;\n  }\n  a[i + 1] = t;\n  j++;\n}`
+      },
+      {
+        id:"d6", label:"Đề 6 · Interchange ↑", algo:"int6", arr:[88,29,19,2,68,76,83,47,10,52], fix:"Ý c: dòng 5 → a[i] < a[j]",
+        code:`j = n - 1;\nwhile (j > 0) {\n  i = j - 1;\n  while (i >= 0) {\n    if (a[i] > a[j])\n      swap(a[i], a[j]);\n    i--;\n  }\n  j--;\n}`
+      }
     ];
     let sCur = S_DATA[0], sSteps = [], sPass = [], sIdx = 0, barEls = {};
 
@@ -616,50 +1037,128 @@
       stop();
       sCur = S_DATA.find(x => x.id === id) || S_DATA[0];
       document.querySelectorAll(".s-p").forEach(b => b.classList.toggle("act", b.dataset.id === sCur.id));
-      // Track each element with persistent uid so bars physically glide when swapped/shifted
+      renderCode("sortCode", sCur.code);
       const a = sCur.arr.map((v, uid) => ({ v, uid }));
-      const n = a.length, gt = (x,y) => sCur.desc ? x < y : x > y, lt = (x,y) => sCur.desc ? x > y : x < y;
+      const n = a.length;
       const snap = () => a.map(o => ({ ...o }));
-      sSteps = [{ a:snap(), cmp:[], swp:[], piv:[], srt:[], m:"Ban đầu" }];
+      sSteps = [{ a:snap(), cmp:[], swp:[], piv:[], srt:[], m:"Ban đầu — bấm ▶ để chạy từng dòng", ln:[] }];
       sPass = [{ l:"Ban đầu", a:a.map(o=>o.v), r:0 }];
-      const P = (cmp=[],swp=[],piv=[],srt=[],m="") => sSteps.push({ a:snap(), cmp, swp, piv, srt, m });
+      const P = (ln, m, o={}) => sSteps.push({ a:snap(), cmp:o.cmp||[], swp:o.swp||[], piv:o.piv||[], srt:o.srt||[], m, ln: ln ? [ln] : [] });
       const R = l => sPass.push({ l, a:a.map(o=>o.v), r: sSteps.length - 1 });
 
-      if (sCur.algo === "ins") {
-        for (let i = 1; i < n; i++) {
-          let x = a[i], j = i - 1; P([],[],[i],[],`i=${i}: chọn x = ${x.v}`);
-          while (j >= 0 && gt(a[j].v, x.v)) {
+      if (sCur.algo === "ins1") {
+        let i = 1; P(1, `Khởi tạo i gán (=) 1`);
+        while (i < n) {
+          P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n (${n}) → Đúng`);
+          let x = a[i]; P(3, `Lưu khóa x gán (=) a[${i}] là ${x.v}`, { piv:[i] });
+          let j = i - 1; P(4, `Gán (=) j bằng i trừ (-) 1 là ${j}`, { piv:[i], cmp:[j] });
+          while (true) {
+            const cond = j >= 0 && a[j].v > x.v;
+            P(5, j < 0 ? `Kiểm tra j (${j}) lớn hơn hoặc bằng (>=) 0 → Sai → thoát vòng lặp` : `Kiểm tra j (${j}) lớn hơn hoặc bằng (>=) 0 và (&&) a[${j}] (${a[j].v}) lớn hơn (>) x (${x.v}) → ${cond ? "Đúng" : "Sai → thoát vòng lặp"}`, { cmp: j >= 0 ? [j] : [], piv:[j+1] });
+            if (!cond) break;
             [a[j], a[j+1]] = [a[j+1], a[j]];
-            P([],[j+1],[j],[],`Dời ${a[j+1].v} sang phải`);
+            P(6, `Dời phần tử: gán (=) a[${j+1}] bằng a[${j}] (${a[j+1].v})`, { swp:[j+1], piv:[j] });
             j--;
+            P(7, `Giảm j đi 1 (j--) còn ${j}`, { piv:[j+1] });
           }
-          P([],[],[j+1],[],`Đặt x = ${x.v} vào [${j+1}]`); R(`B${i}`);
+          P(9, `Đặt x (${x.v}) vào a[${j+1}] (=), rồi tăng i lên 1 (i++) thành ${i+1}`, { piv:[j+1] });
+          R(`B${i}`);
+          i++;
         }
-      } else if (sCur.algo === "sel") {
+        P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n (${n}) → Sai → kết thúc`);
+      } else if (sCur.algo === "sel2") {
         for (let i = 0; i < n - 1; i++) {
-          let p = i;
-          for (let j = i + 1; j < n; j++) { P([j],[],[p],[],`So a[${j}]=${a[j].v} với cực trị ${a[p].v}`); if (lt(a[j].v, a[p].v)) p = j; }
-          if (p !== i) { [a[i], a[p]] = [a[p], a[i]]; P([],[i,p],[],[],`Hoán vị ${a[i].v} ↔ ${a[p].v}`); }
+          P(1, `Vòng ngoài: i (${i}) nhỏ hơn (<) n - 1 (${n-1}) → Đúng`, { piv:[i] });
+          let p = i; P(2, `Gán (=) vị trí cực đại p bằng i (${p}), a[p] là ${a[p].v}`, { piv:[p] });
+          for (let j = i + 1; j < n; j++) {
+            P(3, `Vòng trong: j (${j}) nhỏ hơn (<) n (${n}) → Đúng`, { piv:[p], cmp:[j] });
+            const cond = a[j].v > a[p].v;
+            P(4, `Kiểm tra a[${j}] (${a[j].v}) lớn hơn (>) a[${p}] (${a[p].v}) → ${cond ? "Đúng" : "Sai"}`, { piv:[p], cmp:[j] });
+            if (cond) { p = j; P(5, `Cập nhật p gán (=) ${p} (cực đại mới là ${a[p].v})`, { piv:[p] }); }
+          }
+          P(3, `Vòng trong: j (${n}) nhỏ hơn (<) n (${n}) → Sai → thoát vòng trong`, { piv:[p] });
+          P(7, `Kiểm tra p (${p}) khác (!=) i (${i}) → ${p !== i ? "Đúng" : "Sai (không đổi)"}`, { piv:[p], cmp:[i] });
+          if (p !== i) { [a[i], a[p]] = [a[p], a[i]]; P(8, `Hoán vị (swap) a[${p}] và a[${i}]: ${a[i].v} ↔ ${a[p].v}`, { swp:[i,p] }); }
           R(`B${i+1}`);
         }
-      } else if (sCur.algo === "int") {
-        for (let i = 0; i < n - 1; i++) {
-          for (let j = n - 1; j > i; j--) {
-            P([i,j],[],[],[],`So a[${j}]=${a[j].v} với a[${i}]=${a[i].v}`);
-            if (lt(a[j].v, a[i].v)) { [a[i], a[j]] = [a[j], a[i]]; P([],[i,j],[],[],`Hoán vị ${a[i].v} ↔ ${a[j].v}`); }
+        P(1, `Vòng ngoài: i (${n-1}) nhỏ hơn (<) n - 1 (${n-1}) → Sai → kết thúc`);
+      } else if (sCur.algo === "int3") {
+        let i = 0, j; P(1, `Khởi tạo i gán (=) 0`);
+        while (i < n - 1) {
+          P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n - 1 (${n-1}) → Đúng`, { piv:[i] });
+          j = n - 1; P(3, `Gán (=) j bằng n trừ (-) 1 là ${j}`, { piv:[i], cmp:[j] });
+          while (j > i) {
+            P(4, `Kiểm tra j (${j}) lớn hơn (>) i (${i}) → Đúng`, { piv:[i], cmp:[j] });
+            const cond = a[j].v < a[i].v;
+            P(5, `Kiểm tra a[${j}] (${a[j].v}) nhỏ hơn (<) a[${i}] (${a[i].v}) → ${cond ? "Đúng" : "Sai"}`, { cmp:[i,j] });
+            if (cond) { [a[i], a[j]] = [a[j], a[i]]; P(6, `Hoán vị (swap) a[${i}] và a[${j}]: ${a[i].v} ↔ ${a[j].v}`, { swp:[i,j] }); }
+            j--; P(7, `Giảm j đi 1 (j--) còn ${j}`, { piv:[i] });
           }
-          R(`B${i+1}`);
+          P(4, `Kiểm tra j (${j}) lớn hơn (>) i (${i}) → Sai → thoát vòng trong`, { piv:[i] });
+          i++; P(9, `Tăng i lên 1 (i++) thành ${i}`);
+          R(`B${i}`);
         }
+        P(2, `Kiểm tra i (${i}) nhỏ hơn (<) n - 1 (${n-1}) → Sai → kết thúc`);
+      } else if (sCur.algo === "bub4") {
+        let i = n - 1, stepNo = 1; P(1, `Khởi tạo i gán (=) n trừ (-) 1 là ${i}`);
+        while (i > 0) {
+          P(2, `Kiểm tra i (${i}) lớn hơn (>) 0 → Đúng`);
+          let j = 0; P(3, `Gán (=) j bằng 0`);
+          while (j < n - 1) {
+            P(4, `Kiểm tra j (${j}) nhỏ hơn (<) n - 1 (${n-1}) → Đúng`, { cmp:[j,j+1] });
+            const cond = a[j].v < a[j+1].v;
+            P(5, `Kiểm tra a[${j}] (${a[j].v}) nhỏ hơn (<) a[${j+1}] (${a[j+1].v}) → ${cond ? "Đúng" : "Sai"}`, { cmp:[j,j+1] });
+            if (cond) {
+              const v0 = a[j].v, v1 = a[j+1].v;
+              P(6, `Lưu biến tạm temp gán (=) a[${j}] (${v0})`, { swp:[j], cmp:[j+1] });
+              P(7, `Gán (=) a[${j}] bằng a[${j+1}] (${v1})`, { swp:[j,j+1] });
+              [a[j], a[j+1]] = [a[j+1], a[j]];
+              P(8, `Gán (=) a[${j+1}] bằng temp (${v0}) → đã đổi chỗ ${v1} ↔ ${v0}`, { swp:[j,j+1] });
+            }
+            j++; P(10, `Tăng j lên 1 (j++) thành ${j}`);
+          }
+          P(4, `Kiểm tra j (${j}) nhỏ hơn (<) n - 1 (${n-1}) → Sai → thoát vòng trong`);
+          i--; P(12, `Giảm i đi 1 (i--) còn ${i}`);
+          R(`B${stepNo++}`);
+        }
+        P(2, `Kiểm tra i (0) lớn hơn (>) 0 → Sai → kết thúc`);
+      } else if (sCur.algo === "ins5") {
+        let j = 1; P(1, `Khởi tạo j gán (=) 1`);
+        while (j < n) {
+          P(2, `Kiểm tra j (${j}) nhỏ hơn (<) n (${n}) → Đúng`);
+          let i = j - 1, t = a[j]; P(3, `Gán (=) i bằng j trừ (-) 1 (${i}) và khóa t bằng a[${j}] (${t.v})`, { piv:[j], cmp:[i] });
+          while (true) {
+            const cond = i >= 0 && t.v < a[i].v;
+            P(4, i < 0 ? `Kiểm tra i (${i}) lớn hơn hoặc bằng (>=) 0 → Sai → thoát vòng lặp` : `Kiểm tra i (${i}) lớn hơn hoặc bằng (>=) 0 và (&&) t (${t.v}) nhỏ hơn (<) a[${i}] (${a[i].v}) → ${cond ? "Đúng" : "Sai → thoát vòng lặp"}`, { cmp: i >= 0 ? [i] : [], piv:[i+1] });
+            if (!cond) break;
+            [a[i], a[i+1]] = [a[i+1], a[i]];
+            P(5, `Dời phần tử: gán (=) a[${i+1}] bằng a[${i}] (${a[i+1].v})`, { swp:[i+1], piv:[i] });
+            i--; P(6, `Giảm i đi 1 (i--) còn ${i}`, { piv:[i+1] });
+          }
+          P(8, `Đặt t (${t.v}) vào a[${i+1}] (=)`, { piv:[i+1] });
+          j++; P(9, `Tăng j lên 1 (j++) thành ${j}`);
+          R(`B${j-1}`);
+        }
+        P(2, `Kiểm tra j (${j}) nhỏ hơn (<) n (${n}) → Sai → kết thúc`);
       } else {
-        for (let i = 0; i < n - 1; i++) {
-          for (let j = 0; j < n - 1; j++) {
-            P([j,j+1],[],[],[],`So cặp kề ${a[j].v} & ${a[j+1].v}`);
-            if (gt(a[j].v, a[j+1].v)) { [a[j], a[j+1]] = [a[j+1], a[j]]; P([],[j,j+1],[],[],`Đổi chỗ ${a[j].v} ↔ ${a[j+1].v}`); }
+        let j = n - 1, stepNo = 1; P(1, `Khởi tạo j gán (=) n trừ (-) 1 là ${j}`);
+        while (j > 0) {
+          P(2, `Kiểm tra j (${j}) lớn hơn (>) 0 → Đúng`, { piv:[j] });
+          let i = j - 1; P(3, `Gán (=) i bằng j trừ (-) 1 là ${i}`, { piv:[j], cmp:[i] });
+          while (i >= 0) {
+            P(4, `Kiểm tra i (${i}) lớn hơn hoặc bằng (>=) 0 → Đúng`, { piv:[j], cmp:[i] });
+            const cond = a[i].v > a[j].v;
+            P(5, `Kiểm tra a[${i}] (${a[i].v}) lớn hơn (>) a[${j}] (${a[j].v}) → ${cond ? "Đúng" : "Sai"}`, { cmp:[i,j] });
+            if (cond) { [a[i], a[j]] = [a[j], a[i]]; P(6, `Hoán vị (swap) a[${i}] và a[${j}]: ${a[i].v} ↔ ${a[j].v}`, { swp:[i,j] }); }
+            i--; P(7, `Giảm i đi 1 (i--) còn ${i}`, { piv:[j] });
           }
-          R(`B${i+1}`);
+          P(4, `Kiểm tra i (${i}) lớn hơn hoặc bằng (>=) 0 → Sai → thoát vòng trong`, { piv:[j] });
+          j--; P(9, `Giảm j đi 1 (j--) còn ${j}`);
+          R(`B${stepNo++}`);
         }
+        P(2, `Kiểm tra j (0) lớn hơn (>) 0 → Sai → kết thúc`);
       }
-      P([],[],[],a.map((_,i)=>i),"Hoàn tất");
+      P(0, "Hoàn tất", { srt: a.map((_,i)=>i) });
 
       // Create persistent bar elements once per preset
       const stage = document.getElementById("sortBars");
@@ -686,27 +1185,28 @@
     window.sJump = i => { stop(); sIdx = i; drawSort(); };
     window.sPlay = () => {
       if (playingKind === "sort") { stop(); return; }
-      stop();
-      playingKind = "sort"; syncPlayBtns();
       if (sIdx >= sSteps.length - 1) sIdx = 0;
       drawSort();
-      timer = setInterval(() => {
+      startLoop("sort", 700, () => {
         if (sIdx < sSteps.length - 1) { sIdx++; drawSort(); }
         else stop();
-      }, 950);
+      });
     };
 
     function drawSort() {
       const s = sSteps[sIdx]; if (!s) return;
       const stage = document.getElementById("sortBars");
       const n = s.a.length;
+      const mx = Math.max(...sCur.arr, 1);
+      const maxH = Math.max(150, (stage.clientHeight || 215) - 42);
       const slotW = (stage.clientWidth || 460) / n;
-      const barW = Math.min(44, Math.max(24, slotW - 8));
+      const barW = Math.min(58, Math.max(20, slotW - 8));
       const pad = (slotW - barW) / 2;
 
       s.a.forEach((item, pos) => {
         const el = barEls[item.uid]; if (!el) return;
         el.col.style.width = barW + "px";
+        el.bar.style.height = Math.max(28, Math.round((item.v / mx) * maxH)) + "px";
         el.col.style.transform = `translateX(${Math.round(pos * slotW + pad)}px)`;
         let c = "b";
         if (s.srt.includes(pos)) c += " srt";
@@ -721,18 +1221,23 @@
       msgEl.textContent = s.m;
       document.getElementById("sortMeta").textContent = `${sIdx}/${sSteps.length - 1}`;
       document.getElementById("sortFix").textContent = sCur.fix;
+      highlightCode("sortCode", s.ln || []);
       let cp = 0; sPass.forEach((p, i) => { if (sIdx >= p.r) cp = i; });
-      document.getElementById("sortTable").innerHTML = `<table style="font-family:var(--mono);font-size:11.8px;">
-        <tbody>${sPass.map((p, i) => `<tr class="ck ${i===cp?'cur':''}" onclick="sJump(${p.r})"><td style="white-space:nowrap;">${p.l}</td><td>${p.a.join(" ")}</td></tr>`).join("")}</tbody></table>`;
+      document.getElementById("sortTable").innerHTML = `<table class="pass-table">
+        <tbody>${sPass.map((p, i) => `<tr class="ck ${i===cp?'cur':''}" onclick="sJump(${p.r})"><td style="white-space:nowrap;">${p.l}</td><td style="white-space:nowrap;">${p.a.join(" ")}</td></tr>`).join("")}</tbody></table>`;
     }
-    window.addEventListener("resize", () => { if (!document.getElementById("v-sort").classList.contains("hidden")) drawSort(); });
+    if (window.ResizeObserver) new ResizeObserver(() => { if (!document.getElementById("v-sort").classList.contains("hidden")) drawSort(); }).observe(document.getElementById("sortBars"));
+    else window.addEventListener("resize", () => { if (!document.getElementById("v-sort").classList.contains("hidden")) drawSort(); });
 
     /* ==================== 2. AVL (SMOOTH NODE & EDGE GLIDE · 1500ms) ==================== */
     const A_PRE = {
-      basic: { init:[40,20,60,10,30,50,70], ins:[55], del:[10,50,40], traceIns:true },
+      basic: { init:[40,20,60,10,30,50,70], initMsg:"Cây mẫu 7 nút — Bấm ▶ xem Thêm, Xóa (0/1/2 con) hoặc đọc cây", ins:[55], del:[10,50,40], traceIns:true },
       de1: { ins:[82,20,63,24,14,48,81,23,69,71,27,80,17,47], del:[81,17] },
       de2: { ins:[31,78,35,54,11,55,77,40,51,67,85,24,39,23], del:[67,54] },
-      de3: { ins:[15,20,24,10,13,7,30,36,25,42,12,5], del:[20,24] }
+      de3: { ins:[15,20,24,10,13,7,30,36,25,42,12,5], del:[20,24] },
+      de4: { init:[41,20,11,29,32,65,50,91,72,99], initMsg:"Câu a: Dựng BST từ NLR (41,20,11,29,32,65,50,91,72,99) — không xoay", bstIns:[40,35], rebalance:true, del:[50,29] },
+      de5: { init:[6,11,12,8,9,7,3,4,2,1], initMsg:"Câu a: Dựng BST từ LRN đọc ngược từ gốc 6 — Cây đã cân bằng", ins:[5,10], del:[9,7] },
+      de6: { init:[5,3,9,2,4,7,11,1,6,8], initMsg:"Cây AVL đề cho (Level: 5,3,9,2,4,7,11,1,6,8) — Bấm ▶ Pre (NLR) xem câu b", del:[4,2,1], afterIns:[15] }
     };
     let aRoot = null, aSteps = [], aIdx = 0, prevPosMap = {};
     let travMode = null, travSeq = [], travPos = -1;
@@ -785,7 +1290,7 @@
         p.push(c);
         const goLeft = v < c.v;
         if (stepWalk) {
-          snA(`Thêm ${v}: so với ${c.v} (${v} ${goLeft ? '<' : '>'} ${c.v}) → đi sang ${goLeft ? 'trái' : 'phải'}`, { rt: c.v, path: p.map(x=>x.v) });
+          snA(`Thêm ${v}: so với ${c.v} (${v} ${goLeft ? 'nhỏ hơn (<)' : 'lớn hơn (>)'} ${c.v}) → đi sang ${goLeft ? 'trái' : 'phải'}`, { rt: c.v, path: p.map(x=>x.v) });
         }
         if (goLeft) { if (!c.l) { c.l = nd; break; } c = c.l; }
         else { if (!c.r) { c.r = nd; break; } c = c.r; }
@@ -843,6 +1348,42 @@
       if (!any) snA(`${nt} — Cây vẫn cân bằng`, { nw: (c.l || c.r) ? c.v : null });
     }
 
+    function insBST(v) {
+      const nd = { v, h:1, l:null, r:null };
+      if (!aRoot) { aRoot = nd; snA(`Thêm BST ${v} làm gốc`, { nw:v }); return; }
+      const p = []; let c = aRoot;
+      while (c) {
+        p.push(c);
+        if (v < c.v) { if (!c.l) { c.l = nd; break; } c = c.l; }
+        else { if (!c.r) { c.r = nd; break; } c = c.r; }
+      }
+      rec(aRoot);
+      const par = p[p.length - 1];
+      snA(`Câu b: Thêm BST ${v} làm con ${v < par.v ? "trái" : "phải"} của ${par.v} (chưa xoay)`, { nw:v, path:[...p.map(x=>x.v), v] });
+    }
+
+    function rebalanceBottomUp() {
+      let step = 1;
+      while (true) {
+        rec(aRoot);
+        let target = null, targetPar = null;
+        const findDeepest = (n, par) => {
+          if (!n || target) return;
+          findDeepest(n.l, n);
+          findDeepest(n.r, n);
+          if (!target && Math.abs(bf(n)) > 1) { target = n; targetPar = par; }
+        };
+        findDeepest(aRoot, null);
+        if (!target) break;
+        const b = bf(target);
+        const tp = b > 1
+          ? (ah(target.l.l) >= ah(target.l.r) ? "LL" : "LR")
+          : (ah(target.r.r) >= ah(target.r.l) ? "RR" : "RL");
+        rotateStepByStep(target, targetPar, tp, `Câu c (Bước ${step++})`);
+      }
+      snA("Câu c: Cây đã cân bằng hoàn toàn ✓");
+    }
+
     function clearTrav() { travMode = null; travSeq = []; travPos = -1; }
     window.loadAVL = k => {
       stop(); clearTrav(); prevPosMap = {};
@@ -851,12 +1392,15 @@
       const cfg = A_PRE[k];
       if (cfg.init) {
         cfg.init.forEach(insSilent);
-        snA("Cây mẫu 7 nút — Bấm ▶ xem cách Thêm, Xóa (0/1/2 con) hoặc bấm đọc cây bên dưới");
+        snA(cfg.initMsg || "Cây mẫu");
       } else {
         snA(`Cây rỗng — ${k.toUpperCase()}`);
       }
-      cfg.ins.forEach(v => insA(v, !!cfg.traceIns));
-      cfg.del.forEach(delA);
+      (cfg.bstIns || []).forEach(insBST);
+      if (cfg.rebalance) rebalanceBottomUp();
+      (cfg.ins || []).forEach(v => insA(v, !!cfg.traceIns));
+      (cfg.del || []).forEach(delA);
+      (cfg.afterIns || []).forEach(v => insA(v, false));
       aIdx = 0; drawAVL(false);
     };
     window.goAVL = k => { showTab("avl"); loadAVL(k); };
@@ -864,13 +1408,12 @@
     window.aJump = i => { stop(); clearTrav(); aIdx = i; drawAVL(true); };
     window.aPlay = () => {
       if (playingKind === "avl") { stop(); return; }
-      stop(); clearTrav();
-      playingKind = "avl"; syncPlayBtns();
+      clearTrav();
       if (aIdx >= aSteps.length - 1) { aIdx = 0; prevPosMap = {}; drawAVL(false); }
-      timer = setInterval(() => {
+      startLoop("avl", 1500, () => {
         if (aIdx < aSteps.length - 1) { aIdx++; drawAVL(true); }
         else stop();
-      }, 1500);
+      });
     };
 
     window.playTrav = mode => {
@@ -884,12 +1427,11 @@
       travMode = mode;
       travSeq = { pre, in: ino, post, lvl }[mode];
       travPos = 0;
-      playingKind = "trav"; syncPlayBtns();
       drawAVL(false);
-      timer = setInterval(() => {
+      startLoop("trav", 950, () => {
         if (travPos < travSeq.length - 1) { travPos++; drawAVL(false); }
-        else { if (timer) { clearInterval(timer); timer = null; } playingKind = null; syncPlayBtns(); }
-      }, 950);
+        else stop();
+      });
     };
 
     function drawAVL(animate) {
@@ -898,12 +1440,12 @@
       const lay = (n, d) => { if (!n) return null; md = Math.max(md, d); const L = lay(n.l, d+1), me = { n, ix:ix++, d }; nds.push(me); const R = lay(n.r, d+1); if (L) eds.push([me, L]); if (R) eds.push([me, R]); return me; };
       lay(s.t, 0);
 
-      const W = 520, H = 240;
-      const sx = Math.min(46, Math.max(30, (W - 60) / Math.max(nds.length, 1)));
-      const sy = Math.min(54, Math.max(40, (H - 46) / Math.max(md + 1, 1)));
+      const W = 640, H = 290;
+      const sx = Math.min(54, Math.max(34, (W - 72) / Math.max(nds.length, 1)));
+      const sy = Math.min(62, Math.max(46, (H - 54) / Math.max(md + 1, 1)));
       const startX = (W - (nds.length - 1) * sx) / 2;
       const targetPos = {};
-      nds.forEach(u => { targetPos[u.n.v] = { x: startX + u.ix * sx, y: 26 + u.d * sy }; });
+      nds.forEach(u => { targetPos[u.n.v] = { x: startX + u.ix * sx, y: 30 + u.d * sy }; });
 
       const fromPos = {};
       nds.forEach(u => {
@@ -917,7 +1459,7 @@
       host.innerHTML = "";
       const svg = document.createElementNS(NS, "svg");
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      svg.style.cssText = `width:${W}px;max-width:100%;height:${H}px;`;
+      svg.style.cssText = `width:100%;max-width:780px;height:auto;max-height:360px;display:block;`;
       host.appendChild(svg);
 
       const pathSet = new Set(travMode ? [] : (s.path || []));
@@ -929,7 +1471,7 @@
       if (!nds.length) {
         const tx = document.createElementNS(NS, "text");
         tx.setAttribute("x", W/2); tx.setAttribute("y", H/2); tx.setAttribute("text-anchor", "middle");
-        tx.setAttribute("fill", "var(--muted)"); tx.setAttribute("font-size", "13");
+        tx.setAttribute("fill", "var(--muted)"); tx.setAttribute("font-size", "16");
         tx.textContent = "Cây rỗng — bấm ▶ Chạy để xem từng bước";
         svg.appendChild(tx);
       } else {
@@ -965,17 +1507,17 @@
           const g = document.createElementNS(NS, "g");
           g.setAttribute("class", "avl-nd" + (nw ? " avl-pop" : ""));
           const ci = document.createElementNS(NS, "circle");
-          ci.setAttribute("r", "15.5"); ci.setAttribute("fill", fl); ci.setAttribute("stroke", st);
+          ci.setAttribute("r", "19"); ci.setAttribute("fill", fl); ci.setAttribute("stroke", st);
           ci.setAttribute("stroke-width", sw);
           if (er) ci.setAttribute("class", "avl-pulse");
           const tv = document.createElementNS(NS, "text");
-          tv.setAttribute("y", "4.5"); tv.setAttribute("text-anchor", "middle");
-          tv.setAttribute("fill", "var(--text)"); tv.setAttribute("font-size", "11.5"); tv.setAttribute("font-weight", "700");
+          tv.setAttribute("y", "5.5"); tv.setAttribute("text-anchor", "middle");
+          tv.setAttribute("fill", "var(--text)"); tv.setAttribute("font-size", "15.5"); tv.setAttribute("font-weight", "700");
           tv.textContent = v;
           const th = document.createElementNS(NS, "text");
-          th.setAttribute("x", "18"); th.setAttribute("y", "-8");
+          th.setAttribute("x", "22"); th.setAttribute("y", "-11");
           th.setAttribute("fill", ord ? "var(--accent)" : "var(--muted)");
-          th.setAttribute("font-size", ord ? "10.5" : "9.5");
+          th.setAttribute("font-size", ord ? "13.5" : "12.5");
           th.setAttribute("font-weight", ord ? "700" : "400");
           th.setAttribute("font-family", "var(--mono)");
           th.textContent = ord ? ("#" + ord) : ("h" + u.n.h);
@@ -984,7 +1526,7 @@
           return { g, v };
         });
 
-        const dur = animate ? 680 : 0;
+        const dur = animate ? Math.min(1100, Math.max(160, Math.round(680 / speed))) : 0;
         const t0 = performance.now();
         const ease = x => 1 - Math.pow(1 - x, 3);
 
@@ -1012,14 +1554,17 @@
       const dfs = n => { if (!n) return; pre.push(n.v); dfs(n.l); ino.push(n.v); dfs(n.r); post.push(n.v); }; dfs(s.t);
       if (s.t) { const q=[s.t]; while(q.length){ const u=q.shift(); lvl.push(u.v); if(u.l)q.push(u.l); if(u.r)q.push(u.r); } }
       const fmtSeq = (m, arr) => {
-        if (travMode === m && travPos >= 0) return arr.slice(0, travPos + 1).join(", ");
-        return arr.join(", ") || "∅";
+        if (!arr.length) return "∅";
+        if (travMode === m && travPos >= 0) {
+          return arr.map((v, i) => i === travPos ? `<span class="tr-cur">${v}</span>` : (i < travPos ? String(v) : `<span class="tr-dim">${v}</span>`)).join(", ");
+        }
+        return arr.join(", ");
       };
       document.getElementById("avlTrav").innerHTML = `
-        <div class="tr-row"><button class="tr-btn ${travMode==='pre'?'act':''}" onclick="playTrav('pre')">▶ Pre (NLR)</button><span>${fmtSeq('pre', pre)}</span></div>
-        <div class="tr-row"><button class="tr-btn ${travMode==='in'?'act':''}" onclick="playTrav('in')">▶ In (LNR ✓)</button><span>${fmtSeq('in', ino)}</span></div>
-        <div class="tr-row"><button class="tr-btn ${travMode==='post'?'act':''}" onclick="playTrav('post')">▶ Post (LRN)</button><span>${fmtSeq('post', post)}</span></div>
-        <div class="tr-row"><button class="tr-btn ${travMode==='lvl'?'act':''}" onclick="playTrav('lvl')">▶ Level</button><span>${fmtSeq('lvl', lvl)}</span></div>`;
+        <div class="tr-row"><button class="tr-btn ${travMode==='pre'?'act':''}" onclick="playTrav('pre')">▶ Pre (NLR)</button><span class="tr-seq">${fmtSeq('pre', pre)}</span></div>
+        <div class="tr-row"><button class="tr-btn ${travMode==='in'?'act':''}" onclick="playTrav('in')">▶ In (LNR ✓)</button><span class="tr-seq">${fmtSeq('in', ino)}</span></div>
+        <div class="tr-row"><button class="tr-btn ${travMode==='post'?'act':''}" onclick="playTrav('post')">▶ Post (LRN)</button><span class="tr-seq">${fmtSeq('post', post)}</span></div>
+        <div class="tr-row"><button class="tr-btn ${travMode==='lvl'?'act':''}" onclick="playTrav('lvl')">▶ Level</button><span class="tr-seq">${fmtSeq('lvl', lvl)}</span></div>`;
 
       const am = document.getElementById("avlMsg");
       am.style.animation = "none"; am.offsetHeight; am.style.animation = "";
@@ -1042,94 +1587,500 @@
       const act = log.querySelector(".cur"); if (act) act.scrollIntoView({ block:"nearest" });
     }
 
-    /* ==================== 3. DSLK (ANIMATED MOCK SCENES · 1700ms) ==================== */
-    const L_SCENES = {
-      A: {
-        code: `double List::trungBinh(string loai) {\n  int tong = 0, dem = 0;\n  Node* p = pHead;\n  while (p != NULL) {\n    if (p->loai == loai) { tong += p->so; dem++; }\n    p = p->pNext;\n  }\n  if (dem == 0) return 0;\n  return (double)tong / dem;\n}`,
-        steps: [
-          { l1:[12,45,28,60], t1:{0:"pW"}, hi:[0], m:"pW = pHead: 12 ≤ 30 → bỏ qua" },
-          { l1:[12,45,28,60], t1:{1:"pW"}, hi:[1], m:"Gặp 45 > 30 → tong = 45, dem = 1" },
-          { l1:[12,45,28,60], t1:{2:"pW"}, hi:[2], m:"Gặp 28 ≤ 30 → đi tiếp pW = pW->pNext" },
-          { l1:[12,45,28,60], t1:{3:"pW"}, hi:[1,3], m:"Gặp 60 > 30 → tong = 105, dem = 2 → TB = 52.5" }
+    /* ==================== 3. DSLK (TRUE LINE-BY-LINE DEBUGGER TRACE · 6 ĐỀ · 18 Ý) ==================== */
+    const mkTags = pairs => {
+      const t = {};
+      pairs.forEach(([idx, name]) => {
+        if (idx === null || idx === undefined || idx < 0) return;
+        t[idx] = t[idx] ? `${t[idx]}/${name}` : name;
+      });
+      return t;
+    };
+
+    function traceInsert(initArr, newItem, condFn, condTextFn, hasMultiLineWhile) {
+      const a = [...initArr], S = [];
+      const L = hasMultiLineWhile
+        ? { init:2, wh:3, adv:6, nw:8, lnk:9, ifPre:10, elPre:11, ifW:12, ret:13 }
+        : { init:2, wh:3, adv:4, nw:6, lnk:7, ifPre:8, elPre:9, ifW:10, ret:11 };
+      let pW = 0, pPre = -1;
+      const push = (ln, m, hi=[], w=[]) => S.push({ l1:[...a], t1:mkTags([[pPre,"pPre"],[pW,"pW"]]), hi, w, ln:[ln], m });
+      push(L.init, `Khởi tạo pW gán (=) pHead (${a[0]}), pPre gán (=) rỗng (NULL)`, [0]);
+      while (true) {
+        const ok = pW < a.length && condFn(a[pW]);
+        push(L.wh, pW >= a.length ? `Vòng lặp: pW bằng (==) NULL → Sai → thoát vòng lặp` : `Vòng lặp: pW khác (!=) NULL và (&&) ${condTextFn(a[pW], ok)}`, pW < a.length ? [pW] : []);
+        if (!ok) break;
+        pPre = pW; pW++;
+        push(L.adv, `Tiến con trỏ: gán (=) pPre là ${a[pPre]}, pW trỏ sang kế tiếp (->pNext) là ${pW < a.length ? a[pW] : "NULL"}`, pW < a.length ? [pW] : []);
+      }
+      push(L.nw, `Cấp phát (new) nút mới pAdd mang giá trị ${newItem}`, [], pW < a.length ? [pW] : []);
+      push(L.lnk, `Nối liên kết: gán (=) pAdd trỏ tới (->pNext) là pW (${pW < a.length ? a[pW] : "NULL"}) trước`, [], pW < a.length ? [pW] : []);
+      const insPos = pW;
+      a.splice(insPos, 0, newItem);
+      const tIns = mkTags([[pPre,"pPre"],[insPos,"pAdd"],[insPos+1 < a.length ? insPos+1 : -1,"pW"]]);
+      S.push({ l1:[...a], t1:tIns, hi:[insPos], w:[], ln:[L.ifPre], m:`Kiểm tra pPre bằng (==) NULL → ${pPre < 0 ? "Đúng → gán (=) pHead là pAdd" : "Sai"}` });
+      if (pPre >= 0) S.push({ l1:[...a], t1:tIns, hi:[insPos], w:[], ln:[L.elPre], m:`Ngược lại (else): nối pPre trỏ tới (->pNext) bằng (=) pAdd (${newItem})` });
+      S.push({ l1:[...a], t1:tIns, hi:[insPos], w:[], ln:[L.ifW], m:`Kiểm tra pW bằng (==) NULL → ${insPos === a.length - 1 ? "Đúng → gán (=) pTail là pAdd" : "Sai (giữ nguyên pTail)"}` });
+      S.push({ l1:[...a], t1:tIns, hi:[insPos], w:[], ln:[L.ret], m:`Trả về (return) con trỏ pAdd (${newItem}) — Hoàn tất ✓` });
+      return S;
+    }
+
+    function traceDelete(initArr, target) {
+      const a = [...initArr], S = [];
+      let pDel = 0, pPre = -1;
+      const push = (ln, m, hi=[], w=[]) => S.push({ l1:[...a], t1:mkTags([[pPre,"pPre"],[pDel,"pDel"]]), hi, w, ln:[ln], m });
+      push(2, `Khởi tạo pDel gán (=) pHead (${a[0]}), pPre gán (=) NULL`, [0]);
+      while (true) {
+        const ok = pDel < a.length && a[pDel] !== target;
+        push(3, pDel >= a.length ? `Vòng lặp: pDel bằng (==) NULL → Sai` : `Vòng lặp: pDel (${a[pDel]}) khác (!=) ${target} → ${ok ? "Đúng" : "Sai (đã tìm thấy!)"}`, [pDel]);
+        if (!ok) break;
+        pPre = pDel; push(4, `Gán (=) pPre bằng pDel (${a[pPre]})`, [pPre]);
+        pDel++; push(5, `Dịch pDel trỏ sang kế tiếp (->pNext) là ${pDel < a.length ? a[pDel] : "NULL"}`, pDel < a.length ? [pDel] : []);
+      }
+      push(7, `Kiểm tra pDel bằng (==) NULL → Sai (đã tìm thấy ${target})`, [], [pDel]);
+      push(8, `Kiểm tra pPre bằng (==) NULL → ${pPre < 0 ? "Đúng → gán (=) pHead sang nút kế" : "Sai"}`, [], [pDel]);
+      if (pPre >= 0) push(9, `Ngược lại (else): nối pPre trỏ tới (->pNext) bằng (=) nút sau pDel (${pDel+1 < a.length ? a[pDel+1] : "NULL"})`, [], [pDel]);
+      const isTail = pDel === a.length - 1;
+      push(10, `Kiểm tra pDel bằng (==) pTail → ${isTail ? "Đúng → gán (=) pTail là pPre" : "Sai (giữ nguyên pTail)"}`, [], [pDel]);
+      a.splice(pDel, 1); pDel = -1;
+      push(11, `Giải phóng bộ nhớ (delete) nút pDel (${target})`, a.map((_,i)=>i));
+      push(12, `Trả về (return) đúng (true) — Hoàn tất ✓`, a.map((_,i)=>i));
+      return S;
+    }
+
+    function traceSplit(initArr, m) {
+      const a = initArr.map(x => ({ ...x })), b = [], S = [];
+      let pW = 0, pPre = -1;
+      const lbl = arr => arr.map(x => `${x.k}(${x.v})`);
+      const push = (ln, msg, w=[], hi=[], showSau=false) => S.push({
+        l1: lbl(a), l2: lbl(b), l2Title: "dsLon (tách sang)",
+        t1: mkTags([[pPre,"pPre"],[pW,"pW"],[showSau && pW+1 < a.length ? pW+1 : -1,"pSau"]]),
+        hi, w, ln:[ln], m: msg
+      });
+      push(2, `Khởi tạo pW gán (=) pHead (${a[0].k}), pPre gán (=) NULL`, [], [0]);
+      while (pW < a.length) {
+        push(3, `Vòng lặp: pW (${a[pW].k}) khác (!=) NULL → Đúng`, [], [pW]);
+        const cur = a[pW], sauName = pW + 1 < a.length ? a[pW + 1].k : "NULL";
+        push(4, `Lưu pSau gán (=) nút kế tiếp của pW (->pNext) là ${sauName}`, [], [pW], true);
+        const big = cur.v > m;
+        push(5, `Kiểm tra ${cur.k} (${cur.v}) lớn hơn (>) ${m} → ${big ? "Đúng (tách sang dsLon)" : "Sai (giữ lại)"}`, big ? [pW] : [], !big ? [pW] : [], true);
+        if (big) {
+          push(6, pPre < 0 ? `pPre bằng (==) NULL → gán (=) pHead bằng pSau (${sauName})` : `pPre khác (!=) NULL → nối pPre trỏ tới (->pNext) là pSau (${sauName})`, [pW], [], true);
+          const isTail = pW === a.length - 1;
+          push(7, `Kiểm tra pW bằng (==) pTail → ${isTail ? "Đúng → gán (=) pTail bằng pPre" : "Sai"}`, [pW], [], true);
+          push(8, `Ngắt liên kết: gán (=) pW trỏ tới (->pNext) là NULL`, [pW], [], true);
+          const wasEmpty = b.length === 0;
+          a.splice(pW, 1); b.push(cur);
+          S.push({ l1:lbl(a), l2:lbl(b), l2Title:"dsLon (tách sang)", t1:mkTags([[pPre,"pPre"],[pW < a.length ? pW : -1,"pSau"]]), t2:mkTags([[b.length-1,"pW"]]), hi:[], w:[], ln:[wasEmpty ? 9 : 10], m: wasEmpty ? `dsLon.pHead bằng (==) NULL → gán (=) dsLon.pHead là ${cur.k}` : `dsLon khác rỗng → nối dsLon.pTail trỏ tới (->pNext) là ${cur.k}` });
+          S.push({ l1:lbl(a), l2:lbl(b), l2Title:"dsLon (tách sang)", t1:mkTags([[pPre,"pPre"],[pW < a.length ? pW : -1,"pSau"]]), t2:mkTags([[b.length-1,"pTail"]]), hi:[], w:[], ln:[11], m:`Cập nhật gán (=) dsLon.pTail bằng ${cur.k} (pPre đứng yên!)` });
+          push(13, `Gán (=) pW bằng pSau (${pW < a.length ? a[pW].k : "NULL"})`);
+        } else {
+          pPre = pW;
+          push(12, `Ngược lại (else): giữ lại ${cur.k} → gán (=) pPre bằng ${cur.k}`, [], [pPre], true);
+          pW++;
+          push(13, `Gán (=) pW bằng pSau (${pW < a.length ? a[pW].k : "NULL"})`, [], pW < a.length ? [pW] : []);
+        }
+      }
+      push(3, `Vòng lặp: pW bằng (==) NULL → Sai → Hoàn tất không new/delete ✓`, [], a.map((_,i)=>i));
+      return S;
+    }
+
+    function traceMerge(init1, init2) {
+      const l1 = [...init1], l2 = [...init2], res = [], S = [];
+      const push = (ln, m, w1=[], t1={}, t2={}) => S.push({ l1:[...l1], l2:[...l2], res:[...res], t1, t2, w:w1, hi:[], ln:[ln], m });
+      push(2, `Khởi tạo p1 gán (=) pHead (${l1[0]}), p2 gán (=) ds2.pHead (${l2[0]})`, [], {0:"p1"}, {0:"p2"});
+      push(3, `Đặt danh sách kết quả rỗng: gán (=) pHead và pTail bằng NULL`, [], {0:"p1"}, {0:"p2"});
+      while (l1.length || l2.length) {
+        push(4, `Vòng lặp: p1 (${l1[0]||"NULL"}) khác (!=) NULL hoặc (||) p2 (${l2[0]||"NULL"}) khác (!=) NULL → Đúng`, [], l1.length?{0:"p1"}:{}, l2.length?{0:"p2"}:{});
+        const take1 = !l2.length || (l1.length && l1[0] < l2[0]);
+        push(6, !l2.length ? `Kiểm tra p2 bằng (==) NULL → Đúng (lấy p1 là ${l1[0]})` : (!l1.length ? `Kiểm tra p1 khác (!=) NULL → Sai (lấy p2 là ${l2[0]})` : `Kiểm tra p1 (${l1[0]}) nhỏ hơn (<) p2 (${l2[0]}) → ${take1 ? "Đúng" : "Sai"}`), take1?[0]:[], l1.length?{0:"p1"}:{}, l2.length?{0:"p2"}:{});
+        const picked = take1 ? l1.shift() : l2.shift();
+        push(take1 ? 7 : 8, take1 ? `Gán (=) pMin là ${picked}; dịch p1 sang kế tiếp (->pNext) là ${l1[0]||"NULL"}` : `Ngược lại (else): gán (=) pMin là ${picked}; dịch p2 sang kế tiếp (->pNext) là ${l2[0]||"NULL"}`, [], l1.length?{0:"p1"}:{}, l2.length?{0:"p2"}:{});
+        const wasEmpty = res.length === 0;
+        res.push(picked);
+        push(9, wasEmpty ? `pHead bằng (==) NULL → gán (=) pHead là ${picked}` : `Ngược lại (else): nối pTail trỏ tới (->pNext) là ${picked}`, [], l1.length?{0:"p1"}:{}, l2.length?{0:"p2"}:{});
+        push(10, `Cập nhật gán (=) pTail bằng ${picked}`, [], l1.length?{0:"p1"}:{}, l2.length?{0:"p2"}:{});
+      }
+      push(4, `Vòng lặp: cả p1 và p2 đều bằng (==) NULL → Sai → thoát vòng lặp`);
+      S.push({ l1:[...res], l2:[], hi:res.map((_,i)=>i), w:[], ln:[12], m:`Gán (=) ds2.pHead và ds2.pTail bằng NULL — Trộn xong không new/delete ✓` });
+      return S;
+    }
+
+    function tracePopMinN(initArr, nReq, isD4) {
+      const a = initArr.map(x => ({ ...x })), out = [], S = [];
+      const lbl = arr => arr.map(x => x.lbl);
+      let n = nReq;
+      const off = isD4 ? 1 : 0;
+      const push = (ln, m, t1={}, w=[], hi=[]) => S.push({ l1:lbl(a), res:[...out], resTitle: isD4 ? "Đã in tên & xuất kho" : "Đã xuất kho (in trước khi delete)", t1, w, hi, ln:[ln], m });
+      if (isD4) push(2, `Khởi tạo HangHoa kq rỗng để trả về sau cùng`);
+      while (n > 0 && a.length > 0) {
+        push(2 + off, `Vòng lặp: n (${n}) lớn hơn (>) 0 và (&&) pHead khác (!=) NULL → Đúng`);
+        let minI = 0, preMin = -1, pW = 0, pPre = -1;
+        push(3 + off, `Giả sử sớm nhất: gán (=) pMin là ${a[0].lbl}, pPreMin là NULL`, mkTags([[0,"pMin"]]), [0]);
+        push(4 + off, `Gán (=) pW là pHead (${a[0].lbl}), pPre là NULL`, mkTags([[0,"pMin"],[0,"pW"]]), [0]);
+        while (pW < a.length) {
+          push(5 + off, `Vòng trong: pW (${a[pW].lbl}) khác (!=) NULL → Đúng`, mkTags([[minI,"pMin"],[pW,"pW"]]), [minI], [pW]);
+          const earlier = a[pW].d < a[minI].d;
+          push(6 + off, `Kiểm tra ${a[pW].lbl} sớm hơn (<) ${a[minI].lbl}? → ${earlier ? "Đúng!" : "Sai"}`, mkTags([[minI,"pMin"],[pW,"pW"]]), [minI], [pW]);
+          if (earlier) {
+            minI = pW; preMin = pPre;
+            push(7 + off, `Cập nhật gán (=) pMin là ${a[minI].lbl}, pPreMin là ${preMin>=0 ? a[preMin].lbl : "NULL"}`, mkTags([[preMin,"pPreMin"],[minI,"pMin"]]), [minI]);
+          }
+          pPre = pW; pW++;
+          push(9 + off, `Tiến pPre gán (=) ${a[pPre].lbl}, pW trỏ sang kế tiếp (->pNext) là ${pW < a.length ? a[pW].lbl : "NULL"}`, mkTags([[minI,"pMin"],[pPre,"pPre"],[pW<a.length?pW:-1,"pW"]]), [minI]);
+        }
+        push(5 + off, `Vòng trong: pW bằng (==) NULL → Sai (đã tìm thấy pMin là ${a[minI].lbl})`, mkTags([[preMin,"pPreMin"],[minI,"pMin"]]), [minI]);
+        out.push(a[minI].out);
+        push(11 + off, `Xuất (cout) thông tin: ${a[minI].out}`, mkTags([[preMin,"pPreMin"],[minI,"pMin"]]), [minI]);
+        if (isD4) push(13, `Giữ bản sao kq gán (=) giá trị nút pMin (*pMin: ${a[minI].out}) trước khi hủy`, mkTags([[preMin,"pPreMin"],[minI,"pMin"]]), [minI]);
+        const rmLine = isD4 ? 14 : 12;
+        push(rmLine, preMin < 0 ? `pPreMin bằng (==) NULL → gán (=) pHead sang nút kế` : `Kiểm tra pPreMin bằng (==) NULL → Sai`, mkTags([[preMin,"pPreMin"],[minI,"pMin"]]), [minI]);
+        if (preMin >= 0) push(rmLine + 1, `Ngược lại (else): nối pPreMin trỏ tới (->pNext) là nút sau pMin`, mkTags([[preMin,"pPreMin"],[minI,"pMin"]]), [minI]);
+        push(rmLine + 2, `Kiểm tra pMin bằng (==) pTail → ${minI === a.length - 1 ? "Đúng → gán (=) pTail là pPreMin" : "Sai"}`, mkTags([[preMin,"pPreMin"],[minI,"pMin"]]), [minI]);
+        const gone = a[minI].lbl;
+        a.splice(minI, 1); n--;
+        push(rmLine + 3, `Giải phóng (delete) ${gone}; giảm n đi 1 (n--) còn ${n}`, {}, [], a.map((_,i)=>i));
+      }
+      push(2 + off, `Vòng lặp: n (${n}) lớn hơn (>) 0 → Sai → thoát vòng lặp`, {}, [], a.map((_,i)=>i));
+      if (isD4) push(19, `Trả về (return) kq (${out[out.length-1]}) — Hoàn tất ✓`, {}, [], a.map((_,i)=>i));
+      return S;
+    }
+
+    function traceLoopAccum(arr, cfg) {
+      const S = [];
+      let pW = 0, a1 = 0, a2 = 0, matched = [];
+      const lbl = arr.map(x => x.lbl);
+      const push = (ln, m, hi=[]) => S.push({ l1:lbl, t1:mkTags([[pW < arr.length ? pW : -1, "pW"]]), hi, w:[], ln:[ln], m });
+      if (cfg.initLn) push(cfg.initLn, cfg.initMsg);
+      push(cfg.headLn, `Khởi tạo pW gán (=) pHead (${lbl[0]})`, [0]);
+      while (pW < arr.length) {
+        push(cfg.whLn, `Vòng lặp: pW (${lbl[pW]}) khác (!=) NULL → Đúng`, [...matched]);
+        const ok = cfg.pred(arr[pW]);
+        push(cfg.ifLn, cfg.ifMsg(arr[pW], ok), ok ? [...matched, pW] : [...matched]);
+        if (ok) {
+          matched.push(pW);
+          if (cfg.body1) { a1 += arr[pW].v1 || 0; push(cfg.body1, cfg.b1Msg(arr[pW], a1, a2), [...matched]); }
+          if (cfg.body2) { a2 += arr[pW].v2 ?? 1; push(cfg.body2, cfg.b2Msg(arr[pW], a1, a2), [...matched]); }
+        }
+        pW++;
+        push(cfg.nextLn, `Dịch pW trỏ sang kế tiếp (->pNext) là ${pW < arr.length ? lbl[pW] : "NULL"}`, [...matched]);
+      }
+      push(cfg.whLn, `Vòng lặp: pW bằng (==) NULL → Sai → thoát vòng lặp`, [...matched]);
+      if (cfg.end1) push(cfg.end1, cfg.e1Msg(a1, a2), [...matched]);
+      if (cfg.end2) push(cfg.end2, cfg.e2Msg(a1, a2), [...matched]);
+      return S;
+    }
+
+    const L_EXAMS = {
+      d1: {
+        label: "Đề 1 · Học liệu",
+        parts: [
+          {
+            id: "a", label: "a. ThemTaiLieu (2 tiêu chí)",
+            code: `TaiLieu* DSHocLieu::ThemTaiLieu(TaiLieu t) {\n  TaiLieu *pW = pHead, *pPre = NULL;\n  while (pW != NULL &&\n    (pW->iLuotTai > t.iLuotTai ||\n    (pW->iLuotTai == t.iLuotTai && pW->sMaTL < t.sMaTL))) {\n    pPre = pW; pW = pW->pNext;\n  }\n  TaiLieu* pAdd = new TaiLieu(t);\n  pAdd->pNext = pW;\n  if (pPre == NULL) pHead = pAdd;\n  else pPre->pNext = pAdd;\n  if (pW == NULL) pTail = pAdd;\n  return pAdd;\n}`,
+            steps: traceInsert(
+              ["T9(90)","T3(50)","T5(50)","T1(10)"], "T4(50)",
+              s => { const m = s.match(/^(\w+)\((\d+)\)$/); const v = +m[2]; return v > 50 || (v === 50 && m[1] < "T4"); },
+              (s, ok) => `${s} đứng trước T4(50)? → ${ok ? "Đúng (đi tiếp)" : "Sai (dừng!)"}`,
+              true
+            )
+          },
+          {
+            id: "b", label: "b. TrungBinhLuotTai",
+            code: `double DSHocLieu::TrungBinhLuotTai(string loai) {\n  int tong = 0, dem = 0;\n  TaiLieu* pW = pHead;\n  while (pW != NULL) {\n    if (pW->sLoai == loai) {\n      tong += pW->iLuotTai;\n      dem++;\n    }\n    pW = pW->pNext;\n  }\n  if (dem == 0) return 0;\n  return (double)tong / dem;\n}`,
+            steps: traceLoopAccum(
+              [{lbl:"PDF 90",loai:"PDF",v1:90},{lbl:"VID 60",loai:"VID",v1:60},{lbl:"PDF 55",loai:"PDF",v1:55}],
+              {
+                initLn:2, initMsg:`Khởi tạo tong gán (=) 0, dem gán (=) 0`, headLn:3, whLn:4, ifLn:5,
+                pred: x => x.loai === "PDF",
+                ifMsg: (x, ok) => `Kiểm tra loại của ${x.lbl} bằng (==) "PDF"? → ${ok ? "Đúng" : "Sai"}`,
+                body1:6, b1Msg:(x,t)=>`Cộng dồn (+=) ${x.v1} vào tong thành ${t}`,
+                body2:7, b2Msg:(x,t,d)=>`Tăng dem lên 1 (dem++) thành ${d}`,
+                nextLn:9, end1:11, e1Msg:(t,d)=>`Kiểm tra dem (${d}) bằng (==) 0 → Sai`,
+                end2:12, e2Msg:(t,d)=>`Trả về (return) ép kiểu thực chia ((double)/): ${t} chia ${d} bằng ${(t/d).toFixed(1)} ✓`
+              }
+            )
+          },
+          {
+            id: "c", label: "c. TachTaiLieuLon (> 50MB)",
+            code: `void DSHocLieu::TachTaiLieuLon(int m, DSHocLieu& dsLon) {\n  TaiLieu *pW = pHead, *pPre = NULL;\n  while (pW != NULL) {\n    TaiLieu* pSau = pW->pNext;\n    if (pW->iDungLuong > m) {\n      if (pPre == NULL) pHead = pSau; else pPre->pNext = pSau;\n      if (pW == pTail) pTail = pPre;\n      pW->pNext = NULL;\n      if (dsLon.pHead == NULL) dsLon.pHead = pW;\n      else dsLon.pTail->pNext = pW;\n      dsLon.pTail = pW;\n    } else pPre = pW;\n    pW = pSau;\n  }\n}`,
+            steps: traceSplit([{k:"A",v:10},{k:"B",v:20},{k:"C",v:80},{k:"D",v:95}], 50)
+          }
         ]
       },
-      B: {
-        code: `Node* List::themTang(Node x) {\n  Node *pW = pHead, *pPre = NULL;\n  while (pW != NULL && pW->ma < x.ma) {\n    pPre = pW; pW = pW->pNext;\n  }\n  Node* pAdd = new Node(x);\n  pAdd->pNext = pW;\n  if (pPre == NULL) pHead = pAdd;\n  else pPre->pNext = pAdd;\n  if (pW == NULL) pTail = pAdd;\n  return pAdd;\n}`,
-        steps: [
-          { l1:[12,25,48,60], t1:{0:"pW"}, hi:[0], m:"Chèn 35: 12 < 35 → tiến pPre=12, pW=25" },
-          { l1:[12,25,48,60], t1:{0:"pPre",1:"pW"}, hi:[1], m:"25 < 35 → tiến pPre=25, pW=48" },
-          { l1:[12,25,48,60], t1:{1:"pPre",2:"pW"}, w:[2], m:"Dừng tại 48 (48 ≥ 35): chèn giữa 25 và 48" },
-          { l1:[12,25,35,48,60], t1:{1:"pPre",2:"pAdd",3:"pW"}, hi:[2], m:"Nối pAdd->pNext = 48 trước, pPre->pNext = 35 sau ✓" }
+      d2: {
+        label: "Đề 2 · Suất chiếu",
+        parts: [
+          {
+            id: "a", label: "a. XoaSuat (theo mã)",
+            code: `bool DSSuatChieu::XoaSuat(string ma) {\n  SuatChieu *pDel = pHead, *pPre = NULL;\n  while (pDel != NULL && pDel->sMaSuat != ma) {\n    pPre = pDel;\n    pDel = pDel->pNext;\n  }\n  if (pDel == NULL) return false;\n  if (pPre == NULL) pHead = pDel->pNext;\n  else pPre->pNext = pDel->pNext;\n  if (pDel == pTail) pTail = pPre;\n  delete pDel;\n  return true;\n}`,
+            steps: traceDelete(["S01","S03","S05","S08"], "S05")
+          },
+          {
+            id: "b", label: "b. TyLeLapDay",
+            code: `double DSSuatChieu::TyLeLapDay(string maPhim) {\n  int tongVe = 0, tongCho = 0;\n  SuatChieu* pW = pHead;\n  while (pW != NULL) {\n    if (pW->sMaPhim == maPhim) {\n      tongVe += pW->iSoVe;\n      tongCho += pW->iSucChua;\n    }\n    pW = pW->pNext;\n  }\n  if (tongCho == 0) return 0;\n  return (double)tongVe / tongCho;\n}`,
+            steps: traceLoopAccum(
+              [{lbl:"P1 30/100",p:"P1",v1:30,v2:100},{lbl:"P2 70/70",p:"P2",v1:70,v2:70},{lbl:"P1 45/50",p:"P1",v1:45,v2:50}],
+              {
+                initLn:2, initMsg:`Khởi tạo tongVe gán (=) 0, tongCho gán (=) 0`, headLn:3, whLn:4, ifLn:5,
+                pred: x => x.p === "P1",
+                ifMsg: (x, ok) => `Kiểm tra mã phim của ${x.lbl} bằng (==) "P1"? → ${ok ? "Đúng" : "Sai"}`,
+                body1:6, b1Msg:(x,v)=>`Cộng dồn (+=) ${x.v1} vào tongVe thành ${v}`,
+                body2:7, b2Msg:(x,v,c)=>`Cộng dồn (+=) ${x.v2} vào tongCho thành ${c}`,
+                nextLn:9, end1:11, e1Msg:(v,c)=>`Kiểm tra tongCho (${c}) bằng (==) 0 → Sai`,
+                end2:12, e2Msg:(v,c)=>`Trả về (return) chia thực ((double)/): ${v} chia ${c} bằng ${(v/c).toFixed(1)} ✓`
+              }
+            )
+          },
+          {
+            id: "c", label: "c. Tron(ds2)",
+            code: `void DSSuatChieu::Tron(DSSuatChieu& ds2) {\n  SuatChieu *p1 = pHead, *p2 = ds2.pHead;\n  pHead = pTail = NULL;\n  while (p1 != NULL || p2 != NULL) {\n    SuatChieu* pMin;\n    if (p2 == NULL || (p1 != NULL && p1->sMaSuat < p2->sMaSuat)) {\n      pMin = p1; p1 = p1->pNext;\n    } else { pMin = p2; p2 = p2->pNext; }\n    if (pHead == NULL) pHead = pMin; else pTail->pNext = pMin;\n    pTail = pMin;\n  }\n  ds2.pHead = ds2.pTail = NULL;\n}`,
+            steps: traceMerge(["S01","S04","S09"], ["S02","S03"])
+          }
         ]
       },
-      C: {
-        code: `void List::tach(int m, List& dsLon) {\n  Node *pW = pHead, *pPre = NULL;\n  while (pW != NULL) {\n    Node* pSau = pW->pNext;\n    if (pW->so > m) {\n      if (pPre == NULL) pHead = pSau; else pPre->pNext = pSau;\n      if (pW == pTail) pTail = pPre;\n      pW->pNext = NULL;\n      if (dsLon.pHead == NULL) dsLon.pHead = pW;\n      else dsLon.pTail->pNext = pW;\n      dsLon.pTail = pW;\n    } else pPre = pW;\n    pW = pSau;\n  }\n}`,
-        steps: [
-          { l1:[15,48,60,22], l2:[], t1:{0:"pW"}, hi:[0], m:"Tách > 35: 15 ≤ 35 → giữ lại, tiến pPre = 15" },
-          { l1:[15,48,60,22], l2:[], t1:{0:"pPre",1:"pW",2:"pSau"}, w:[1], m:"48 > 35 → lưu pSau=60, gỡ 48, pPre đứng yên ở 15!" },
-          { l1:[15,60,22], l2:[48], t1:{0:"pPre",1:"pW",2:"pSau"}, w:[1], m:"60 > 35 (liền kề!) → gỡ 60 nối cuối dsLon, pPre vẫn ở 15" },
-          { l1:[15,22], l2:[48,60], t1:{0:"pPre",1:"pW"}, hi:[0,1], m:"22 ≤ 35 → giữ lại. Hoàn tất không new/delete ✓" }
+      d3: {
+        label: "Đề 3 · Kiện hàng",
+        parts: [
+          {
+            id: "a", label: "a. ThemKienHang",
+            code: `KienHang* KhoVanChuyen::ThemKienHang(KienHang k) {\n  KienHang *pW = pHead, *pPre = NULL;\n  while (pW != NULL && pW->sMaKien < k.sMaKien) {\n    pPre = pW; pW = pW->pNext;\n  }\n  KienHang* pAdd = new KienHang(k);\n  pAdd->pNext = pW;\n  if (pPre == NULL) pHead = pAdd;\n  else pPre->pNext = pAdd;\n  if (pW == NULL) pTail = pAdd;\n  return pAdd;\n}`,
+            steps: traceInsert(["K1","K4","K7"], "K5", s => s < "K5", (s, ok) => `${s} nhỏ hơn (<) K5 → ${ok ? "Đúng (đi tiếp)" : "Sai (dừng!)"}`, false)
+          },
+          {
+            id: "b", label: "b. LietKeQuaTai (> 50kg)",
+            code: `void KhoVanChuyen::LietKeQuaTai(int nguong) {\n  KienHang* pW = pHead;\n  while (pW != NULL) {\n    if (pW->iKhoiLuong > nguong) {\n      cout << pW->sMaKien << " " << pW->sTenKhach\n           << " " << pW->iKhoiLuong << " ";\n      pW->dNgayGui.xuat(); cout << endl;\n    }\n    pW = pW->pNext;\n  }\n}`,
+            steps: traceLoopAccum(
+              [{lbl:"K1(30kg)",v1:30},{lbl:"K4(80kg)",v1:80},{lbl:"K7(50kg)",v1:50}],
+              {
+                headLn:2, whLn:3, ifLn:4, pred: x => x.v1 > 50,
+                ifMsg: (x, ok) => `Kiểm tra ${x.lbl} lớn hơn (>) 50kg? → ${ok ? "Đúng (quá tải!)" : "Sai"}`,
+                body1:5, b1Msg: x => `In thông tin ${x.lbl} (K4 Binh 80 5/1/2026)`,
+                nextLn:9
+              }
+            )
+          },
+          {
+            id: "c", label: "c. XuatKien(n = 2)",
+            code: `void KhoVanChuyen::XuatKien(int n) {\n  while (n > 0 && pHead != NULL) {\n    KienHang *pMin = pHead, *pPreMin = NULL;\n    KienHang *pW = pHead, *pPre = NULL;\n    while (pW != NULL) {\n      if (pW->dNgayGui.somHon(pMin->dNgayGui)) {\n        pMin = pW; pPreMin = pPre;\n      }\n      pPre = pW; pW = pW->pNext;\n    }\n    cout << pMin->sMaKien << " " << pMin->sTenKhach << endl;\n    if (pPreMin == NULL) pHead = pMin->pNext;\n    else pPreMin->pNext = pMin->pNext;\n    if (pMin == pTail) pTail = pPreMin;\n    delete pMin; n--;\n  }\n}`,
+            steps: tracePopMinN([{lbl:"K1(20/12)",out:"K1",d:20251220},{lbl:"K3(5/1)",out:"K3",d:20260105},{lbl:"K4(15/11)",out:"K4",d:20251115}], 2, false)
+          }
         ]
       },
-      D: {
-        code: `void List::tron(List& ds2) {\n  Node *p1 = pHead, *p2 = ds2.pHead, *pMin;\n  pHead = pTail = NULL;\n  while (p1 != NULL || p2 != NULL) {\n    if (p2 == NULL || (p1 != NULL && p1->ma < p2->ma)) {\n      pMin = p1; p1 = p1->pNext;\n    } else { pMin = p2; p2 = p2->pNext; }\n    if (pHead == NULL) pHead = pMin; else pTail->pNext = pMin;\n    pTail = pMin;\n  }\n  ds2.pHead = ds2.pTail = NULL;\n}`,
-        steps: [
-          { l1:[12,38,60], l2:[20,45], res:[], t1:{0:"p1"}, t2:{0:"p2"}, w:[0], m:"So p1=12 vs p2=20 → chọn 12 nối pTail" },
-          { l1:[38,60], l2:[20,45], res:[12], t1:{0:"p1"}, t2:{0:"p2"}, m:"So p1=38 vs p2=20 → chọn 20 nối pTail" },
-          { l1:[38,60], l2:[45], res:[12,20], t1:{0:"p1"}, t2:{0:"p2"}, w:[0], m:"So p1=38 vs p2=45 → chọn 38, rồi 45, 60" },
-          { l1:[12,20,38,45,60], l2:[], hi:[0,1,2,3,4], m:"Xong! Gán ds2.pHead = ds2.pTail = NULL ✓" }
+      d4: {
+        label: "Đề 4 · Kho hàng",
+        parts: [
+          {
+            id: "a", label: "a. themHH",
+            code: `HangHoa* Kho::themHH(HangHoa h) {\n  HangHoa *pW = pHead, *pPre = NULL;\n  while (pW != NULL && pW->sMaHH < h.sMaHH) {\n    pPre = pW; pW = pW->pNext;\n  }\n  HangHoa* pAdd = new HangHoa(h);\n  pAdd->pNext = pW;\n  if (pPre == NULL) pHead = pAdd;\n  else pPre->pNext = pAdd;\n  if (pW == NULL) pTail = pAdd;\n  return pAdd;\n}`,
+            steps: traceInsert(["H02","H05","H08"], "H06", s => s < "H06", (s, ok) => `${s} nhỏ hơn (<) H06 → ${ok ? "Đúng (đi tiếp)" : "Sai (dừng!)"}`, false)
+          },
+          {
+            id: "b", label: "b. LocHangHoaTinhThue (> 500)",
+            code: `void Kho::LocHangHoaTinhThue(int hanMuc) {\n  HangHoa* pW = pHead;\n  while (pW != NULL) {\n    if (pW->iGiatri > hanMuc) {\n      cout << pW->sMaHH << " " << pW->sTenHH\n           << " " << pW->iGiatri << " ";\n      pW->dNgayNhap.xuat(); cout << endl;\n    }\n    pW = pW->pNext;\n  }\n}`,
+            steps: traceLoopAccum(
+              [{lbl:"H02(200)",v1:200},{lbl:"H05(500)",v1:500},{lbl:"H08(900)",v1:900}],
+              {
+                headLn:2, whLn:3, ifLn:4, pred: x => x.v1 > 500,
+                ifMsg: (x, ok) => `Kiểm tra ${x.lbl} lớn hơn (>) 500? → ${ok ? "Đúng (tính thuế!)" : "Sai"}`,
+                body1:5, b1Msg: x => `In thông tin ${x.lbl} (H08 Balo 900 7/1/2025)`,
+                nextLn:9
+              }
+            )
+          },
+          {
+            id: "c", label: "c. XuatKho(n = 2)",
+            code: `HangHoa Kho::XuatKho(int n) {\n  HangHoa kq; kq.iGiatri = 0; kq.pNext = NULL;\n  while (n > 0 && pHead != NULL) {\n    HangHoa *pMin = pHead, *pPreMin = NULL;\n    HangHoa *pW = pHead, *pPre = NULL;\n    while (pW != NULL) {\n      if (pW->dNgayNhap.somHon(pMin->dNgayNhap)) {\n        pMin = pW; pPreMin = pPre;\n      }\n      pPre = pW; pW = pW->pNext;\n    }\n    cout << pMin->sTenHH << endl;\n    kq = *pMin; kq.pNext = NULL;\n    if (pPreMin == NULL) pHead = pMin->pNext;\n    else pPreMin->pNext = pMin->pNext;\n    if (pMin == pTail) pTail = pPreMin;\n    delete pMin; n--;\n  }\n  return kq;\n}`,
+            steps: tracePopMinN([{lbl:"But(3/2)",out:"But",d:20250203},{lbl:"Vo(1/3)",out:"Vo",d:20250301},{lbl:"Balo(7/1)",out:"Balo",d:20250107}], 2, true)
+          }
+        ]
+      },
+      d5: {
+        label: "Đề 5 · Môn học",
+        parts: [
+          {
+            id: "ab", label: "a–b. dangKyMonHoc (≤ 28 TC)",
+            code: `bool SinhVien::dangKyMonHoc(MonHoc monHoc) {\n  if (_dsMonHoc.tongTC() + monHoc._iSoTC > 28)\n    return false;\n  _dsMonHoc.themMon(monHoc); // thêm cuối\n  return true;\n}\nbool SinhVien::duTinChiToiThieu() {\n  return _dsMonHoc.tongTC() >= 15;\n}`,
+            steps: [
+              { l1:["A(10)","B(9)","C(8)"], t1:{2:"_pTail"}, hi:[0,1,2], ln:[1], m:"Gọi dangKyMonHoc(D: 3 TC) — đang có 27 tín chỉ" },
+              { l1:["A(10)","B(9)","C(8)"], w:[0,1,2], ln:[2], m:"Kiểm tra 27 cộng (+) 3 bằng 30 lớn hơn (>) 28 → Đúng (vượt trần 28 TC!)" },
+              { l1:["A(10)","B(9)","C(8)"], w:[0,1,2], ln:[3], m:"Trả về (return) sai (false) — từ chối đăng ký môn D" },
+              { l1:["A(10)","B(9)","C(8)"], t1:{2:"_pTail"}, ln:[1], m:"Gọi dangKyMonHoc(E: 1 TC) — đang có 27 tín chỉ" },
+              { l1:["A(10)","B(9)","C(8)"], hi:[0,1,2], ln:[2], m:"Kiểm tra 27 cộng (+) 1 bằng 28 lớn hơn (>) 28 → Sai (hợp lệ!)" },
+              { l1:["A(10)","B(9)","C(8)","E(1)"], t1:{3:"_pTail"}, hi:[3], ln:[4], m:"Gọi themMon(E) → nối E(1) vào cuối danh sách" },
+              { l1:["A(10)","B(9)","C(8)","E(1)"], hi:[3], ln:[5], m:"Trả về (return) đúng (true) — đăng ký thành công ✓" },
+              { l1:["A(10)","B(9)","C(8)","E(1)"], hi:[0,1,2,3], ln:[8], m:"Chốt đăng ký: kiểm tra 28 lớn hơn hoặc bằng (>=) 15 → Đúng (true) ✓" }
+            ]
+          },
+          {
+            id: "c", label: "c. tinhHocPhi",
+            code: `int ListMonHoc::tongTC() {\n  int tong = 0;\n  MonHoc* pW = _pHead;\n  while (pW != NULL) {\n    tong += pW->_iSoTC;\n    pW = pW->_pNext;\n  }\n  return tong;\n}\nlong SinhVien::tinhHocPhi(int donGia) {\n  return (long)_dsMonHoc.tongTC() * donGia;\n}`,
+            steps: (() => {
+              const arr = [{lbl:"A(10)",v:10},{lbl:"B(9)",v:9},{lbl:"C(8)",v:8},{lbl:"E(1)",v:1}];
+              const lbl = arr.map(x=>x.lbl), S = [];
+              let pW = 0, tong = 0, hi = [];
+              const push = (ln, m) => S.push({ l1:lbl, t1:mkTags([[pW<arr.length?pW:-1,"pW"]]), hi:[...hi], w:[], ln:[ln], m });
+              push(2, `Khởi tạo tong gán (=) 0`);
+              push(3, `Gán (=) pW là _pHead (${lbl[0]})`);
+              while (pW < arr.length) {
+                push(4, `Vòng lặp: pW (${lbl[pW]}) khác (!=) NULL → Đúng`);
+                tong += arr[pW].v; hi.push(pW);
+                push(5, `Cộng dồn (+=) ${arr[pW].v} vào tong thành ${tong}`);
+                pW++;
+                push(6, `Dịch pW trỏ sang kế tiếp (->pNext) là ${pW<arr.length?lbl[pW]:"NULL"}`);
+              }
+              push(4, `Vòng lặp: pW bằng (==) NULL → Sai → thoát vòng lặp`);
+              push(8, `Trả về (return) tong là ${tong}`);
+              push(11, `Trả về (return) ép kiểu (long) 28 nhân (*) 400000 bằng 11.200.000đ ✓`);
+              return S;
+            })()
+          },
+          {
+            id: "d", label: "d. xepLichhoc (đổi giờ + sort)",
+            code: `void ListMonHoc::sapXep() {\n  for (MonHoc* p = _pHead; p != NULL; p = p->_pNext) {\n    for (MonHoc* q = p->_pNext; q != NULL; q = q->_pNext) {\n      if (q->hocTruoc(*p))\n        doiCho(p, q);\n    }\n  }\n}`,
+            steps: (() => {
+              const a = [{lbl:"E(T3 7g)",k:3*1440+420},{lbl:"A(T2 15g)",k:2*1440+900},{lbl:"B(T2 7g30)",k:2*1440+450},{lbl:"C(T2 7g)",k:2*1440+420}];
+              const S = [];
+              const push = (ln, m, p, q, w=[], hi=[]) => S.push({ l1:a.map(x=>x.lbl), t1:mkTags([[p,"p"],[q,"q"]]), hi, w, ln:[ln], m });
+              for (let p = 0; p < a.length; p++) {
+                push(2, `Vòng ngoài: p khác (!=) NULL, xét p là ${a[p].lbl}`, p, -1, [], [p]);
+                for (let q = p + 1; q < a.length; q++) {
+                  push(3, `Vòng trong: q khác (!=) NULL, xét q là ${a[q].lbl}`, p, q, [], [p, q]);
+                  const sw = a[q].k < a[p].k;
+                  push(4, `Kiểm tra ${a[q].lbl} học trước (<) ${a[p].lbl}? → ${sw ? "Đúng!" : "Sai"}`, p, q, sw ? [p, q] : [], !sw ? [p, q] : []);
+                  if (sw) {
+                    const n1 = a[p].lbl, n2 = a[q].lbl;
+                    [a[p], a[q]] = [a[q], a[p]];
+                    push(5, `Hoán vị dữ liệu (doiCho) ${n1} ↔ ${n2} (giữ nguyên liên kết _pNext)`, p, q, [p, q]);
+                  }
+                }
+                push(3, `q bằng (==) NULL → thoát vòng trong của p`, p, -1);
+              }
+              push(2, `p bằng (==) NULL → Lịch học đã sắp tăng dần ✓`, -1, -1, [], [0,1,2,3]);
+              return S;
+            })()
+          }
+        ]
+      },
+      d6: {
+        label: "Đề 6 · Bệnh nhân",
+        parts: [
+          {
+            id: "a", label: "a. themBenhNhan (tách CCCD)",
+            code: `void DSBenhNhan::themBenhNhan(string cccd, string ten, string maB) {\n  BenhNhan* pAdd = new BenhNhan;\n  pAdd->sCCCD = cccd; pAdd->sTenBN = ten;\n  pAdd->iMaTinh = stoi(cccd.substr(0, 3));\n  pAdd->sMaBenh = maB;\n  pAdd->iSoLanDieuTri = 1;\n  pAdd->bThongBaoBS = false;\n  pAdd->pNext = NULL;\n  if (pHead == NULL) pHead = pAdd;\n  else pTail->pNext = pAdd;\n  pTail = pAdd;\n}`,
+            steps: [
+              { l1:["095 An (95)"], t1:{0:"pTail"}, ln:[2], m:"Cấp phát (new) nút mới pAdd" },
+              { l1:["095 An (95)"], t1:{0:"pTail"}, ln:[3], m:`Gán (=) sCCCD là "086456" và sTenBN là "Binh"` },
+              { l1:["095 An (95)"], t1:{0:"pTail"}, ln:[4], m:`Tách 3 số đầu "086" rồi đổi sang số (stoi) → gán (=) iMaTinh là 86` },
+              { l1:["095 An (95)"], t1:{0:"pTail"}, ln:[5], m:`Gán (=) sMaBenh là "TMH"` },
+              { l1:["095 An (95)"], t1:{0:"pTail"}, ln:[6], m:`Khởi tạo gán (=) iSoLanDieuTri là 1` },
+              { l1:["095 An (95)"], t1:{0:"pTail"}, ln:[7], m:`Khởi tạo gán (=) bThongBaoBS là false` },
+              { l1:["095 An (95)"], t1:{0:"pTail"}, ln:[8], m:`Gán (=) pAdd trỏ tới (->pNext) là NULL` },
+              { l1:["095 An (95)"], t1:{0:"pTail"}, ln:[9], m:`Kiểm tra pHead bằng (==) NULL → Sai (danh sách đã có nút)` },
+              { l1:["095 An (95)","086 Binh (86)"], t1:{0:"pTail",1:"pAdd"}, hi:[1], ln:[10], m:`Ngược lại (else): nối pTail trỏ tới (->pNext) bằng (=) pAdd` },
+              { l1:["095 An (95)","086 Binh (86)"], t1:{1:"pTail"}, hi:[1], ln:[11], m:`Cập nhật gán (=) pTail là pAdd — Hoàn tất ✓` }
+            ]
+          },
+          {
+            id: "bc", label: "b–c. xuatBacLieu (mã tỉnh 95)",
+            code: `void DSBenhNhan::xuatBacLieu() {\n  BenhNhan* pW = pHead;\n  while (pW != NULL) {\n    if (pW->iMaTinh == 95)\n      xuat1(pW);\n    pW = pW->pNext;\n  }\n}`,
+            steps: traceLoopAccum(
+              [{lbl:"An(95)",m:95},{lbl:"Binh(86)",m:86},{lbl:"Chi(95)",m:95}],
+              {
+                headLn:2, whLn:3, ifLn:4, pred: x => x.m === 95,
+                ifMsg: (x, ok) => `Kiểm tra iMaTinh của ${x.lbl} bằng (==) 95 (không viết 095!)? → ${ok ? "Đúng" : "Sai"}`,
+                body1:5, b1Msg: x => `xuat1(pW) → in thông tin ${x.lbl} ✓`,
+                nextLn:6
+              }
+            )
+          },
+          {
+            id: "de", label: "d–e. denDieuTri & thongBaoBS (> 3)",
+            code: `void DSBenhNhan::denDieuTri(string cccd, string maB) {\n  BenhNhan* pW = pHead;\n  while (pW != NULL && !(pW->sCCCD == cccd && pW->sMaBenh == maB))\n    pW = pW->pNext;\n  if (pW != NULL) pW->iSoLanDieuTri++;\n}\nvoid DSBenhNhan::thongBaoBacSi() {\n  BenhNhan* pW = pHead;\n  while (pW != NULL) {\n    if (pW->iSoLanDieuTri > 3) {\n      pW->bThongBaoBS = true;\n      xuat1(pW);\n    }\n    pW = pW->pNext;\n  }\n}`,
+            steps: [
+              { l1:["An(RHM:1)","Binh(TMH:3)","Chi(CXK:1)"], t1:{0:"pW"}, ln:[2], m:`denDieuTri("086456","TMH"): gán (=) pW là pHead (An)` },
+              { l1:["An(RHM:1)","Binh(TMH:3)","Chi(CXK:1)"], t1:{0:"pW"}, ln:[3], m:`Vòng lặp: pW khác (!=) NULL và (&&) chưa khớp (!) cả CCCD lẫn mã bệnh → Đúng` },
+              { l1:["An(RHM:1)","Binh(TMH:3)","Chi(CXK:1)"], t1:{1:"pW"}, ln:[4], m:`Dịch pW trỏ sang kế tiếp (->pNext) là Binh` },
+              { l1:["An(RHM:1)","Binh(TMH:3)","Chi(CXK:1)"], t1:{1:"pW"}, w:[1], ln:[3], m:`Vòng lặp: Binh khớp cả CCCD và (&&) TMH nên phủ định (!) thành Sai (dừng!)` },
+              { l1:["An(RHM:1)","Binh(TMH:4)","Chi(CXK:1)"], t1:{1:"pW"}, w:[1], ln:[5], m:`pW khác (!=) NULL → tăng iSoLanDieuTri lên 1 (++) từ 3 thành 4` },
+              { l1:["An(RHM:1)","Binh(TMH:4)","Chi(CXK:1)"], t1:{0:"pW"}, ln:[8], m:`thongBaoBacSi(): gán (=) pW là pHead (An)` },
+              { l1:["An(RHM:1)","Binh(TMH:4)","Chi(CXK:1)"], t1:{0:"pW"}, ln:[9], m:`Vòng lặp: pW (An) khác (!=) NULL → Đúng` },
+              { l1:["An(RHM:1)","Binh(TMH:4)","Chi(CXK:1)"], t1:{0:"pW"}, ln:[10], m:`Kiểm tra số lần điều trị của An (1) lớn hơn (>) 3 → Sai` },
+              { l1:["An(RHM:1)","Binh(TMH:4)","Chi(CXK:1)"], t1:{1:"pW"}, ln:[14], m:`Dịch pW trỏ sang kế tiếp (->pNext) là Binh` },
+              { l1:["An(RHM:1)","Binh(TMH:4)","Chi(CXK:1)"], t1:{1:"pW"}, ln:[9], m:`Vòng lặp: pW (Binh) khác (!=) NULL → Đúng` },
+              { l1:["An(RHM:1)","Binh(TMH:4)","Chi(CXK:1)"], t1:{1:"pW"}, w:[1], ln:[10], m:`Kiểm tra số lần điều trị của Binh (4) lớn hơn (>) 3 → Đúng!` },
+              { l1:["An(RHM:1)","Binh(TMH:4!)","Chi(CXK:1)"], t1:{1:"pW"}, hi:[1], ln:[11], m:`Bật cờ cảnh báo: gán (=) bThongBaoBS là true` },
+              { l1:["An(RHM:1)","Binh(TMH:4!)","Chi(CXK:1)"], t1:{1:"pW"}, hi:[1], ln:[12], m:`Gọi xuat1(pW) → xuất cảnh báo Binh cho Bác sĩ ✓` },
+              { l1:["An(RHM:1)","Binh(TMH:4!)","Chi(CXK:1)"], t1:{2:"pW"}, hi:[1], ln:[14], m:`Dịch pW trỏ sang kế tiếp (->pNext) là Chi` },
+              { l1:["An(RHM:1)","Binh(TMH:4!)","Chi(CXK:1)"], t1:{2:"pW"}, hi:[1], ln:[9], m:`Vòng lặp: pW (Chi) khác (!=) NULL → Đúng` },
+              { l1:["An(RHM:1)","Binh(TMH:4!)","Chi(CXK:1)"], t1:{2:"pW"}, hi:[1], ln:[10], m:`Kiểm tra số lần điều trị của Chi (1) lớn hơn (>) 3 → Sai` },
+              { l1:["An(RHM:1)","Binh(TMH:4!)","Chi(CXK:1)"], t1:{}, hi:[1], ln:[14], m:`Dịch pW trỏ sang kế tiếp (->pNext) là NULL` },
+              { l1:["An(RHM:1)","Binh(TMH:4!)","Chi(CXK:1)"], t1:{}, hi:[1], ln:[9], m:`Vòng lặp: pW bằng (==) NULL → Sai → Hoàn tất ✓` }
+            ]
+          }
         ]
       }
     };
-    let lKey = "A", lIdx = 0;
+    let lExam = "d1", lPart = 0, lIdx = 0;
+    const curLLPart = () => L_EXAMS[lExam].parts[lPart];
 
-    document.querySelectorAll("#llPills button").forEach(b => b.onclick = () => loadLL(b.dataset.k));
-    function loadLL(k) {
-      stop(); lKey = k; lIdx = 0;
-      document.querySelectorAll("#llPills button").forEach(b => b.classList.toggle("act", b.dataset.k === k));
-      document.getElementById("llCode").textContent = L_SCENES[k].code;
+    document.getElementById("llPills").innerHTML = Object.entries(L_EXAMS).map(([k, ex]) =>
+      `<button class="btn l-ex" data-k="${k}" onclick="loadLL('${k}', 0)">${ex.label}</button>`
+    ).join("");
+
+    window.loadLL = (examKey, partIdx = 0) => {
+      stop();
+      lExam = L_EXAMS[examKey] ? examKey : "d1";
+      const parts = L_EXAMS[lExam].parts;
+      lPart = Math.max(0, Math.min(parts.length - 1, partIdx));
+      lIdx = 0;
+      document.querySelectorAll(".l-ex").forEach(b => b.classList.toggle("act", b.dataset.k === lExam));
+      document.getElementById("llSubPills").innerHTML = parts.map((pt, i) =>
+        `<button class="sub-btn ${i===lPart?'act':''}" onclick="loadLL('${lExam}', ${i})">${pt.label}</button>`
+      ).join("");
+      renderCode("llCode", curLLPart().code);
       drawLL();
-    }
-    window.lStep = d => { stop(); const n = L_SCENES[lKey].steps.length; lIdx = Math.max(0, Math.min(n - 1, lIdx + d)); drawLL(); };
+    };
+    window.goLL = (examKey, partIdx = 0) => { showTab("dslk"); loadLL(examKey, partIdx); };
+    window.lStep = d => { stop(); const n = curLLPart().steps.length; lIdx = Math.max(0, Math.min(n - 1, lIdx + d)); drawLL(); };
     window.lPlay = () => {
       if (playingKind === "ll") { stop(); return; }
-      stop();
-      playingKind = "ll"; syncPlayBtns();
-      const n = L_SCENES[lKey].steps.length;
+      const n = curLLPart().steps.length;
       if (lIdx >= n - 1) lIdx = 0;
       drawLL();
-      timer = setInterval(() => {
+      startLoop("ll", 1100, () => {
         if (lIdx < n - 1) { lIdx++; drawLL(); }
         else stop();
-      }, 1700);
+      });
     };
     window.copyLL = () => {
-      if (navigator.clipboard) navigator.clipboard.writeText(L_SCENES[lKey].code);
+      if (navigator.clipboard) navigator.clipboard.writeText(curLLPart().code);
       const b = document.getElementById("llCopy"); b.textContent = "Đã copy ✓";
       setTimeout(() => b.textContent = "Copy", 1000);
     };
 
     function mkRow(arr, tags={}, hi=[], w=[]) {
-      return `<div class="ll-row"><span class="ptr" style="margin-top:15px;">pHead</span><span class="arr">→</span>` +
+      return `<div class="ll-row"><span class="ptr" style="margin-top:14px;">pHead</span><span class="arr">→</span>` +
         arr.map((v, i) => `<div class="nd"><span class="nd-tag ${tags[i]?'on':''}">${tags[i]||""}</span><div class="nd-box ${w.includes(i)?'warn':(hi.includes(i)?'hi':'')}"><span class="nd-v">${v}</span><span class="nd-p">next</span></div></div><span class="arr">→</span>`).join("") +
         `<span class="nul">NULL</span></div>`;
     }
     function drawLL() {
-      const st = L_SCENES[lKey].steps[lIdx];
+      const part = curLLPart();
+      const st = part.steps[lIdx];
       let html = `<div class="ll-box"><div class="ll-head"><span>Danh sách hiện tại</span><span>pTail = ${st.l1.length?st.l1[st.l1.length-1]:'NULL'}</span></div>${mkRow(st.l1, st.t1||{}, st.hi||[], st.w||[])}</div>`;
-      if (st.l2 !== undefined) html += `<div class="ll-box"><div class="ll-head"><span>${lKey==="C"?"dsLon (tách sang)":"ds2"}</span><span>pTail = ${st.l2.length?st.l2[st.l2.length-1]:'NULL'}</span></div>${mkRow(st.l2, st.t2||{})}</div>`;
-      if (st.res !== undefined) html += `<div class="ll-box"><div class="ll-head"><span>Kết quả đang nối vào pTail</span></div>${mkRow(st.res, {}, st.res.map((_,i)=>i))}</div>`;
+      if (st.l2 !== undefined) html += `<div class="ll-box"><div class="ll-head"><span>${st.l2Title || "ds2"}</span><span>pTail = ${st.l2.length?st.l2[st.l2.length-1]:'NULL'}</span></div>${mkRow(st.l2, st.t2||{})}</div>`;
+      if (st.res !== undefined) html += `<div class="ll-box"><div class="ll-head"><span>${st.resTitle || "Kết quả đang nối vào pTail"}</span></div>${mkRow(st.res, {}, st.res.map((_,i)=>i))}</div>`;
       document.getElementById("llViz").innerHTML = html;
       const lm = document.getElementById("llMsg");
       lm.style.animation = "none"; lm.offsetHeight; lm.style.animation = "";
       lm.textContent = st.m;
-      document.getElementById("llMeta").textContent = `Bước ${lIdx+1}/${L_SCENES[lKey].steps.length}`;
+      document.getElementById("llMeta").textContent = `Bước ${lIdx+1}/${part.steps.length}`;
+      highlightCode("llCode", st.ln || []);
     }
 
     // Init
     loadSort("d1");
     loadAVL("basic");
-    loadLL("A");
+    loadLL("d1", 0);
   </script>
 </body>
 </html>

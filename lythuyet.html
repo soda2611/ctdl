@@ -77,6 +77,52 @@
     }
     .brand { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 7px; white-space: nowrap; flex-shrink: 0; }
     .brand i { width: 8px; height: 8px; border-radius: 99px; background: var(--accent); display: inline-block; flex-shrink: 0; }
+    .brand-grp { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .mode-switch {
+      display: inline-flex; gap: 3px; background: var(--accent-soft);
+      border: 1.5px solid var(--accent-line); padding: 3px; border-radius: 999px; flex-shrink: 0;
+    }
+    .mode-btn {
+      padding: 5px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 650;
+      color: var(--accent); text-decoration: none; white-space: nowrap;
+      transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+    }
+    .mode-btn:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+    .mode-btn.act { background: var(--accent-fill); color: #fff; box-shadow: 0 2px 8px rgba(190, 82, 120, 0.28); }
+    .sel-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .sel-lbl { font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .dd { position: relative; min-width: 240px; max-width: 100%; }
+    .dd-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--card); border: 1.5px solid var(--accent-line); color: var(--text);
+      border-radius: 999px; padding: 6px 14px; font-size: 14.5px; font-weight: 600;
+      font-family: inherit; cursor: pointer; text-align: left;
+      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+    .dd-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dd-btn svg { flex-shrink: 0; color: var(--accent); transition: transform 0.2s ease; }
+    .dd.open .dd-btn svg { transform: rotate(180deg); }
+    .dd-btn:hover, .dd.open .dd-btn { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+    .dd-menu {
+      position: absolute; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: min(400px, 88vw);
+      max-height: 340px; overflow-y: auto; scrollbar-width: thin; z-index: 40;
+      background: var(--card); border: 1.5px solid var(--accent-line); border-radius: 14px;
+      padding: 6px; box-shadow: 0 12px 32px rgba(47, 31, 39, 0.14);
+      display: none; flex-direction: column; gap: 2px;
+    }
+    body.dark .dd-menu { box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45); }
+    .dd.open .dd-menu { display: flex; animation: fadeUp 0.16s ease; }
+    .dd-grp { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; padding: 7px 10px 3px; }
+    .dd-grp:not(:first-child) { margin-top: 4px; border-top: 1px dashed var(--border); padding-top: 8px; }
+    .dd-opt {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: transparent; border: none; color: var(--text); border-radius: 9px;
+      padding: 7px 10px; font-size: 14px; font-weight: 500; font-family: inherit;
+      cursor: pointer; text-align: left; white-space: nowrap; transition: background 0.14s, color 0.14s;
+    }
+    .dd-opt:hover { background: var(--soft); color: var(--accent); }
+    .dd-opt.act { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .dd-opt.act::after { content: "✓"; font-weight: 700; }
     .tabs { display: flex; gap: 3px; background: var(--card); border: 1px solid var(--border); padding: 3px; border-radius: 999px; flex-shrink: 0; }
     .tab {
       background: transparent; border: none; color: var(--muted);
@@ -227,6 +273,12 @@
     @media (min-width: 1180px) {
       .head { padding: 12px 24px; }
       .brand { font-size: 18.5px; }
+      .mode-btn { font-size: 15px; padding: 6px 16px; }
+      .sel-lbl { font-size: 15px; }
+      .dd { min-width: 310px; }
+      .dd-btn { font-size: 16px; padding: 8px 16px; }
+      .dd-opt { font-size: 15px; padding: 8px 12px; }
+      .dd-grp { font-size: 12px; }
       .tab { font-size: 16.5px; padding: 8px 22px; }
       .btn { font-size: 16px; padding: 8px 16px; }
       .play-btn { min-width: 112px; }
@@ -277,16 +329,66 @@
     @media (max-width: 760px) {
       .head { display: grid; grid-template-columns: auto 1fr; row-gap: 8px; padding: 8px 12px; }
       .head-actions { justify-self: end; }
-      .tabs { grid-column: 1 / -1; width: 100%; justify-content: space-between; }
+      .brand-grp { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .mode-switch {
+      display: inline-flex; gap: 3px; background: var(--accent-soft);
+      border: 1.5px solid var(--accent-line); padding: 3px; border-radius: 999px; flex-shrink: 0;
+    }
+    .mode-btn {
+      padding: 5px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 650;
+      color: var(--accent); text-decoration: none; white-space: nowrap;
+      transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+    }
+    .mode-btn:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+    .mode-btn.act { background: var(--accent-fill); color: #fff; box-shadow: 0 2px 8px rgba(190, 82, 120, 0.28); }
+    .sel-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .sel-lbl { font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .dd { position: relative; min-width: 240px; max-width: 100%; }
+    .dd-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--card); border: 1.5px solid var(--accent-line); color: var(--text);
+      border-radius: 999px; padding: 6px 14px; font-size: 14.5px; font-weight: 600;
+      font-family: inherit; cursor: pointer; text-align: left;
+      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+    .dd-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dd-btn svg { flex-shrink: 0; color: var(--accent); transition: transform 0.2s ease; }
+    .dd.open .dd-btn svg { transform: rotate(180deg); }
+    .dd-btn:hover, .dd.open .dd-btn { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+    .dd-menu {
+      position: absolute; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: min(400px, 88vw);
+      max-height: 340px; overflow-y: auto; scrollbar-width: thin; z-index: 40;
+      background: var(--card); border: 1.5px solid var(--accent-line); border-radius: 14px;
+      padding: 6px; box-shadow: 0 12px 32px rgba(47, 31, 39, 0.14);
+      display: none; flex-direction: column; gap: 2px;
+    }
+    body.dark .dd-menu { box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45); }
+    .dd.open .dd-menu { display: flex; animation: fadeUp 0.16s ease; }
+    .dd-grp { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; padding: 7px 10px 3px; }
+    .dd-grp:not(:first-child) { margin-top: 4px; border-top: 1px dashed var(--border); padding-top: 8px; }
+    .dd-opt {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: transparent; border: none; color: var(--text); border-radius: 9px;
+      padding: 7px 10px; font-size: 14px; font-weight: 500; font-family: inherit;
+      cursor: pointer; text-align: left; white-space: nowrap; transition: background 0.14s, color 0.14s;
+    }
+    .dd-opt:hover { background: var(--soft); color: var(--accent); }
+    .dd-opt.act { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .dd-opt.act::after { content: "✓"; font-weight: 700; }
+    .tabs { grid-column: 1 / -1; width: 100%; justify-content: space-between; }
       .tab { flex: 1; text-align: center; padding: 6px 8px; }
     }
     @media (max-width: 580px) {
       main { padding: 10px 10px 24px; }
       .card { padding: 12px; }
       .bar { flex-direction: column; align-items: stretch; }
+      .dd { width: 100%; min-width: 0; }
+      .sel-lbl { display: none; }
       .ctrl { justify-content: flex-end; }
       .spd-lbl { display: none; }
       .spd-ctrl input[type="range"] { width: 58px; }
+      .brand-grp { gap: 6px; }
+      .mode-btn { padding: 4px 10px; font-size: 12.5px; }
     }
   </style>
 </head>
@@ -294,7 +396,13 @@
 
   <header>
     <div class="head">
-      <div class="brand"><i></i>CTDL · Kiến thức gốc</div>
+      <div class="brand-grp">
+        <div class="brand"><i></i>CTDL</div>
+        <div class="mode-switch" role="navigation" aria-label="Chuyển chế độ">
+          <a class="mode-btn" href="index.html">Giải 18 đề</a>
+          <a class="mode-btn act" href="lythuyet.html">Kiến thức gốc</a>
+        </div>
+      </div>
       <nav class="tabs">
         <button class="tab act" data-t="search">Tìm kiếm</button>
         <button class="tab" data-t="sort">Sắp xếp (4)</button>
@@ -302,7 +410,6 @@
         <button class="tab" data-t="dslk">DSLK (Mẫu)</button>
       </nav>
       <div class="head-actions">
-        <a class="btn" href="index.html" title="Quay lại trang giải 18 đề">← Giải 18 đề</a>
         <label class="spd-ctrl" title="Tốc độ trình diễn (bấm số để đặt lại 1×)">
           <span class="spd-lbl">Tốc độ</span>
           <input type="range" id="spdRange" min="0.25" max="3" step="0.25" value="1" aria-label="Tốc độ trình diễn" />
@@ -405,7 +512,10 @@
     <section id="v-dslk" class="view hidden">
       <div class="card">
         <div class="bar">
-          <div class="pills" id="llPills"></div>
+          <div class="sel-wrap">
+            <span class="sel-lbl">Code mẫu (25 hàm):</span>
+            <div class="dd" id="llSelect"></div>
+          </div>
           <div class="ctrl">
             <button class="btn" onclick="lStep(-1)" title="Lùi 1 bước (←)">◀</button>
             <button class="btn pri play-btn" id="lPlayBtn" onclick="lPlay()" title="Chạy / Dừng (Space)"></button>
@@ -500,6 +610,22 @@
     });
 
     const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const DD_CHEV = `<svg width="13" height="13" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.2 4.2l3.8 4 3.8-4z"/></svg>`;
+    function closeAllDD() { document.querySelectorAll(".dd.open").forEach(d => d.classList.remove("open")); }
+    document.addEventListener("click", e => { if (!e.target.closest(".dd")) closeAllDD(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeAllDD(); });
+    function makeDropdown(elId, groups, onPick) {
+      const root = document.getElementById(elId), map = {};
+      groups.forEach(g => g.items.forEach(it => { map[it.v] = it.l; }));
+      root.innerHTML = `<button type="button" class="dd-btn"><span></span>${DD_CHEV}</button><div class="dd-menu">` +
+        groups.map(g => `<div class="dd-grp">${esc(g.label)}</div>` +
+          g.items.map(it => `<button type="button" class="dd-opt" data-v="${esc(it.v)}">${esc(it.l)}</button>`).join("")
+        ).join("") + `</div>`;
+      const btn = root.querySelector(".dd-btn"), txt = btn.querySelector("span"), menu = root.querySelector(".dd-menu");
+      btn.onclick = e => { e.stopPropagation(); const was = root.classList.contains("open"); closeAllDD(); if (!was) { root.classList.add("open"); const act = menu.querySelector(".act"); if (act) act.scrollIntoView({ block:"nearest" }); } };
+      menu.querySelectorAll(".dd-opt").forEach(opt => { opt.onclick = () => { closeAllDD(); btn.blur(); onPick(opt.dataset.v); }; });
+      return { set(val) { txt.textContent = map[val] || ""; menu.querySelectorAll(".dd-opt").forEach(o => o.classList.toggle("act", o.dataset.v === val)); } };
+    }
     function renderCode(id, src) {
       document.getElementById(id).innerHTML = src.split("\n").map((l, i) => `<div class="cl" data-ln="${i+1}"><i>${i+1}</i><span>${esc(l)}</span></div>`).join("");
     }
@@ -834,99 +960,328 @@
       const act = log.querySelector(".cur"); if (act) act.scrollIntoView({ block:"nearest" });
     }
 
-    /* ==================== 4. DSLK CANONICAL SLIDE TEMPLATES ==================== */
+    /* ==================== 4. DSLK CANONICAL SLIDE TEMPLATES (ALL 25 FUNCTIONS) ==================== */
     const mkT = ps => { const t={}; ps.forEach(([i,n])=>{if(i!==null&&i>=0)t[i]=t[i]?t[i]+"/"+n:n;}); return t; };
+    const traceWalk = (arr, cfg) => {
+      const S = []; let p = 0, acc = 0, out = [], hi = [];
+      const push = (ln, m) => S.push({ l1:[...arr], t1:mkT([[p<arr.length?p:-1,"p"]]), hi:[...hi], w:[], out:out.length?[...out]:undefined, ln:[ln], m });
+      if (cfg.initLn) push(cfg.initLn, cfg.initMsg);
+      push(cfg.headLn, `Khởi tạo p gán (=) pHead (${arr[0]})`);
+      while (p < arr.length) {
+        if (cfg.nLim !== undefined && acc >= cfg.nLim) break;
+        push(cfg.whLn, cfg.whMsg ? cfg.whMsg(arr[p], acc) : `Vòng lặp: p (${arr[p]}) khác (!=) NULL → Đúng`);
+        const ok = cfg.pred ? cfg.pred(arr[p]) : true;
+        if (cfg.ifLn) push(cfg.ifLn, cfg.ifMsg(arr[p], ok));
+        if (ok) {
+          hi.push(p);
+          if (cfg.onHit) { const res = cfg.onHit(arr[p], acc, out); acc = res.acc; push(cfg.hitLn, res.msg); }
+        }
+        p++;
+        push(cfg.nextLn, `Dịch p trỏ sang kế tiếp (->pNext) là ${p<arr.length?arr[p]:"NULL"}`);
+      }
+      push(cfg.whLn, cfg.endWhMsg || `Vòng lặp: p bằng (==) NULL → Sai → thoát vòng lặp`);
+      if (cfg.retLn) push(cfg.retLn, cfg.retMsg(acc));
+      return S;
+    };
+
     const LL_TPL = [
+      // === 1. DUYỆT & THỐNG KÊ ===
       {
-        id:"addHead", label:"addHead",
+        grp: "1. Duyệt & Thống kê (6 hàm)", id:"display", label:"display() — Duyệt & xuất danh sách",
+        code:`void List::display() {\n  Node* p = pHead;\n  while (p != NULL) {\n    cout << p->data << " ";\n    p = p->pNext;\n  }\n}`,
+        steps: traceWalk([4,15,7,40], { headLn:2, whLn:3, hitLn:4, nextLn:5, onHit:(v,a,o)=>{o.push(v);return{acc:a+1,msg:`Xuất (cout) giá trị nút p là ${v}`};} })
+      },
+      {
+        grp: "1. Duyệt & Thống kê (6 hàm)", id:"getSize", label:"getSize() — Đếm số node",
+        code:`int List::getSize() {\n  int cnt = 0;\n  Node* p = pHead;\n  while (p != NULL) {\n    cnt++;\n    p = p->pNext;\n  }\n  return cnt;\n}`,
+        steps: traceWalk([4,15,7,40], { initLn:2, initMsg:"Khởi tạo cnt gán (=) 0", headLn:3, whLn:4, hitLn:5, nextLn:6, retLn:8, onHit:(v,a)=>({acc:a+1,msg:`Tăng cnt lên 1 (cnt++) thành ${a+1}`}), retMsg:a=>`Trả về (return) số node cnt là ${a} ✓` })
+      },
+      {
+        grp: "1. Duyệt & Thống kê (6 hàm)", id:"lietKe", label:"lietKe(x) — Xuất node lớn hơn x",
+        code:`void List::lietKe(int x) {\n  Node* p = pHead;\n  while (p != NULL) {\n    if (p->data > x)\n      cout << p->data << " ";\n    p = p->pNext;\n  }\n}`,
+        steps: traceWalk([4,15,7,40], { headLn:2, whLn:3, ifLn:4, hitLn:5, nextLn:6, pred:v=>v>10, ifMsg:(v,ok)=>`Kiểm tra p->data (${v}) lớn hơn (>) 10? → ${ok?"Đúng":"Sai"}`, onHit:(v,a,o)=>{o.push(v);return{acc:a+1,msg:`Xuất (cout) nút thỏa điều kiện: ${v}`};} })
+      },
+      {
+        grp: "1. Duyệt & Thống kê (6 hàm)", id:"dem", label:"dem(x) — Đếm node lớn hơn x",
+        code:`int List::dem(int x) {\n  int cnt = 0;\n  Node* p = pHead;\n  while (p != NULL) {\n    if (p->data > x)\n      cnt++;\n    p = p->pNext;\n  }\n  return cnt;\n}`,
+        steps: traceWalk([4,15,7,40], { initLn:2, initMsg:"Khởi tạo cnt gán (=) 0", headLn:3, whLn:4, ifLn:5, hitLn:6, nextLn:7, retLn:9, pred:v=>v>10, ifMsg:(v,ok)=>`Kiểm tra p->data (${v}) lớn hơn (>) 10? → ${ok?"Đúng":"Sai"}`, onHit:(v,a)=>({acc:a+1,msg:`Tăng cnt lên 1 (cnt++) thành ${a+1}`}), retMsg:a=>`Trả về (return) cnt là ${a} ✓` })
+      },
+      {
+        grp: "1. Duyệt & Thống kê (6 hàm)", id:"tinhTong", label:"tinhTong() — Tính tổng các node",
+        code:`int List::tinhTong() {\n  int sum = 0;\n  Node* p = pHead;\n  while (p != NULL) {\n    sum += p->data;\n    p = p->pNext;\n  }\n  return sum;\n}`,
+        steps: traceWalk([4,15,7,40], { initLn:2, initMsg:"Khởi tạo sum gán (=) 0", headLn:3, whLn:4, hitLn:5, nextLn:6, retLn:8, onHit:(v,a)=>({acc:a+v,msg:`Cộng dồn (+=) ${v} vào sum thành ${a+v}`}), retMsg:a=>`Trả về (return) tổng sum là ${a} ✓` })
+      },
+      {
+        grp: "1. Duyệt & Thống kê (6 hàm)", id:"xuatDau", label:"xuatDau(n) — Xuất n node đầu",
+        code:`void List::xuatDau(int n) {\n  Node* p = pHead;\n  while (n > 0 && p != NULL) {\n    cout << p->data << " ";\n    p = p->pNext;\n    n--;\n  }\n}`,
+        steps: traceWalk([4,15,7,40], { headLn:2, whLn:3, hitLn:4, nextLn:5, nLim:2, whMsg:(v,a)=>`Vòng lặp: n (${2-a}) lớn hơn (>) 0 và (&&) p (${v}) khác (!=) NULL → Đúng`, endWhMsg:"Vòng lặp: n (0) lớn hơn (>) 0 → Sai → dừng ✓", onHit:(v,a,o)=>{o.push(v);return{acc:a+1,msg:`Xuất (cout) ${v}, rồi giảm n (n--) còn ${1-a}`};} })
+      },
+
+      // === 2. THÊM NODE ===
+      {
+        grp: "2. Thêm node (5 hàm)", id:"addHead", label:"addHead(x) — Thêm vào đầu",
         code:`void List::addHead(int x) {\n  Node* pAdd = new Node(x);\n  if (pHead == NULL) {\n    pHead = pTail = pAdd;\n  } else {\n    pAdd->pNext = pHead;\n    pHead = pAdd;\n  }\n}`,
         steps:[
-          { l1:[20,40,60], t1:{0:"pHead",2:"pTail"}, ln:[2], m:"Cấp phát (new) nút mới pAdd mang giá trị 10" },
-          { l1:[20,40,60], t1:{0:"pHead",2:"pTail"}, ln:[3], m:"Kiểm tra pHead bằng (==) NULL → Sai (danh sách đã có nút)" },
-          { l1:[10,20,40,60], t1:{0:"pAdd",1:"pHead",3:"pTail"}, hi:[0], ln:[6], m:"Ngược lại (else): nối pAdd trỏ tới (->pNext) bằng (=) pHead cũ (20)" },
-          { l1:[10,20,40,60], t1:{0:"pHead",3:"pTail"}, hi:[0], ln:[7], m:"Cập nhật gán (=) pHead bằng pAdd (10) — Hoàn tất ✓" }
+          { l1:[4,15,7,40], t1:{0:"pHead",3:"pTail"}, ln:[2], m:"Cấp phát (new) nút mới pAdd mang giá trị 99" },
+          { l1:[4,15,7,40], t1:{0:"pHead",3:"pTail"}, ln:[3], m:"Kiểm tra pHead bằng (==) NULL → Sai (danh sách đã có nút)" },
+          { l1:[99,4,15,7,40], t1:{0:"pAdd",1:"pHead",4:"pTail"}, hi:[0], ln:[6], m:"Ngược lại (else): nối pAdd trỏ tới (->pNext) bằng (=) pHead cũ (4)" },
+          { l1:[99,4,15,7,40], t1:{0:"pHead",4:"pTail"}, hi:[0], ln:[7], m:"Cập nhật gán (=) pHead bằng pAdd (99) — Hoàn tất ✓" }
         ]
       },
       {
-        id:"addTail", label:"addTail",
+        grp: "2. Thêm node (5 hàm)", id:"addTail", label:"addTail(x) — Thêm vào cuối",
         code:`void List::addTail(int x) {\n  Node* pAdd = new Node(x);\n  if (pHead == NULL) {\n    pHead = pTail = pAdd;\n  } else {\n    pTail->pNext = pAdd;\n    pTail = pAdd;\n  }\n}`,
         steps:[
-          { l1:[20,40,60], t1:{0:"pHead",2:"pTail"}, ln:[2], m:"Cấp phát (new) nút mới pAdd mang giá trị 80" },
-          { l1:[20,40,60], t1:{0:"pHead",2:"pTail"}, ln:[3], m:"Kiểm tra pHead bằng (==) NULL → Sai" },
-          { l1:[20,40,60,80], t1:{0:"pHead",2:"pTail",3:"pAdd"}, hi:[3], ln:[6], m:"Ngược lại (else): nối pTail trỏ tới (->pNext) bằng (=) pAdd (80)" },
-          { l1:[20,40,60,80], t1:{0:"pHead",3:"pTail"}, hi:[3], ln:[7], m:"Cập nhật gán (=) pTail bằng pAdd (80) — Hoàn tất ✓" }
+          { l1:[4,15,7,40], t1:{0:"pHead",3:"pTail"}, ln:[2], m:"Cấp phát (new) nút mới pAdd mang giá trị 99" },
+          { l1:[4,15,7,40], t1:{0:"pHead",3:"pTail"}, ln:[3], m:"Kiểm tra pHead bằng (==) NULL → Sai" },
+          { l1:[4,15,7,40,99], t1:{0:"pHead",3:"pTail",4:"pAdd"}, hi:[4], ln:[6], m:"Ngược lại (else): nối pTail trỏ tới (->pNext) bằng (=) pAdd (99)" },
+          { l1:[4,15,7,40,99], t1:{0:"pHead",4:"pTail"}, hi:[4], ln:[7], m:"Cập nhật gán (=) pTail bằng pAdd (99) — Hoàn tất ✓" }
         ]
       },
       {
-        id:"addSorted", label:"addSorted",
+        grp: "2. Thêm node (5 hàm)", id:"addAfter", label:"addAfter(q, x) — Thêm vào sau node q",
+        code:`void List::addAfter(Node* q, int x) {\n  if (q == NULL) {\n    addHead(x);\n    return;\n  }\n  Node* pAdd = new Node(x);\n  pAdd->pNext = q->pNext;\n  q->pNext = pAdd;\n  if (q == pTail)\n    pTail = pAdd;\n}`,
+        steps:[
+          { l1:[4,15,7,40], t1:{1:"q"}, ln:[2], m:"Thêm x = 20 sau q (15): kiểm tra q bằng (==) NULL → Sai" },
+          { l1:[4,15,7,40], t1:{1:"q"}, ln:[6], m:"Cấp phát (new) nút mới pAdd mang giá trị 20" },
+          { l1:[4,15,20,7,40], t1:{1:"q",2:"pAdd"}, hi:[2], ln:[7], m:"Nối pAdd trỏ tới (->pNext) bằng (=) q->pNext (7) trước!" },
+          { l1:[4,15,20,7,40], t1:{1:"q",2:"pAdd"}, hi:[2], ln:[8], m:"Nối q trỏ tới (->pNext) bằng (=) pAdd (20)" },
+          { l1:[4,15,20,7,40], t1:{1:"q",2:"pAdd",4:"pTail"}, hi:[2], ln:[9], m:"Kiểm tra q bằng (==) pTail → Sai (giữ nguyên pTail = 40) ✓" }
+        ]
+      },
+      {
+        grp: "2. Thêm node (5 hàm)", id:"addBefore", label:"addBefore(q, x) — Thêm vào trước node q",
+        code:`void List::addBefore(Node* q, int x) {\n  if (q == pHead) {\n    addHead(x);\n    return;\n  }\n  Node* p = pHead;\n  while (p != NULL && p->pNext != q)\n    p = p->pNext;\n  addAfter(p, x);\n}`,
+        steps:[
+          { l1:[4,15,7,40], t1:{2:"q"}, ln:[2], m:"Thêm x = 20 trước q (7): kiểm tra q bằng (==) pHead → Sai" },
+          { l1:[4,15,7,40], t1:{0:"p",2:"q"}, ln:[6], m:"Khởi tạo p gán (=) pHead (4) để tìm nút đứng trước q" },
+          { l1:[4,15,7,40], t1:{0:"p",2:"q"}, ln:[7], m:"Vòng lặp: p->pNext (15) khác (!=) q (7) → Đúng" },
+          { l1:[4,15,7,40], t1:{1:"p",2:"q"}, hi:[1], ln:[8], m:"Dịch p trỏ sang kế tiếp (->pNext) là 15" },
+          { l1:[4,15,7,40], t1:{1:"p",2:"q"}, hi:[1], ln:[7], m:"Vòng lặp: p->pNext (7) khác (!=) q (7) → Sai (tìm thấy nút trước q là 15!)" },
+          { l1:[4,15,20,7,40], t1:{1:"p",2:"pAdd",3:"q"}, hi:[2], ln:[9], m:"Gọi addAfter(p, 20) → chèn 20 ngay sau 15 (tức ngay trước q = 7) ✓" }
+        ]
+      },
+      {
+        grp: "2. Thêm node (5 hàm)", id:"addSorted", label:"addSorted(x) — Thêm giữ thứ tự tăng dần",
         code:`void List::addSorted(int x) {\n  Node *p = pHead, *q = NULL;\n  while (p != NULL && p->data < x) {\n    q = p; p = p->pNext;\n  }\n  Node* pAdd = new Node(x);\n  pAdd->pNext = p;\n  if (q == NULL) pHead = pAdd;\n  else q->pNext = pAdd;\n  if (p == NULL) pTail = pAdd;\n}`,
         steps:[
-          { l1:[10,25,50,70], t1:{0:"p"}, ln:[2], m:"Chèn x = 35: khởi tạo p gán (=) pHead (10), q gán (=) NULL" },
-          { l1:[10,25,50,70], t1:{0:"p"}, hi:[0], ln:[3], m:"Vòng lặp: p (10) nhỏ hơn (<) 35 → Đúng" },
-          { l1:[10,25,50,70], t1:{0:"q",1:"p"}, hi:[1], ln:[4], m:"Tiến q gán (=) 10, p trỏ sang kế tiếp (->pNext) là 25" },
-          { l1:[10,25,50,70], t1:{0:"q",1:"p"}, hi:[1], ln:[3], m:"Vòng lặp: p (25) nhỏ hơn (<) 35 → Đúng" },
-          { l1:[10,25,50,70], t1:{1:"q",2:"p"}, w:[2], ln:[4], m:"Tiến q gán (=) 25, p trỏ sang kế tiếp (->pNext) là 50" },
-          { l1:[10,25,50,70], t1:{1:"q",2:"p"}, w:[2], ln:[3], m:"Vòng lặp: p (50) nhỏ hơn (<) 35 → Sai → thoát vòng lặp" },
-          { l1:[10,25,50,70], t1:{1:"q",2:"p"}, w:[2], ln:[6], m:"Cấp phát (new) nút mới pAdd mang giá trị 35" },
-          { l1:[10,25,35,50,70], t1:{1:"q",2:"pAdd",3:"p"}, hi:[2], ln:[7], m:"Nối pAdd trỏ tới (->pNext) là p (50) trước" },
-          { l1:[10,25,35,50,70], t1:{1:"q",2:"pAdd",3:"p"}, hi:[2], ln:[9], m:"q khác (!=) NULL → nối q trỏ tới (->pNext) là pAdd (35)" },
-          { l1:[10,25,35,50,70], t1:{1:"q",2:"pAdd",3:"p"}, hi:[2], ln:[10], m:"Kiểm tra p bằng (==) NULL → Sai (giữ nguyên pTail = 70) ✓" }
+          { l1:[4,7,15,40], t1:{0:"p"}, ln:[2], m:"Chèn x = 12: khởi tạo p gán (=) pHead (4), q gán (=) NULL" },
+          { l1:[4,7,15,40], t1:{0:"p"}, hi:[0], ln:[3], m:"Vòng lặp: p (4) nhỏ hơn (<) 12 → Đúng" },
+          { l1:[4,7,15,40], t1:{0:"q",1:"p"}, hi:[1], ln:[4], m:"Tiến q gán (=) 4, p sang kế tiếp (->pNext) là 7" },
+          { l1:[4,7,15,40], t1:{0:"q",1:"p"}, hi:[1], ln:[3], m:"Vòng lặp: p (7) nhỏ hơn (<) 12 → Đúng" },
+          { l1:[4,7,15,40], t1:{1:"q",2:"p"}, w:[2], ln:[4], m:"Tiến q gán (=) 7, p sang kế tiếp (->pNext) là 15" },
+          { l1:[4,7,15,40], t1:{1:"q",2:"p"}, w:[2], ln:[3], m:"Vòng lặp: p (15) nhỏ hơn (<) 12 → Sai → dừng vòng lặp" },
+          { l1:[4,7,15,40], t1:{1:"q",2:"p"}, w:[2], ln:[6], m:"Cấp phát (new) nút mới pAdd mang giá trị 12" },
+          { l1:[4,7,12,15,40], t1:{1:"q",2:"pAdd",3:"p"}, hi:[2], ln:[7], m:"Nối pAdd trỏ tới (->pNext) là p (15) trước" },
+          { l1:[4,7,12,15,40], t1:{1:"q",2:"pAdd",3:"p"}, hi:[2], ln:[9], m:"q khác (!=) NULL → nối q trỏ tới (->pNext) là pAdd (12)" },
+          { l1:[4,7,12,15,40], t1:{1:"q",2:"pAdd",3:"p"}, hi:[2], ln:[10], m:"Kiểm tra p bằng (==) NULL → Sai (giữ nguyên pTail = 40) ✓" }
         ]
       },
+
+      // === 3. TÌM KIẾM & CẬP NHẬT ===
       {
-        id:"search", label:"search",
+        grp: "3. Tìm kiếm & Cập nhật (4 hàm)", id:"search", label:"search(x) — Tìm node có giá trị x",
         code:`Node* List::search(int x) {\n  Node* p = pHead;\n  while (p != NULL && p->data != x)\n    p = p->pNext;\n  return p;\n}`,
         steps:[
-          { l1:[15,30,45,60], t1:{0:"p"}, ln:[2], m:"Tìm x = 45: gán (=) p bằng pHead (15)" },
-          { l1:[15,30,45,60], t1:{0:"p"}, ln:[3], m:"Vòng lặp: p (15) khác (!=) NULL và (&&) 15 khác (!=) 45 → Đúng" },
-          { l1:[15,30,45,60], t1:{1:"p"}, ln:[4], m:"Dịch p trỏ sang kế tiếp (->pNext) là 30" },
-          { l1:[15,30,45,60], t1:{1:"p"}, ln:[3], m:"Vòng lặp: 30 khác (!=) 45 → Đúng" },
-          { l1:[15,30,45,60], t1:{2:"p"}, hi:[2], ln:[4], m:"Dịch p trỏ sang kế tiếp (->pNext) là 45" },
-          { l1:[15,30,45,60], t1:{2:"p"}, hi:[2], ln:[3], m:"Vòng lặp: 45 khác (!=) 45 → Sai (đã tìm thấy!)" },
-          { l1:[15,30,45,60], t1:{2:"p"}, hi:[2], ln:[5], m:"Trả về (return) con trỏ p (45) ✓" }
+          { l1:[4,15,7,40], t1:{0:"p"}, ln:[2], m:"Tìm x = 7: khởi tạo p gán (=) pHead (4)" },
+          { l1:[4,15,7,40], t1:{0:"p"}, ln:[3], m:"Vòng lặp: p (4) khác (!=) 7 → Đúng" },
+          { l1:[4,15,7,40], t1:{1:"p"}, ln:[4], m:"Dịch p trỏ sang kế tiếp (->pNext) là 15" },
+          { l1:[4,15,7,40], t1:{1:"p"}, ln:[3], m:"Vòng lặp: p (15) khác (!=) 7 → Đúng" },
+          { l1:[4,15,7,40], t1:{2:"p"}, hi:[2], ln:[4], m:"Dịch p trỏ sang kế tiếp (->pNext) là 7" },
+          { l1:[4,15,7,40], t1:{2:"p"}, hi:[2], ln:[3], m:"Vòng lặp: p (7) khác (!=) 7 → Sai (đã tìm thấy!)" },
+          { l1:[4,15,7,40], t1:{2:"p"}, hi:[2], ln:[5], m:"Trả về (return) con trỏ p (7) ✓" }
         ]
       },
       {
-        id:"removeHead", label:"removeHead",
+        grp: "3. Tìm kiếm & Cập nhật (4 hàm)", id:"searchPre", label:"searchPre(q) — Tìm node đứng trước q",
+        code:`Node* List::searchPre(Node* q) {\n  if (q == pHead)\n    return NULL;\n  Node* p = pHead;\n  while (p != NULL && p->pNext != q)\n    p = p->pNext;\n  return p;\n}`,
+        steps:[
+          { l1:[4,15,7,40], t1:{2:"q"}, ln:[2], m:"Tìm nút đứng trước q (7): kiểm tra q bằng (==) pHead → Sai" },
+          { l1:[4,15,7,40], t1:{0:"p",2:"q"}, ln:[4], m:"Khởi tạo p gán (=) pHead (4)" },
+          { l1:[4,15,7,40], t1:{0:"p",2:"q"}, ln:[5], m:"Vòng lặp: p->pNext (15) khác (!=) q (7) → Đúng" },
+          { l1:[4,15,7,40], t1:{1:"p",2:"q"}, hi:[1], ln:[6], m:"Dịch p trỏ sang kế tiếp (->pNext) là 15" },
+          { l1:[4,15,7,40], t1:{1:"p",2:"q"}, hi:[1], ln:[5], m:"Vòng lặp: p->pNext (7) khác (!=) q (7) → Sai (tìm thấy!)" },
+          { l1:[4,15,7,40], t1:{1:"p",2:"q"}, hi:[1], ln:[7], m:"Trả về (return) con trỏ p (15) đứng ngay trước q ✓" }
+        ]
+      },
+      {
+        grp: "3. Tìm kiếm & Cập nhật (4 hàm)", id:"capNhat", label:"capNhat(x, y) — Tìm x rồi sửa thành y",
+        code:`bool List::capNhat(int x, int y) {\n  Node* p = pHead;\n  while (p != NULL && p->data != x)\n    p = p->pNext;\n  if (p == NULL)\n    return false;\n  p->data = y;\n  return true;\n}`,
+        steps:[
+          { l1:[4,15,7,40], t1:{0:"p"}, ln:[2], m:"Sửa 15 thành 99: khởi tạo p gán (=) pHead (4)" },
+          { l1:[4,15,7,40], t1:{0:"p"}, ln:[3], m:"Vòng lặp: 4 khác (!=) 15 → Đúng" },
+          { l1:[4,15,7,40], t1:{1:"p"}, w:[1], ln:[4], m:"Dịch p sang kế tiếp (->pNext) là 15" },
+          { l1:[4,15,7,40], t1:{1:"p"}, w:[1], ln:[3], m:"Vòng lặp: 15 khác (!=) 15 → Sai (tìm thấy!)" },
+          { l1:[4,15,7,40], t1:{1:"p"}, w:[1], ln:[5], m:"Kiểm tra p bằng (==) NULL → Sai" },
+          { l1:[4,99,7,40], t1:{1:"p"}, hi:[1], ln:[7], m:"Cập nhật gán (=) p->data thành 99" },
+          { l1:[4,99,7,40], t1:{1:"p"}, hi:[1], ln:[8], m:"Trả về (return) đúng (true) ✓" }
+        ]
+      },
+      {
+        grp: "3. Tìm kiếm & Cập nhật (4 hàm)", id:"searchMin", label:"searchMin() — Tìm node nhỏ nhất",
+        code:`Node* List::searchMin() {\n  Node* pMin = pHead;\n  Node* p = pHead;\n  while (p != NULL) {\n    if (p->data < pMin->data)\n      pMin = p;\n    p = p->pNext;\n  }\n  return pMin;\n}`,
+        steps: (() => {
+          const a = [15, 40, 4, 7], S = [];
+          let m = 0, p = 0;
+          const P = (ln, msg) => S.push({ l1:[...a], t1:mkT([[m,"pMin"],[p<a.length?p:-1,"p"]]), hi:[m], w:p<a.length&&p!==m?[p]:[], ln:[ln], m:msg });
+          P(2, `Giả sử nhỏ nhất: pMin gán (=) pHead (${a[0]})`);
+          P(3, `Khởi tạo p gán (=) pHead (${a[0]})`);
+          while (p < a.length) {
+            P(4, `Vòng lặp: p (${a[p]}) khác (!=) NULL → Đúng`);
+            const lt = a[p] < a[m];
+            P(5, `Kiểm tra p (${a[p]}) nhỏ hơn (<) pMin (${a[m]}) → ${lt?"Đúng!":"Sai"}`);
+            if (lt) { m = p; P(6, `Cập nhật gán (=) pMin bằng p (${a[m]})`); }
+            p++; P(7, `Dịch p sang kế tiếp (->pNext) là ${p<a.length?a[p]:"NULL"}`);
+          }
+          P(4, `Vòng lặp: p bằng (==) NULL → Sai → thoát vòng lặp`);
+          P(9, `Trả về (return) pMin (${a[m]}) ✓`);
+          return S;
+        })()
+      },
+
+      // === 4. XÓA NODE ===
+      {
+        grp: "4. Xóa node (9 hàm)", id:"removeHead", label:"removeHead() — Xóa node đầu",
         code:`void List::removeHead() {\n  if (pHead != NULL) {\n    Node* pTemp = pHead;\n    pHead = pHead->pNext;\n    delete pTemp;\n    if (pHead == NULL) pTail = NULL;\n  }\n}`,
         steps:[
-          { l1:[10,25,40], t1:{0:"pHead"}, ln:[2], m:"Kiểm tra pHead khác (!=) NULL → Đúng" },
-          { l1:[10,25,40], t1:{0:"pHead/pTemp"}, w:[0], ln:[3], m:"Lưu pTemp gán (=) pHead (10) để xóa sau" },
-          { l1:[10,25,40], t1:{0:"pTemp",1:"pHead"}, w:[0], ln:[4], m:"Dời pHead sang nút kế tiếp (->pNext) là 25" },
-          { l1:[25,40], t1:{0:"pHead"}, hi:[0], ln:[5], m:"Giải phóng (delete) pTemp (10)" },
-          { l1:[25,40], t1:{0:"pHead"}, hi:[0,1], ln:[6], m:"Kiểm tra pHead bằng (==) NULL → Sai (giữ nguyên pTail = 40) ✓" }
+          { l1:[4,15,7,40], t1:{0:"pHead"}, ln:[2], m:"Kiểm tra pHead khác (!=) NULL → Đúng" },
+          { l1:[4,15,7,40], t1:{0:"pHead/pTemp"}, w:[0], ln:[3], m:"Lưu pTemp gán (=) pHead (4) để giải phóng sau" },
+          { l1:[4,15,7,40], t1:{0:"pTemp",1:"pHead"}, w:[0], ln:[4], m:"Dời pHead trỏ sang kế tiếp (->pNext) là 15" },
+          { l1:[15,7,40], t1:{0:"pHead"}, hi:[0], ln:[5], m:"Giải phóng (delete) pTemp (4)" },
+          { l1:[15,7,40], t1:{0:"pHead"}, hi:[0,1,2], ln:[6], m:"Kiểm tra pHead bằng (==) NULL → Sai (giữ nguyên pTail = 40) ✓" }
         ]
       },
       {
-        id:"removeTail", label:"removeTail",
+        grp: "4. Xóa node (9 hàm)", id:"removeTail", label:"removeTail() — Xóa node cuối",
         code:`void List::removeTail() {\n  if (pHead == NULL) return;\n  if (pHead == pTail) { delete pHead; pHead = pTail = NULL; return; }\n  Node* p = pHead;\n  while (p->pNext != pTail) p = p->pNext;\n  delete pTail;\n  pTail = p;\n  pTail->pNext = NULL;\n}`,
         steps:[
-          { l1:[10,25,40], t1:{0:"pHead",2:"pTail"}, ln:[2], m:"Kiểm tra pHead bằng (==) NULL → Sai" },
-          { l1:[10,25,40], t1:{0:"pHead",2:"pTail"}, ln:[3], m:"Kiểm tra pHead bằng (==) pTail (chỉ có 1 nút) → Sai" },
-          { l1:[10,25,40], t1:{0:"p",2:"pTail"}, ln:[4], m:"Khởi tạo p gán (=) pHead (10) để tìm nút áp chót" },
-          { l1:[10,25,40], t1:{1:"p",2:"pTail"}, hi:[1], ln:[5], m:"Dịch p tới khi p->pNext bằng (==) pTail → dừng tại p = 25" },
-          { l1:[10,25], t1:{1:"p"}, hi:[1], ln:[6], m:"Giải phóng (delete) pTail (40)" },
-          { l1:[10,25], t1:{1:"pTail"}, hi:[1], ln:[7], m:"Cập nhật gán (=) pTail bằng p (25)" },
-          { l1:[10,25], t1:{1:"pTail"}, hi:[0,1], ln:[8], m:"Gán (=) pTail trỏ tới (->pNext) là NULL — Hoàn tất ✓" }
+          { l1:[4,15,7,40], t1:{0:"pHead",3:"pTail"}, ln:[2], m:"Kiểm tra pHead bằng (==) NULL → Sai" },
+          { l1:[4,15,7,40], t1:{0:"pHead",3:"pTail"}, ln:[3], m:"Kiểm tra pHead bằng (==) pTail (chỉ có 1 nút) → Sai" },
+          { l1:[4,15,7,40], t1:{0:"p",3:"pTail"}, ln:[4], m:"Khởi tạo p gán (=) pHead (4) để tìm nút áp chót" },
+          { l1:[4,15,7,40], t1:{2:"p",3:"pTail"}, hi:[2], ln:[5], m:"Dịch p tới khi p->pNext bằng (==) pTail → dừng tại p = 7" },
+          { l1:[4,15,7], t1:{2:"p"}, hi:[2], ln:[6], m:"Giải phóng (delete) pTail (40)" },
+          { l1:[4,15,7], t1:{2:"pTail"}, hi:[2], ln:[7], m:"Cập nhật gán (=) pTail bằng p (7)" },
+          { l1:[4,15,7], t1:{2:"pTail"}, hi:[0,1,2], ln:[8], m:"Gán (=) pTail trỏ tới (->pNext) là NULL — Hoàn tất ✓" }
         ]
       },
       {
-        id:"remove", label:"remove(x)",
+        grp: "4. Xóa node (9 hàm)", id:"removeAfter", label:"removeAfter(q) — Xóa node đứng sau q",
+        code:`void List::removeAfter(Node* q) {\n  if (q == NULL) { removeHead(); return; }\n  Node* pTemp = q->pNext;\n  if (pTemp == NULL) return;\n  q->pNext = pTemp->pNext;\n  if (pTemp == pTail) pTail = q;\n  delete pTemp;\n}`,
+        steps:[
+          { l1:[4,15,7,40], t1:{1:"q"}, ln:[2], m:"Xóa sau q (15): kiểm tra q bằng (==) NULL → Sai" },
+          { l1:[4,15,7,40], t1:{1:"q",2:"pTemp"}, w:[2], ln:[3], m:"Lưu pTemp gán (=) q->pNext (7)" },
+          { l1:[4,15,7,40], t1:{1:"q",2:"pTemp"}, w:[2], ln:[4], m:"Kiểm tra pTemp bằng (==) NULL → Sai" },
+          { l1:[4,15,7,40], t1:{1:"q",2:"pTemp"}, w:[2], ln:[5], m:"Nối q trỏ tới (->pNext) bằng (=) pTemp->pNext (40)" },
+          { l1:[4,15,7,40], t1:{1:"q",2:"pTemp"}, w:[2], ln:[6], m:"Kiểm tra pTemp bằng (==) pTail → Sai" },
+          { l1:[4,15,40], t1:{1:"q"}, hi:[0,1,2], ln:[7], m:"Giải phóng (delete) pTemp (7) — Hoàn tất ✓" }
+        ]
+      },
+      {
+        grp: "4. Xóa node (9 hàm)", id:"removeBefore", label:"removeBefore(q) — Xóa node đứng trước q",
+        code:`void List::removeBefore(Node* q) {\n  Node* p = searchPre(q);\n  if (p == NULL)\n    return;\n  Node* pPre = searchPre(p);\n  removeAfter(pPre);\n}`,
+        steps:[
+          { l1:[4,15,7,40], t1:{1:"p",2:"q"}, w:[1], ln:[2], m:"Xóa trước q (7): gọi searchPre(q) → tìm thấy p là 15" },
+          { l1:[4,15,7,40], t1:{1:"p",2:"q"}, w:[1], ln:[3], m:"Kiểm tra p bằng (==) NULL → Sai" },
+          { l1:[4,15,7,40], t1:{0:"pPre",1:"p",2:"q"}, hi:[0], w:[1], ln:[5], m:"Gọi searchPre(p) → tìm thấy pPre đứng trước p là 4" },
+          { l1:[4,7,40], t1:{0:"pPre",1:"q"}, hi:[0,1,2], ln:[6], m:"Gọi removeAfter(pPre) → xóa nút 15 đứng sau 4 (tức trước q) ✓" }
+        ]
+      },
+      {
+        grp: "4. Xóa node (9 hàm)", id:"remove", label:"remove(x) — Xóa node có giá trị x",
         code:`void List::remove(int x) {\n  Node *p = pHead, *q = NULL;\n  while (p != NULL && p->data != x) {\n    q = p; p = p->pNext;\n  }\n  if (p == NULL) return;\n  if (q == NULL) pHead = p->pNext;\n  else q->pNext = p->pNext;\n  if (p == pTail) pTail = q;\n  delete p;\n}`,
         steps:[
-          { l1:[10,25,40,55], t1:{0:"p"}, ln:[2], m:"Xóa x = 40: khởi tạo p gán (=) 10, q gán (=) NULL" },
-          { l1:[10,25,40,55], t1:{1:"q",2:"p"}, w:[2], ln:[3], m:"Duyệt tới khi p (40) khác (!=) 40 → Sai (tìm thấy 40, q đứng ở 25)" },
-          { l1:[10,25,40,55], t1:{1:"q",2:"p"}, w:[2], ln:[6], m:"Kiểm tra p bằng (==) NULL → Sai" },
-          { l1:[10,25,40,55], t1:{1:"q",2:"p"}, w:[2], ln:[8], m:"q khác (!=) NULL → nối q trỏ tới (->pNext) bằng (=) p->pNext (55)" },
-          { l1:[10,25,40,55], t1:{1:"q",2:"p"}, w:[2], ln:[9], m:"Kiểm tra p bằng (==) pTail → Sai (giữ nguyên pTail = 55)" },
-          { l1:[10,25,55], t1:{1:"q"}, hi:[0,1,2], ln:[10], m:"Giải phóng (delete) nút p (40) — Hoàn tất ✓" }
+          { l1:[4,15,7,40], t1:{0:"p"}, ln:[2], m:"Xóa x = 7: khởi tạo p gán (=) 4, q gán (=) NULL" },
+          { l1:[4,15,7,40], t1:{1:"q",2:"p"}, w:[2], ln:[3], m:"Duyệt tới khi p (7) khác (!=) 7 → Sai (tìm thấy 7, q ở 15)" },
+          { l1:[4,15,7,40], t1:{1:"q",2:"p"}, w:[2], ln:[6], m:"Kiểm tra p bằng (==) NULL → Sai" },
+          { l1:[4,15,7,40], t1:{1:"q",2:"p"}, w:[2], ln:[8], m:"q khác (!=) NULL → nối q trỏ tới (->pNext) bằng (=) p->pNext (40)" },
+          { l1:[4,15,7,40], t1:{1:"q",2:"p"}, w:[2], ln:[9], m:"Kiểm tra p bằng (==) pTail → Sai" },
+          { l1:[4,15,40], t1:{1:"q"}, hi:[0,1,2], ln:[10], m:"Giải phóng (delete) nút p (7) — Hoàn tất ✓" }
         ]
       },
       {
-        id:"sortLL", label:"interchangeSort",
+        grp: "4. Xóa node (9 hàm)", id:"removeAll", label:"removeAll(x) — Xóa mọi node bằng x",
+        code:`void List::removeAll(int x) {\n  Node *p = pHead, *q = NULL;\n  while (p != NULL) {\n    if (p->data == x) {\n      Node* pTemp = p;\n      p = p->pNext;\n      if (q == NULL) pHead = p;\n      else q->pNext = p;\n      if (pTemp == pTail) pTail = q;\n      delete pTemp;\n    } else { q = p; p = p->pNext; }\n  }\n}`,
+        steps: (() => {
+          const a = [4, 7, 7, 15], S = [];
+          let p = 0, q = -1;
+          const P = (ln, m, w=[], hi=[]) => S.push({ l1:[...a], t1:mkT([[q,"q"],[p<a.length?p:-1,"p"]]), hi, w, ln:[ln], m });
+          P(2, `Xóa mọi nút bằng (==) 7: khởi tạo p = 4, q = NULL`);
+          while (p < a.length) {
+            P(3, `Vòng lặp: p (${a[p]}) khác (!=) NULL → Đúng`);
+            if (a[p] === 7) {
+              P(4, `Kiểm tra p (${a[p]}) bằng (==) 7 → Đúng!`, [p]);
+              P(5, `Lưu pTemp gán (=) p (7)`, [p]);
+              P(6, `Dịch p sang kế tiếp (->pNext) là ${p+1<a.length?a[p+1]:"NULL"} trước khi xóa`, [p]);
+              P(q < 0 ? 7 : 8, q < 0 ? `q bằng (==) NULL → pHead = p` : `q khác (!=) NULL → nối q->pNext = p (q giữ yên!)`, [p]);
+              a.splice(p, 1);
+              P(10, `Giải phóng (delete) pTemp (7) — xong 1 nút`);
+            } else {
+              P(4, `Kiểm tra p (${a[p]}) bằng (==) 7 → Sai`, [], [p]);
+              q = p; p++;
+              P(11, `Ngược lại (else): giữ lại → tiến q = ${a[q]}, p = ${p<a.length?a[p]:"NULL"}`, [], [q]);
+            }
+          }
+          P(3, `Vòng lặp: p bằng (==) NULL → Sai → Hoàn tất ✓`, [], a.map((_,i)=>i));
+          return S;
+        })()
+      },
+      {
+        grp: "4. Xóa node (9 hàm)", id:"xoaDau", label:"xoaDau(n) — Xóa n node đầu",
+        code:`void List::xoaDau(int n) {\n  while (n > 0 && pHead != NULL) {\n    Node* pTemp = pHead;\n    pHead = pHead->pNext;\n    delete pTemp;\n    n--;\n  }\n  if (pHead == NULL)\n    pTail = NULL;\n}`,
+        steps: (() => {
+          const a = [4, 15, 7, 40], S = []; let n = 2;
+          const P = (ln, m, w=[], hi=[]) => S.push({ l1:[...a], t1:a.length?{0:"pHead"}:{}, hi, w, ln:[ln], m });
+          while (n > 0 && a.length) {
+            P(2, `Vòng lặp: n (${n}) lớn hơn (>) 0 và (&&) pHead khác (!=) NULL → Đúng`);
+            P(3, `Lưu pTemp gán (=) pHead (${a[0]})`, [0]);
+            P(4, `Dời pHead sang kế tiếp (->pNext) là ${a[1]||"NULL"}`, [0]);
+            const v = a.shift(); n--;
+            P(5, `Giải phóng (delete) ${v}; giảm n (n--) còn ${n}`);
+          }
+          P(2, `Vòng lặp: n (0) lớn hơn (>) 0 → Sai → thoát vòng lặp`, [], a.map((_,i)=>i));
+          P(8, `Kiểm tra pHead bằng (==) NULL → Sai (giữ nguyên pTail = 40) ✓`, [], a.map((_,i)=>i));
+          return S;
+        })()
+      },
+      {
+        grp: "4. Xóa node (9 hàm)", id:"clear", label:"clear() — Xóa toàn bộ danh sách",
+        code:`void List::clear() {\n  while (pHead != NULL)\n    removeHead();\n}`,
+        steps: (() => {
+          const a = [4, 15, 7], S = [];
+          while (a.length) {
+            S.push({ l1:[...a], t1:{0:"pHead"}, w:[0], hi:[], ln:[2], m:`Vòng lặp: pHead (${a[0]}) khác (!=) NULL → Đúng` });
+            const v = a.shift();
+            S.push({ l1:[...a], t1:a.length?{0:"pHead"}:{}, w:[], hi:[], ln:[3], m:`Gọi removeHead() → đã xóa ${v}` });
+          }
+          S.push({ l1:[], t1:{}, w:[], hi:[], ln:[2], m:`Vòng lặp: pHead bằng (==) NULL → Sai → Danh sách rỗng ✓` });
+          return S;
+        })()
+      },
+      {
+        grp: "4. Xóa node (9 hàm)", id:"removeMin", label:"removeMin(n) — Lấy ra & xóa n node nhỏ nhất",
+        code:`void List::removeMin(int n) {\n  while (n > 0 && pHead != NULL) {\n    Node* pMin = searchMin();\n    cout << pMin->data << " ";\n    remove(pMin->data);\n    n--;\n  }\n}`,
+        steps: (() => {
+          const a = [15, 4, 40, 7], out = [], S = []; let n = 2;
+          while (n > 0 && a.length) {
+            S.push({ l1:[...a], out:[...out], t1:{}, hi:[], w:[], ln:[2], m:`Vòng lặp: n (${n}) lớn hơn (>) 0 và (&&) pHead khác (!=) NULL → Đúng` });
+            let mi = 0; a.forEach((v,i)=>{if(v<a[mi])mi=i;});
+            S.push({ l1:[...a], out:[...out], t1:{[mi]:"pMin"}, hi:[], w:[mi], ln:[3], m:`Gọi searchMin() → tìm thấy pMin là ${a[mi]}` });
+            out.push(a[mi]);
+            S.push({ l1:[...a], out:[...out], t1:{[mi]:"pMin"}, hi:[], w:[mi], ln:[4], m:`Xuất (cout) giá trị nhỏ nhất: ${a[mi]}` });
+            const gone = a.splice(mi, 1)[0]; n--;
+            S.push({ l1:[...a], out:[...out], t1:{}, hi:a.map((_,i)=>i), w:[], ln:[5], m:`Gọi remove(${gone}) xóa khỏi danh sách, giảm n (n--) còn ${n}` });
+          }
+          S.push({ l1:[...a], out:[...out], t1:{}, hi:a.map((_,i)=>i), w:[], ln:[2], m:`Vòng lặp: n (0) lớn hơn (>) 0 → Sai → Hoàn tất ✓` });
+          return S;
+        })()
+      },
+
+      // === 5. SẮP XẾP ===
+      {
+        grp: "5. Sắp xếp DSLK (1 hàm)", id:"sortLL", label:"interchangeSort() — Sắp xếp đổi chỗ",
         code:`void List::interchangeSort() {\n  for (Node* p = pHead; p != NULL; p = p->pNext)\n    for (Node* q = p->pNext; q != NULL; q = q->pNext)\n      if (q->data < p->data)\n        swap(p->data, q->data);\n}`,
         steps: (() => {
-          const a = [40, 15, 30, 10], S = [];
+          const a = [40, 15, 4, 7], S = [];
           const P = (ln, m, p, q, w=[], hi=[]) => S.push({ l1:[...a], t1:mkT([[p,"p"],[q,"q"]]), hi, w, ln:[ln], m });
           for (let p = 0; p < a.length; p++) {
             P(2, `Vòng ngoài: p khác (!=) NULL, xét p là ${a[p]}`, p, -1, [], [p]);
@@ -943,10 +1298,13 @@
       }
     ];
     let lCur = LL_TPL[0], lIdx = 0;
-    document.getElementById("llPills").innerHTML = LL_TPL.map(d => `<button class="btn l-p" data-id="${d.id}" onclick="loadLL('${d.id}')">${d.label}</button>`).join("");
+    const groups = [...new Set(LL_TPL.map(d => d.grp))];
+    const llSel = makeDropdown("llSelect", groups.map(g => ({
+      label: g, items: LL_TPL.filter(d=>d.grp===g).map(d=>({v:d.id, l:d.label}))
+    })), v => loadLL(v));
     window.loadLL = id => {
       stop(); lCur = LL_TPL.find(x => x.id === id) || LL_TPL[0]; lIdx = 0;
-      document.querySelectorAll(".l-p").forEach(b => b.classList.toggle("act", b.dataset.id === lCur.id));
+      llSel.set(lCur.id);
       renderCode("llCode", lCur.code); drawLL();
     };
     window.lStep = d => { stop(); lIdx = Math.max(0, Math.min(lCur.steps.length-1, lIdx+d)); drawLL(); };
@@ -957,7 +1315,9 @@
       const row = `<div class="ll-row"><span class="ptr">pHead</span><span class="arr">→</span>` +
         st.l1.map((v,i)=>`<div class="nd"><span class="nd-tag">${(st.t1||{})[i]||""}</span><div class="nd-box ${(st.w||[]).includes(i)?'warn':((st.hi||[]).includes(i)?'hi':'')}"><span class="nd-v">${v}</span><span class="nd-p">next</span></div></div><span class="arr">→</span>`).join("") +
         `<span class="nul">NULL</span></div>`;
-      document.getElementById("llViz").innerHTML = `<div class="ll-box"><div class="ll-head"><span>Danh sách liên kết đơn</span><span>pTail = ${st.l1.length?st.l1[st.l1.length-1]:'NULL'}</span></div>${row}</div>`;
+      let html = `<div class="ll-box"><div class="ll-head"><span>Danh sách liên kết đơn</span><span>pTail = ${st.l1.length?st.l1[st.l1.length-1]:'NULL'}</span></div>${row}</div>`;
+      if (st.out && st.out.length) html += `<div class="ll-box"><div class="ll-head"><span>Kết quả xuất (cout)</span><span>${st.out.join("  ")}</span></div></div>`;
+      document.getElementById("llViz").innerHTML = html;
       document.getElementById("llMsg").textContent = st.m;
       document.getElementById("llMeta").textContent = `Bước ${lIdx+1}/${lCur.steps.length}`;
       highlightCode("llCode", st.ln || []);
@@ -972,7 +1332,7 @@
     loadSearch("lin");
     loadSort("int");
     loadAVL("ll");
-    loadLL("addHead");
+    loadLL("display");
   </script>
 </body>
 </html>

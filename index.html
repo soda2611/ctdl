@@ -86,6 +86,62 @@
       flex-shrink: 0;
     }
     .brand i { width: 8px; height: 8px; border-radius: 99px; background: var(--accent); display: inline-block; flex-shrink: 0; }
+    .brand-grp { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .mode-switch {
+      display: inline-flex;
+      gap: 3px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-line);
+      padding: 3px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .mode-btn {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+    }
+    .mode-btn:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+    .mode-btn.act { background: var(--accent-fill); color: #fff; box-shadow: 0 2px 8px rgba(190, 82, 120, 0.28); }
+    .sel-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .sel-lbl { font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .dd { position: relative; min-width: 220px; max-width: 100%; }
+    .dd-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--card); border: 1.5px solid var(--accent-line); color: var(--text);
+      border-radius: 999px; padding: 6px 14px; font-size: 14.5px; font-weight: 600;
+      font-family: inherit; cursor: pointer; text-align: left;
+      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+    .dd-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dd-btn svg { flex-shrink: 0; color: var(--accent); transition: transform 0.2s ease; }
+    .dd.open .dd-btn svg { transform: rotate(180deg); }
+    .dd-btn:hover, .dd.open .dd-btn { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+    .dd-menu {
+      position: absolute; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: min(380px, 88vw);
+      max-height: 320px; overflow-y: auto; scrollbar-width: thin; z-index: 40;
+      background: var(--card); border: 1.5px solid var(--accent-line); border-radius: 14px;
+      padding: 6px; box-shadow: 0 12px 32px rgba(47, 31, 39, 0.14);
+      display: none; flex-direction: column; gap: 2px;
+    }
+    body.dark .dd-menu { box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45); }
+    .dd.open .dd-menu { display: flex; animation: fadeUp 0.16s ease; }
+    .dd-grp { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; padding: 7px 10px 3px; }
+    .dd-grp:not(:first-child) { margin-top: 4px; border-top: 1px dashed var(--border); padding-top: 8px; }
+    .dd-opt {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: transparent; border: none; color: var(--text); border-radius: 9px;
+      padding: 7px 10px; font-size: 14px; font-weight: 500; font-family: inherit;
+      cursor: pointer; text-align: left; white-space: nowrap; transition: background 0.14s, color 0.14s;
+    }
+    .dd-opt:hover { background: var(--soft); color: var(--accent); }
+    .dd-opt.act { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .dd-opt.act::after { content: "✓"; font-weight: 700; }
     .tabs {
       display: flex;
       gap: 3px;
@@ -635,6 +691,12 @@
     @media (min-width: 1180px) {
       .head { padding: 12px 24px; }
       .brand { font-size: 18.5px; }
+      .mode-btn { font-size: 15px; padding: 6px 16px; }
+      .sel-lbl { font-size: 15px; }
+      .dd { min-width: 270px; }
+      .dd-btn { font-size: 16px; padding: 8px 16px; }
+      .dd-opt { font-size: 15px; padding: 8px 12px; }
+      .dd-grp { font-size: 12px; }
       .tab { font-size: 16.5px; padding: 8px 22px; }
       .btn { font-size: 16px; padding: 8px 16px; }
       .play-btn { min-width: 112px; }
@@ -706,7 +768,63 @@
         padding: 8px 12px;
       }
       .head-actions { justify-self: end; }
-      .tabs { grid-column: 1 / -1; width: 100%; justify-content: space-between; }
+      .brand-grp { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .mode-switch {
+      display: inline-flex;
+      gap: 3px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-line);
+      padding: 3px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .mode-btn {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+    }
+    .mode-btn:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+    .mode-btn.act { background: var(--accent-fill); color: #fff; box-shadow: 0 2px 8px rgba(190, 82, 120, 0.28); }
+    .sel-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .sel-lbl { font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .dd { position: relative; min-width: 220px; max-width: 100%; }
+    .dd-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--card); border: 1.5px solid var(--accent-line); color: var(--text);
+      border-radius: 999px; padding: 6px 14px; font-size: 14.5px; font-weight: 600;
+      font-family: inherit; cursor: pointer; text-align: left;
+      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+    .dd-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dd-btn svg { flex-shrink: 0; color: var(--accent); transition: transform 0.2s ease; }
+    .dd.open .dd-btn svg { transform: rotate(180deg); }
+    .dd-btn:hover, .dd.open .dd-btn { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+    .dd-menu {
+      position: absolute; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: min(380px, 88vw);
+      max-height: 320px; overflow-y: auto; scrollbar-width: thin; z-index: 40;
+      background: var(--card); border: 1.5px solid var(--accent-line); border-radius: 14px;
+      padding: 6px; box-shadow: 0 12px 32px rgba(47, 31, 39, 0.14);
+      display: none; flex-direction: column; gap: 2px;
+    }
+    body.dark .dd-menu { box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45); }
+    .dd.open .dd-menu { display: flex; animation: fadeUp 0.16s ease; }
+    .dd-grp { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; padding: 7px 10px 3px; }
+    .dd-grp:not(:first-child) { margin-top: 4px; border-top: 1px dashed var(--border); padding-top: 8px; }
+    .dd-opt {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: transparent; border: none; color: var(--text); border-radius: 9px;
+      padding: 7px 10px; font-size: 14px; font-weight: 500; font-family: inherit;
+      cursor: pointer; text-align: left; white-space: nowrap; transition: background 0.14s, color 0.14s;
+    }
+    .dd-opt:hover { background: var(--soft); color: var(--accent); }
+    .dd-opt.act { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .dd-opt.act::after { content: "✓"; font-weight: 700; }
+    .tabs { grid-column: 1 / -1; width: 100%; justify-content: space-between; }
       .tab { flex: 1; text-align: center; padding: 6px 8px; }
     }
     @media (max-width: 580px) {
@@ -714,6 +832,10 @@
       .card { padding: 11px 12px; border-radius: 13px; gap: 10px; }
       .stage { padding: 11px; min-height: 270px; }
       .bar { flex-direction: column; align-items: stretch; gap: 7px; }
+      .dd { width: 100%; min-width: 0; }
+      .sel-lbl { display: none; }
+      .brand-grp { gap: 6px; }
+      .mode-btn { padding: 4px 10px; font-size: 12.5px; }
       .ctrl { justify-content: flex-end; }
       .trav { grid-template-columns: 1fr; }
       .spd-lbl { display: none; }
@@ -727,7 +849,13 @@
 
   <header>
     <div class="head">
-      <div class="brand"><i></i>CTDL · Giải đề</div>
+      <div class="brand-grp">
+        <div class="brand"><i></i>CTDL</div>
+        <div class="mode-switch" role="navigation" aria-label="Chuyển chế độ">
+          <a class="mode-btn act" href="index.html">Giải 18 đề</a>
+          <a class="mode-btn" href="lythuyet.html">Kiến thức gốc</a>
+        </div>
+      </div>
       <nav class="tabs">
         <button class="tab act" data-t="sort">Sort</button>
         <button class="tab" data-t="avl">AVL</button>
@@ -735,7 +863,6 @@
         <button class="tab" data-t="exam">18 Đề</button>
       </nav>
       <div class="head-actions">
-        <a class="btn" href="lythuyet.html" style="text-decoration:none;" title="Trang trực quan hóa mã nguồn gốc từ slide">Kiến thức gốc ↗</a>
         <label class="spd-ctrl" title="Tốc độ trình diễn (bấm số để đặt lại 1×)">
           <span class="spd-lbl">Tốc độ</span>
           <input type="range" id="spdRange" min="0.25" max="3" step="0.25" value="1" aria-label="Tốc độ trình diễn" />
@@ -752,7 +879,10 @@
     <section id="v-sort" class="view">
       <div class="card">
         <div class="bar">
-          <div class="pills" id="sortPills"></div>
+          <div class="sel-wrap">
+            <span class="sel-lbl">Chọn đề:</span>
+            <div class="dd" id="sortSelect"></div>
+          </div>
           <div class="ctrl">
             <button class="btn" onclick="sStep(-1)" aria-label="Bước trước" title="Lùi 1 bước (←)">◀</button>
             <button class="btn pri play-btn" id="sPlayBtn" onclick="sPlay()" title="Chạy / Dừng (Space)">▶ Chạy</button>
@@ -785,7 +915,10 @@
     <section id="v-avl" class="view hidden">
       <div class="card">
         <div class="bar">
-          <div class="pills" id="avlPills"></div>
+          <div class="sel-wrap">
+            <span class="sel-lbl">Chọn đề:</span>
+            <div class="dd" id="avlSelect"></div>
+          </div>
           <div class="ctrl">
             <button class="btn" onclick="aStep(-1)" aria-label="Bước trước" title="Lùi 1 bước (←)">◀</button>
             <button class="btn pri play-btn" id="aPlayBtn" onclick="aPlay()" title="Chạy / Dừng (Space)">▶ Chạy</button>
@@ -817,7 +950,10 @@
     <section id="v-dslk" class="view hidden">
       <div class="card">
         <div class="bar">
-          <div class="pills" id="llPills"></div>
+          <div class="sel-wrap">
+            <span class="sel-lbl">Chọn đề:</span>
+            <div class="dd" id="llSelect"></div>
+          </div>
           <div class="ctrl">
             <button class="btn" onclick="lStep(-1)" aria-label="Bước trước" title="Lùi 1 bước (←)">◀</button>
             <button class="btn pri play-btn" id="lPlayBtn" onclick="lPlay()" title="Chạy / Dừng (Space)">▶ Chạy</button>
@@ -1029,6 +1165,30 @@
     if (localStorage.getItem("ctdl_d") === "1") setDark(true);
 
     const escHtml = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const DD_CHEV = `<svg width="13" height="13" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.2 4.2l3.8 4 3.8-4z"/></svg>`;
+    function closeAllDD() { document.querySelectorAll(".dd.open").forEach(d => d.classList.remove("open")); }
+    document.addEventListener("click", e => { if (!e.target.closest(".dd")) closeAllDD(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeAllDD(); });
+    function makeDropdown(elId, groups, onPick) {
+      const root = document.getElementById(elId);
+      const map = {};
+      groups.forEach(g => g.items.forEach(it => { map[it.v] = it.l; }));
+      root.innerHTML = `<button type="button" class="dd-btn"><span></span>${DD_CHEV}</button><div class="dd-menu">` +
+        groups.map(g => `<div class="dd-grp">${escHtml(g.label)}</div>` +
+          g.items.map(it => `<button type="button" class="dd-opt" data-v="${escHtml(it.v)}">${escHtml(it.l)}</button>`).join("")
+        ).join("") + `</div>`;
+      const btn = root.querySelector(".dd-btn"), txt = btn.querySelector("span"), menu = root.querySelector(".dd-menu");
+      btn.onclick = e => { e.stopPropagation(); const was = root.classList.contains("open"); closeAllDD(); if (!was) { root.classList.add("open"); const act = menu.querySelector(".act"); if (act) act.scrollIntoView({ block:"nearest" }); } };
+      menu.querySelectorAll(".dd-opt").forEach(opt => {
+        opt.onclick = () => { closeAllDD(); btn.blur(); onPick(opt.dataset.v); };
+      });
+      return {
+        set(val) {
+          txt.textContent = map[val] || "";
+          menu.querySelectorAll(".dd-opt").forEach(o => o.classList.toggle("act", o.dataset.v === val));
+        }
+      };
+    }
     function renderCode(elId, src) {
       document.getElementById(elId).innerHTML = src.split("\n").map((line, i) =>
         `<div class="cl" data-ln="${i + 1}"><i>${i + 1}</i><span>${escHtml(line)}</span></div>`
@@ -1123,14 +1283,15 @@
     ];
     let sCur = S_DATA[0], sSteps = [], sPass = [], sIdx = 0, barEls = {};
 
-    document.getElementById("sortPills").innerHTML = S_DATA.map(d =>
-      `<button class="btn s-p" data-id="${d.id}" onclick="loadSort('${d.id}')">${d.label}</button>`
-    ).join("");
+    const sortSel = makeDropdown("sortSelect", [
+      { label: "6 Đề thi cuối kỳ (2023–2027)", items: S_DATA.filter(d=>d.id.startsWith("d")).map(d=>({v:d.id, l:d.label})) },
+      { label: "12 Đề luyện tập (2026–2027)", items: S_DATA.filter(d=>d.id.startsWith("lt")).map(d=>({v:d.id, l:d.label})) }
+    ], v => loadSort(v));
 
     window.loadSort = id => {
       stop();
       sCur = S_DATA.find(x => x.id === id) || S_DATA[0];
-      document.querySelectorAll(".s-p").forEach(b => b.classList.toggle("act", b.dataset.id === sCur.id));
+      sortSel.set(sCur.id);
       renderCode("sortCode", sCur.code);
       const a = sCur.arr.map((v, uid) => ({ v, uid }));
       const n = a.length;
@@ -1526,9 +1687,12 @@
       lt11: { label:"LT 11", ins:[79,52,73,49,44,63,75,95,29,86,69,37], del:[52,75] },
       lt12: { label:"LT 12", init:[57,77,82,74,68,22,35,55,49,28,6,19], initMsg:"LT 12: BST từ NRL (57,77,82,74,68,22,35,55,49,28,6,19)", del:[82,35], afterIns:[92,88] }
     };
-    document.getElementById("avlPills").innerHTML = Object.entries(A_PRE).map(([k, v]) =>
-      `<button class="btn a-pre" data-k="${k}" onclick="loadAVL('${k}')">${v.label}</button>`
-    ).join("");
+    const avlEntries = Object.entries(A_PRE);
+    const avlSel = makeDropdown("avlSelect", [
+      { label: "Cơ bản", items: [{ v:"basic", l:`${A_PRE.basic.label} · Thêm & Xóa 0/1/2 con` }] },
+      { label: "6 Đề thi cuối kỳ (2023–2027)", items: avlEntries.filter(([k])=>k.startsWith("de")).map(([k,v])=>({v:k, l:v.label})) },
+      { label: "12 Đề luyện tập (2026–2027)", items: avlEntries.filter(([k])=>k.startsWith("lt")).map(([k,v])=>({v:k, l:v.label})) }
+    ], v => loadAVL(v));
     let aRoot = null, aSteps = [], aIdx = 0, prevPosMap = {};
     let travMode = null, travSeq = [], travPos = -1;
     const ah = n => n ? n.h : 0, bf = n => n ? ah(n.l) - ah(n.r) : 0;
@@ -1677,7 +1841,7 @@
     function clearTrav() { travMode = null; travSeq = []; travPos = -1; }
     window.loadAVL = k => {
       stop(); clearTrav(); prevPosMap = {};
-      document.querySelectorAll(".a-pre").forEach(b => b.classList.toggle("act", b.dataset.k === k));
+      avlSel.set(k);
       aRoot = null; aSteps = [];
       const cfg = A_PRE[k];
       if (cfg.init) {
@@ -2553,9 +2717,11 @@
     let lExam = "d1", lPart = 0, lIdx = 0;
     const curLLPart = () => L_EXAMS[lExam].parts[lPart];
 
-    document.getElementById("llPills").innerHTML = Object.entries(L_EXAMS).map(([k, ex]) =>
-      `<button class="btn l-ex" data-k="${k}" onclick="loadLL('${k}', 0)">${ex.label}</button>`
-    ).join("");
+    const llEntries = Object.entries(L_EXAMS);
+    const llSel = makeDropdown("llSelect", [
+      { label: "6 Đề thi cuối kỳ (2023–2027)", items: llEntries.filter(([k])=>k.startsWith("d")).map(([k,ex])=>({v:k, l:ex.label})) },
+      { label: "12 Đề luyện tập (2026–2027)", items: llEntries.filter(([k])=>k.startsWith("lt")).map(([k,ex])=>({v:k, l:ex.label})) }
+    ], v => loadLL(v, 0));
 
     window.loadLL = (examKey, partIdx = 0) => {
       stop();
@@ -2563,7 +2729,7 @@
       const parts = L_EXAMS[lExam].parts;
       lPart = Math.max(0, Math.min(parts.length - 1, partIdx));
       lIdx = 0;
-      document.querySelectorAll(".l-ex").forEach(b => b.classList.toggle("act", b.dataset.k === lExam));
+      llSel.set(lExam);
       document.getElementById("llSubPills").innerHTML = parts.map((pt, i) =>
         `<button class="sub-btn ${i===lPart?'act':''}" onclick="loadLL('${lExam}', ${i})">${pt.label}</button>`
       ).join("");

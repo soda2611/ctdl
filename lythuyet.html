@@ -23,6 +23,8 @@
       --warn-soft: #fff5e8;
       --danger: #c03557;
       --danger-soft: #fff1f4;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring: cubic-bezier(0.34, 1.45, 0.64, 1);
       --mono: "Cascadia Code", "Fira Code", Consolas, ui-monospace, monospace;
     }
     body.dark {
@@ -54,9 +56,10 @@
       color: var(--text);
       line-height: 1.6;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      transition: background 0.25s, color 0.25s;
+      transition: background 0.35s var(--ease), color 0.35s var(--ease);
     }
     .hidden { display: none !important; }
+    .view:not(.hidden) { animation: viewIn 0.36s var(--ease); }
 
     header {
       position: sticky;
@@ -85,51 +88,66 @@
     .mode-btn {
       padding: 5px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 650;
       color: var(--accent); text-decoration: none; white-space: nowrap;
-      transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+      transition: background 0.24s var(--ease), color 0.24s var(--ease), box-shadow 0.24s var(--ease), transform 0.22s var(--spring);
     }
-    .mode-btn:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+    .mode-btn:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); transform: translateY(-1px); }
+    .mode-btn:active { transform: scale(0.96); }
     .mode-btn.act { background: var(--accent-fill); color: #fff; box-shadow: 0 2px 8px rgba(190, 82, 120, 0.28); }
     .sel-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
     .sel-lbl { font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-    .dd { position: relative; min-width: 240px; max-width: 100%; }
+    .dd { position: relative; width: 380px; max-width: 100%; }
     .dd-btn {
       width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--card); border: 1.5px solid var(--accent-line); color: var(--text);
       border-radius: 999px; padding: 6px 14px; font-size: 14.5px; font-weight: 600;
       font-family: inherit; cursor: pointer; text-align: left;
-      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+      transition: border-color 0.24s var(--ease), box-shadow 0.26s var(--ease), background 0.24s var(--ease), transform 0.22s var(--spring);
     }
+    .dd-btn:active { transform: scale(0.985); }
     .dd-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .dd-btn svg { flex-shrink: 0; color: var(--accent); transition: transform 0.2s ease; }
+    .dd-btn svg { flex-shrink: 0; color: var(--accent); transition: transform 0.32s var(--spring); }
     .dd.open .dd-btn svg { transform: rotate(180deg); }
     .dd-btn:hover, .dd.open .dd-btn { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
     .dd-menu {
-      position: absolute; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: min(400px, 88vw);
+      position: absolute; top: calc(100% + 6px); left: 0; width: 100%;
       max-height: 340px; overflow-y: auto; scrollbar-width: thin; z-index: 40;
       background: var(--card); border: 1.5px solid var(--accent-line); border-radius: 14px;
       padding: 6px; box-shadow: 0 12px 32px rgba(47, 31, 39, 0.14);
-      display: none; flex-direction: column; gap: 2px;
+      display: flex; flex-direction: column; gap: 2px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translateY(-8px) scale(0.97); transform-origin: top left;
+      transition: opacity 0.24s var(--ease), transform 0.28s var(--ease), visibility 0.24s;
     }
     body.dark .dd-menu { box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45); }
-    .dd.open .dd-menu { display: flex; animation: fadeUp 0.16s ease; }
+    .dd.open .dd-menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
     .dd-grp { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; padding: 7px 10px 3px; }
     .dd-grp:not(:first-child) { margin-top: 4px; border-top: 1px dashed var(--border); padding-top: 8px; }
     .dd-opt {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
       background: transparent; border: none; color: var(--text); border-radius: 9px;
       padding: 7px 10px; font-size: 14px; font-weight: 500; font-family: inherit;
-      cursor: pointer; text-align: left; white-space: nowrap; transition: background 0.14s, color 0.14s;
+      cursor: pointer; text-align: left; white-space: nowrap;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.22s var(--ease);
     }
-    .dd-opt:hover { background: var(--soft); color: var(--accent); }
+    .dd-opt > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+    .dd-opt:hover { background: var(--soft); color: var(--accent); transform: translateX(3px); }
     .dd-opt.act { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
-    .dd-opt.act::after { content: "✓"; font-weight: 700; }
+    .dd-fn {
+      font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--muted);
+      background: var(--soft); border: 1px solid var(--border); border-radius: 6px;
+      padding: 1px 7px; flex-shrink: 0; transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .dd-opt:hover .dd-fn, .dd-opt.act .dd-fn { color: var(--accent); border-color: var(--accent-line); background: var(--card); }
+    .dd-btn-fn { font-family: var(--mono); font-size: 0.85em; font-weight: 600; color: var(--accent); margin-left: 6px; opacity: 0.85; }
     .tabs { display: flex; gap: 3px; background: var(--card); border: 1px solid var(--border); padding: 3px; border-radius: 999px; flex-shrink: 0; }
     .tab {
       background: transparent; border: none; color: var(--muted);
       padding: 6px 16px; border-radius: 999px; font-size: 15px; font-weight: 500;
-      cursor: pointer; font-family: inherit; white-space: nowrap; transition: background 0.2s, color 0.2s;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease), transform 0.22s var(--spring);
     }
     .tab:hover { color: var(--text); }
+    .tab:active { transform: scale(0.95); }
     .tab.act { background: var(--accent-fill); color: #fff; }
     .head-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
@@ -138,12 +156,13 @@
       background: var(--card); border: 1px solid var(--border); color: var(--text);
       border-radius: 999px; padding: 6px 13px; font-size: 14.5px; font-weight: 500;
       cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0; text-decoration: none;
-      transition: border-color 0.18s, color 0.18s, background 0.18s, opacity 0.18s;
+      transition: border-color 0.22s var(--ease), color 0.22s var(--ease), background 0.22s var(--ease), opacity 0.22s var(--ease), transform 0.22s var(--spring), box-shadow 0.24s var(--ease);
     }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .btn:active { transform: scale(0.96); }
     .btn.act { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
     .btn.pri { background: var(--accent-fill); color: #fff; border-color: var(--accent-fill); }
-    .btn.pri:hover { opacity: 0.9; color: #fff; }
+    .btn.pri:hover { opacity: 0.94; color: #fff; box-shadow: 0 4px 12px rgba(190, 82, 120, 0.26); }
     .play-btn { min-width: 96px; }
     #btnTheme { min-width: 92px; }
     #llCopy { min-width: 88px; }
@@ -192,7 +211,8 @@
 
     .tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-size: 15px; line-height: 1.72; color: var(--muted); }
     .tips.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .tip { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 12px 15px; }
+    .tip { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 12px 15px; transition: transform 0.28s var(--ease), border-color 0.24s var(--ease), box-shadow 0.28s var(--ease); }
+    .tip:hover { transform: translateY(-2px); border-color: var(--accent-line); box-shadow: 0 6px 16px rgba(190, 82, 120, 0.08); }
     .tip.sage { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 25%, transparent); color: var(--text); }
     .tip b { color: var(--accent); display: block; margin-bottom: 5px; font-size: 14.5px; }
     .tip strong { color: var(--text); }
@@ -204,9 +224,17 @@
       font-family: var(--mono); font-size: 13.5px; line-height: 1.65; overflow: auto; color: var(--text);
       flex: 1; min-height: 0; scrollbar-width: thin;
     }
-    .cl { display: flex; align-items: baseline; padding: 1px 12px 1px 0; border-left: 3px solid transparent; white-space: pre; transition: background 0.18s, border-color 0.18s; }
-    .cl i { font-style: normal; color: var(--muted); opacity: 0.65; min-width: 32px; text-align: right; padding-right: 10px; user-select: none; flex-shrink: 0; font-variant-numeric: tabular-nums; }
-    .cl.hl { background: var(--accent-soft); border-left-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .code-box.compact { flex: 0 0 auto; max-height: 48%; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; text-align: left; font-variant-numeric: tabular-nums; }
+    .pass-table { font-family: var(--mono); font-size: 13.5px; }
+    td { padding: 7px 10px; border-bottom: 1px solid var(--border); line-height: 1.55; }
+    tr:last-child td { border-bottom: none; }
+    tr.ck { cursor: pointer; transition: background 0.22s var(--ease), color 0.22s var(--ease); }
+    tr.ck:hover { background: var(--card); }
+    tr.cur { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .cl { display: flex; align-items: baseline; padding: 1px 12px 1px 0; border-left: 3px solid transparent; white-space: pre; transition: background 0.26s var(--ease), border-color 0.26s var(--ease), color 0.24s var(--ease), padding-left 0.26s var(--ease); }
+    .cl i { font-style: normal; color: var(--muted); opacity: 0.65; min-width: 32px; text-align: right; padding-right: 10px; user-select: none; flex-shrink: 0; font-variant-numeric: tabular-nums; transition: color 0.24s var(--ease), opacity 0.24s var(--ease); }
+    .cl.hl { background: var(--accent-soft); border-left-color: var(--accent); color: var(--accent); padding-left: 5px; font-weight: 600; }
     .cl.hl i { color: var(--accent); opacity: 1; }
 
     /* Bars (Search & Sort) */
@@ -215,11 +243,12 @@
     .b {
       width: 100%; background: var(--bar-bg); border: 1.5px solid var(--bar-bd); border-bottom: none;
       border-radius: 8px 8px 0 0; min-height: 28px; display: flex; justify-content: center; padding-top: 6px;
-      font-size: 14.5px; font-weight: 700; color: var(--bar-tx); transition: background-color 0.3s, border-color 0.3s, opacity 0.3s, color 0.3s;
+      font-size: 14.5px; font-weight: 700; color: var(--bar-tx);
+      transition: height 0.42s var(--ease), background-color 0.32s var(--ease), border-color 0.32s var(--ease), opacity 0.32s var(--ease), color 0.32s var(--ease), transform 0.34s var(--spring), box-shadow 0.32s var(--ease);
     }
-    .b.cmp { background: #fde2ae; border-color: #e6b45c; color: #6b3f04; }
-    .b.swp { background: #f9adbe; border-color: #e26b88; color: #6e1029; box-shadow: 0 0 0 3px rgba(226, 107, 136, 0.22); }
-    .b.piv { background: #ddd0fa; border-color: #b296ea; color: #3c1e70; }
+    .b.cmp { background: #fde2ae; border-color: #e6b45c; color: #6b3f04; transform: translateY(-2px); }
+    .b.swp { background: #f9adbe; border-color: #e26b88; color: #6e1029; transform: translateY(-4px) scale(1.03); box-shadow: 0 0 0 3px rgba(226, 107, 136, 0.22); }
+    .b.piv { background: #ddd0fa; border-color: #b296ea; color: #3c1e70; transform: translateY(-2px); }
     .b.srt { background: #bdeed7; border-color: #6cc9a2; color: #124d36; }
     .b.dim { opacity: 0.28; }
     body.dark .b.cmp { background: #6b4f20; border-color: #a87d35; color: #fde68a; }
@@ -245,9 +274,9 @@
     .tr-seq { overflow-x: auto; white-space: nowrap; scrollbar-width: none; min-width: 0; font-variant-numeric: tabular-nums; }
     .tr-cur { color: var(--warn); font-weight: 700; }
     .tr-dim { opacity: 0.35; }
-    .log { padding: 8px 11px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); font-size: 14px; line-height: 1.6; cursor: pointer; display: flex; gap: 7px; }
-    .log:hover { border-color: var(--accent); }
-    .log.cur { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+    .log { padding: 8px 11px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); font-size: 14px; line-height: 1.6; cursor: pointer; display: flex; gap: 7px; transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.24s var(--ease); }
+    .log:hover { border-color: var(--accent); transform: translateX(2px); }
+    .log.cur { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; transform: translateX(2px); }
     .log.rot { border-left: 3px solid var(--warn); }
     .log i { font-style: normal; color: var(--muted); font-family: var(--mono); min-width: 28px; flex-shrink: 0; }
 
@@ -259,23 +288,27 @@
     .ptr { font-family: var(--mono); font-size: 13px; padding: 4px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 600; white-space: nowrap; flex-shrink: 0; margin-top: 16px; }
     .nd { display: flex; flex-direction: column; align-items: center; gap: 2px; flex-shrink: 0; }
     .nd-tag { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--warn); min-height: 17px; white-space: nowrap; }
-    .nd-box { display: flex; border: 1.8px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--bg); font-family: var(--mono); transition: border-color 0.25s, background 0.25s; }
-    .nd-box.hi { border-color: var(--accent); background: var(--accent-soft); }
-    .nd-box.warn { border-color: var(--warn); background: var(--warn-soft); }
+    .nd-box { display: flex; border: 1.8px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--bg); font-family: var(--mono); transition: transform 0.36s var(--spring), border-color 0.28s var(--ease), background 0.28s var(--ease), box-shadow 0.28s var(--ease); }
+    .nd-box.hi { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-3px) scale(1.03); box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 20%, transparent); }
+    .nd-box.warn { border-color: var(--warn); background: var(--warn-soft); transform: translateY(-3px) scale(1.03); box-shadow: 0 4px 12px rgba(180, 83, 9, 0.2); }
     .nd-v { padding: 7px 11px; font-weight: 700; font-size: 15.5px; border-right: 1px solid var(--border); }
     .nd-p { padding: 7px 6px; font-size: 12px; color: var(--muted); display: flex; align-items: center; }
     .arr { color: var(--accent); font-weight: 700; margin-top: 17px; flex-shrink: 0; }
     .nul { font-family: var(--mono); font-size: 13px; color: var(--danger); padding: 4px 7px; border: 1px dashed var(--danger); border-radius: 6px; margin-top: 17px; white-space: nowrap; flex-shrink: 0; }
 
-    @keyframes fadeUp { from { opacity: 0.35; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(10px) scale(0.992); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes fadeUp { from { opacity: 0.35; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes errRing { 0%, 100% { stroke-width: 2.6; } 50% { stroke-width: 4.4; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
 
     @media (min-width: 1180px) {
       .head { padding: 12px 24px; }
       .brand { font-size: 18.5px; }
       .mode-btn { font-size: 15px; padding: 6px 16px; }
       .sel-lbl { font-size: 15px; }
-      .dd { min-width: 310px; }
+      .dd { width: 440px; }
       .dd-btn { font-size: 16px; padding: 8px 16px; }
       .dd-opt { font-size: 15px; padding: 8px 12px; }
       .dd-grp { font-size: 12px; }
@@ -299,6 +332,7 @@
       .stat { font-size: 17.5px; min-height: 62px; }
       .stat span { font-size: 15.5px; }
       .code-box { font-size: 15.5px; line-height: 1.7; padding: 10px 0; }
+      .pass-table { font-size: 15.5px; }
       .cl i { min-width: 36px; padding-right: 12px; }
       .trav { font-size: 15.5px; padding: 11px 14px; }
       .tr-row { height: 32px; }
@@ -318,6 +352,7 @@
       .side { height: 545px; }
       .bars-stage { height: 355px; }
       .code-box, .log { font-size: 16.5px; line-height: 1.75; }
+      .pass-table { font-size: 16.5px; }
       .stat { font-size: 18.5px; }
       .tips { font-size: 17.5px; line-height: 1.8; }
     }
@@ -343,7 +378,7 @@
     .mode-btn.act { background: var(--accent-fill); color: #fff; box-shadow: 0 2px 8px rgba(190, 82, 120, 0.28); }
     .sel-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
     .sel-lbl { font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-    .dd { position: relative; min-width: 240px; max-width: 100%; }
+    .dd { position: relative; width: 380px; max-width: 100%; }
     .dd-btn {
       width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--card); border: 1.5px solid var(--accent-line); color: var(--text);
@@ -356,7 +391,7 @@
     .dd.open .dd-btn svg { transform: rotate(180deg); }
     .dd-btn:hover, .dd.open .dd-btn { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
     .dd-menu {
-      position: absolute; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: min(400px, 88vw);
+      position: absolute; top: calc(100% + 6px); left: 0; width: 100%;
       max-height: 340px; overflow-y: auto; scrollbar-width: thin; z-index: 40;
       background: var(--card); border: 1.5px solid var(--accent-line); border-radius: 14px;
       padding: 6px; box-shadow: 0 12px 32px rgba(47, 31, 39, 0.14);
@@ -467,7 +502,9 @@
           </div>
           <div class="side">
             <div class="side-head"><span>Mã nguồn gốc từ Slide 2026–2027</span><strong id="sortFix" style="color:var(--accent);"></strong></div>
-            <div class="code-box" id="sortCode"></div>
+            <div class="code-box compact" id="sortCode"></div>
+            <div class="side-head"><span>Bảng vòng ngoài (bấm để nhảy)</span></div>
+            <div class="scroll" id="sortTable"></div>
           </div>
         </div>
       </div>
@@ -513,7 +550,7 @@
       <div class="card">
         <div class="bar">
           <div class="sel-wrap">
-            <span class="sel-lbl">Code mẫu (25 hàm):</span>
+            <span class="sel-lbl">Code mẫu (32 mẫu):</span>
             <div class="dd" id="llSelect"></div>
           </div>
           <div class="ctrl">
@@ -616,15 +653,21 @@
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeAllDD(); });
     function makeDropdown(elId, groups, onPick) {
       const root = document.getElementById(elId), map = {};
-      groups.forEach(g => g.items.forEach(it => { map[it.v] = it.l; }));
+      groups.forEach(g => g.items.forEach(it => { map[it.v] = it; }));
       root.innerHTML = `<button type="button" class="dd-btn"><span></span>${DD_CHEV}</button><div class="dd-menu">` +
         groups.map(g => `<div class="dd-grp">${esc(g.label)}</div>` +
-          g.items.map(it => `<button type="button" class="dd-opt" data-v="${esc(it.v)}">${esc(it.l)}</button>`).join("")
+          g.items.map(it => `<button type="button" class="dd-opt" data-v="${esc(it.v)}"><span>${esc(it.l)}</span>${it.fn ? `<span class="dd-fn">${esc(it.fn)}</span>` : ""}</button>`).join("")
         ).join("") + `</div>`;
       const btn = root.querySelector(".dd-btn"), txt = btn.querySelector("span"), menu = root.querySelector(".dd-menu");
       btn.onclick = e => { e.stopPropagation(); const was = root.classList.contains("open"); closeAllDD(); if (!was) { root.classList.add("open"); const act = menu.querySelector(".act"); if (act) act.scrollIntoView({ block:"nearest" }); } };
       menu.querySelectorAll(".dd-opt").forEach(opt => { opt.onclick = () => { closeAllDD(); btn.blur(); onPick(opt.dataset.v); }; });
-      return { set(val) { txt.textContent = map[val] || ""; menu.querySelectorAll(".dd-opt").forEach(o => o.classList.toggle("act", o.dataset.v === val)); } };
+      return {
+        set(val) {
+          const it = map[val];
+          txt.innerHTML = it ? `${esc(it.l)}${it.fn ? `<span class="dd-btn-fn">${esc(it.fn)}</span>` : ""}` : "";
+          menu.querySelectorAll(".dd-opt").forEach(o => o.classList.toggle("act", o.dataset.v === val));
+        }
+      };
     }
     function renderCode(id, src) {
       document.getElementById(id).innerHTML = src.split("\n").map((l, i) => `<div class="cl" data-ln="${i+1}"><i>${i+1}</i><span>${esc(l)}</span></div>`).join("");
@@ -638,11 +681,11 @@
     /* ==================== 1. SEARCH ==================== */
     const SR_DATA = [
       {
-        id: "lin", label: "Linear Search (Tìm x = 42)", tag: "O(n)", arr: [24, 15, 68, 42, 91, 37, 55], target: 42,
+        id: "lin", label: "Tìm tuyến tính · linearSearch", tag: "O(n)", arr: [24, 15, 68, 42, 91, 37, 55], target: 42,
         code: `int linearSearch(int a[], int n, int x) {\n  for (int i = 0; i < n; i++) {\n    if (a[i] == x)\n      return i;\n  }\n  return -1;\n}`
       },
       {
-        id: "bin", label: "Binary Search (Tìm x = 55)", tag: "O(log n)", arr: [12, 24, 37, 42, 55, 68, 81, 94], target: 55,
+        id: "bin", label: "Tìm nhị phân · binarySearch", tag: "O(log n)", arr: [12, 24, 37, 42, 55, 68, 81, 94], target: 55,
         code: `int binarySearch(int a[], int n, int x) {\n  int left = 0, right = n - 1;\n  while (left <= right) {\n    int mid = (left + right) / 2;\n    if (a[mid] == x) return mid;\n    if (a[mid] < x) left = mid + 1;\n    else right = mid - 1;\n  }\n  return -1;\n}`
       }
     ];
@@ -712,23 +755,23 @@
     /* ==================== 2. SORT (4 CANONICAL SLIDE ALGORITHMS) ==================== */
     const S_DATA = [
       {
-        id:"int", label:"Interchange Sort", fix:"Giảm dần: dòng 5 → a[j] > a[i]", arr:[45, 22, 78, 16, 63, 31, 54],
+        id:"int", label:"Đổi chỗ trực tiếp · Interchange", fix:"Giảm dần: dòng 5 → a[j] > a[i]", arr:[45, 22, 78, 16, 63, 31, 54],
         code:`void interchangeSort(int a[], int n) {\n  int i, j;\n  for (i = 0; i < n - 1; i++)\n    for (j = i + 1; j < n; j++)\n      if (a[j] < a[i])\n        swap(a[i], a[j]);\n}`
       },
       {
-        id:"sel", label:"Selection Sort", fix:"Giảm dần: dòng 5 → a[j] > a[min]", arr:[45, 22, 78, 16, 63, 31, 54],
+        id:"sel", label:"Sắp xếp chọn · Selection", fix:"Giảm dần: dòng 5 → a[j] > a[min]", arr:[45, 22, 78, 16, 63, 31, 54],
         code:`void selectionSort(int a[], int n) {\n  for (int i = 0; i < n - 1; i++) {\n    int min = i;\n    for (int j = i + 1; j < n; j++)\n      if (a[j] < a[min])\n        min = j;\n    if (min != i)\n      swap(a[min], a[i]);\n  }\n}`
       },
       {
-        id:"ins", label:"Insertion Sort", fix:"Giảm dần: dòng 4 → a[pos - 1] < x", arr:[45, 22, 78, 16, 63, 31, 54],
+        id:"ins", label:"Sắp xếp chèn · Insertion", fix:"Giảm dần: dòng 4 → a[pos - 1] < x", arr:[45, 22, 78, 16, 63, 31, 54],
         code:`void insertionSort(int a[], int n) {\n  for (int i = 1; i < n; i++) {\n    int x = a[i], pos;\n    for (pos = i; pos > 0 && a[pos - 1] > x; pos--)\n      a[pos] = a[pos - 1];\n    a[pos] = x;\n  }\n}`
       },
       {
-        id:"bub", label:"Bubble Sort", fix:"Giảm dần: dòng 5 → a[j] > a[j - 1]", arr:[45, 22, 78, 16, 63, 31, 54],
+        id:"bub", label:"Sắp xếp nổi bọt · Bubble", fix:"Giảm dần: dòng 5 → a[j] > a[j - 1]", arr:[45, 22, 78, 16, 63, 31, 54],
         code:`void BubbleSort(int a[], int n) {\n  int i, j;\n  for (i = 0; i < n - 1; i++)\n    for (j = n - 1; j > i; j--)\n      if (a[j] < a[j - 1])\n        swap(a[j], a[j - 1]);\n}`
       }
     ];
-    let sCur = S_DATA[0], sSteps = [], sIdx = 0, barEls = {};
+    let sCur = S_DATA[0], sSteps = [], sPass = [], sIdx = 0, barEls = {};
     document.getElementById("sortPills").innerHTML = S_DATA.map(d => `<button class="btn s-p" data-id="${d.id}" onclick="loadSort('${d.id}')">${d.label}</button>`).join("");
 
     window.loadSort = id => {
@@ -738,7 +781,9 @@
       const a = sCur.arr.map((v, uid) => ({ v, uid })), n = a.length;
       const snap = () => a.map(o => ({ ...o }));
       sSteps = [{ a:snap(), cmp:[], swp:[], piv:[], srt:[], ln:[], m:"Mảng mẫu ban đầu — bấm ▶ để chạy từng dòng" }];
+      sPass = [{ l:"Ban đầu", a:a.map(o=>o.v), r:0 }];
       const P = (ln, m, o={}) => sSteps.push({ a:snap(), cmp:o.cmp||[], swp:o.swp||[], piv:o.piv||[], srt:o.srt||[], ln:ln?[ln]:[], m });
+      const R = l => sPass.push({ l, a:a.map(o=>o.v), r: sSteps.length - 1 });
 
       if (sCur.id === "int") {
         for (let i = 0; i < n - 1; i++) {
@@ -749,7 +794,7 @@
             P(5, `Kiểm tra a[${j}] (${a[j].v}) nhỏ hơn (<) a[${i}] (${a[i].v}) → ${c ? "Đúng" : "Sai"}`, { cmp:[i,j] });
             if (c) { [a[i], a[j]] = [a[j], a[i]]; P(6, `Hoán vị (swap) a[${i}] và a[${j}]: ${a[i].v} ↔ ${a[j].v}`, { swp:[i,j] }); }
           }
-          P(4, `Hết vòng trong của i = ${i}`, { piv:[i] });
+          P(4, `Hết vòng trong của i = ${i}`, { piv:[i] }); R(`B${i+1}`);
         }
         P(3, `i (${n-1}) nhỏ hơn (<) n - 1 → Sai → kết thúc`);
       } else if (sCur.id === "sel") {
@@ -764,6 +809,7 @@
           }
           P(7, `Kiểm tra min (${min}) khác (!=) i (${i}) → ${min !== i ? "Đúng" : "Sai"}`, { piv:[min], cmp:[i] });
           if (min !== i) { [a[i], a[min]] = [a[min], a[i]]; P(8, `Hoán vị (swap) a[${min}] và a[${i}]: ${a[i].v} ↔ ${a[min].v}`, { swp:[i,min] }); }
+          R(`B${i+1}`);
         }
         P(2, `i (${n-1}) nhỏ hơn (<) n - 1 → Sai → kết thúc`);
       } else if (sCur.id === "ins") {
@@ -778,7 +824,7 @@
             P(5, `Dời a[${pos}] gán (=) a[${pos-1}] (${a[pos].v}), rồi giảm pos (pos--)`, { swp:[pos], piv:[pos-1] });
             pos--;
           }
-          P(6, `Đặt x (${x.v}) vào a[${pos}] (=)`, { piv:[pos] });
+          P(6, `Đặt x (${x.v}) vào a[${pos}] (=)`, { piv:[pos] }); R(`B${i}`);
         }
         P(2, `i (${n}) nhỏ hơn (<) n → Sai → kết thúc`);
       } else {
@@ -790,7 +836,7 @@
             P(5, `Kiểm tra a[${j}] (${a[j].v}) nhỏ hơn (<) a[${j-1}] (${a[j-1].v}) → ${c ? "Đúng" : "Sai"}`, { cmp:[j-1,j] });
             if (c) { [a[j-1], a[j]] = [a[j], a[j-1]]; P(6, `Hoán vị (swap) cặp kề ${a[j-1].v} ↔ ${a[j].v}`, { swp:[j-1,j] }); }
           }
-          P(4, `j (${i}) lớn hơn (>) i (${i}) → Sai → kết thúc lượt ${i+1}`);
+          P(4, `j (${i}) lớn hơn (>) i (${i}) → Sai → kết thúc lượt ${i+1}`); R(`B${i+1}`);
         }
         P(3, `i (${n-1}) nhỏ hơn (<) n - 1 → Sai → kết thúc`);
       }
@@ -807,6 +853,7 @@
       sIdx = 0; drawSort();
     };
     window.sStep = d => { stop(); sIdx = Math.max(0, Math.min(sSteps.length - 1, sIdx + d)); drawSort(); };
+    window.sJump = i => { stop(); sIdx = i; drawSort(); };
     window.sPlay = () => {
       if (playingKind === "sort") { stop(); return; }
       if (sIdx >= sSteps.length - 1) sIdx = 0;
@@ -831,6 +878,10 @@
       document.getElementById("sortMeta").textContent = `${sIdx}/${sSteps.length - 1}`;
       document.getElementById("sortFix").textContent = sCur.fix;
       highlightCode("sortCode", s.ln);
+      let cp = 0; sPass.forEach((p, i) => { if (sIdx >= p.r) cp = i; });
+      document.getElementById("sortTable").innerHTML = `<table class="pass-table"><tbody>${sPass.map((p, i) =>
+        `<tr class="ck ${i===cp?'cur':''}" onclick="sJump(${p.r})"><td style="white-space:nowrap;">${p.l}</td><td style="white-space:nowrap;">${p.a.join(" ")}</td></tr>`
+      ).join("")}</tbody></table>`;
     }
 
     /* ==================== 3. BST & AVL CANONICAL ==================== */
@@ -1295,12 +1346,89 @@
           P(2, `p bằng (==) NULL → Danh sách đã sắp tăng dần ✓`, -1, -1, [], [0,1,2,3]);
           return S;
         })()
+      },
+
+      // === 6. KHAI BÁO & HÀM PHỤ TRỢ (7 MẪU) ===
+      {
+        grp: "6. Khai báo & Hàm phụ trợ (7 mẫu)", id:"classDecl", label:"class Node/List — Khai báo lớp & hàm khởi tạo",
+        code:`class Node {\n  friend class List;\n  int data;\n  Node* pNext;\n};\nclass List {\n  Node* pHead;\n  Node* pTail;\npublic:\n  List() { pHead = NULL; pTail = NULL; }\n  void display();\n};`,
+        steps:[
+          { l1:[], t1:{}, ln:[2], m:"Thêm friend class List; để lớp List đọc được vùng dữ liệu mặc định private của Node" },
+          { l1:[], t1:{}, ln:[7], m:"Lớp List giữ hai con trỏ quản lý đầu (pHead) và cuối (pTail)" },
+          { l1:[], t1:{}, ln:[10], m:"Hàm khởi tạo List(): gán (=) cả pHead và pTail bằng NULL (danh sách rỗng ban đầu) ✓" }
+        ]
+      },
+      {
+        grp: "6. Khai báo & Hàm phụ trợ (7 mẫu)", id:"condIf", label:"if (...) — Viết điều kiện theo lời đề",
+        code:`// lớn hơn, nhiều hơn, quá       →  >\n// từ ... trở lên                →  >=\n// nhỏ hơn, ít hơn, dưới         →  <\n// không quá, từ ... trở xuống   →  <=\n// bằng, đã hết (bằng 0)         →  ==\n// cả hai điều kiện đều đúng     →  &&\nif (p->iDiem >= 5 && p->iSoLanTre <= 3) {\n  cout << p->sTen << endl;\n}`,
+        steps:[
+          { l1:["An(8đ · trễ 1)","Binh(4đ · trễ 0)","Chi(6đ · trễ 4)"], t1:{0:"p"}, hi:[0], ln:[7], m:"Xét An: điểm (8) lớn hơn hoặc bằng (>=) 5 và (&&) trễ (1) nhỏ hơn hoặc bằng (<=) 3 → Đúng!" },
+          { l1:["An(8đ · trễ 1)","Binh(4đ · trễ 0)","Chi(6đ · trễ 4)"], t1:{0:"p"}, hi:[0], out:["An"], ln:[8], m:"Đủ cả 2 điều kiện → xuất (cout) tên An ✓" },
+          { l1:["An(8đ · trễ 1)","Binh(4đ · trễ 0)","Chi(6đ · trễ 4)"], t1:{1:"p"}, hi:[0], w:[1], out:["An"], ln:[7], m:"Xét Binh: điểm (4) lớn hơn hoặc bằng (>=) 5 → Sai → bỏ qua" },
+          { l1:["An(8đ · trễ 1)","Binh(4đ · trễ 0)","Chi(6đ · trễ 4)"], t1:{2:"p"}, hi:[0], w:[2], out:["An"], ln:[7], m:"Xét Chi: điểm ≥ 5 nhưng trễ (4) nhỏ hơn hoặc bằng (<=) 3 → Sai → bỏ qua ✓" }
+        ]
+      },
+      {
+        grp: "6. Khai báo & Hàm phụ trợ (7 mẫu)", id:"newMulti", label:"new Node — Tạo node có nhiều thông tin",
+        code:`Sach* pAdd = new Sach;\npAdd->sMaSach = sMaSach;\npAdd->sTenSach = sTenSach;\npAdd->iSoTrang = iSoTrang;\npAdd->iSoLanMuon = 0; // giá trị ban đầu\npAdd->pNext = NULL;   // bắt buộc gán NULL`,
+        steps:[
+          { l1:["S01 CTDL"], t1:{0:"pTail"}, ln:[1], m:"Cấp phát (new) một nút Sach mới trong bộ nhớ" },
+          { l1:["S01 CTDL"], t1:{0:"pTail"}, ln:[2], m:`Gán (=) từng thuộc tính từ tham số: sMaSach = "S02"` },
+          { l1:["S01 CTDL"], t1:{0:"pTail"}, ln:[3], m:`Gán (=) sTenSach = "OOP"` },
+          { l1:["S01 CTDL"], t1:{0:"pTail"}, ln:[4], m:`Gán (=) iSoTrang = 240` },
+          { l1:["S01 CTDL"], t1:{0:"pTail"}, ln:[5], m:`Thuộc tính không có trong tham số: gán (=) iSoLanMuon ban đầu là 0` },
+          { l1:["S01 CTDL","S02 OOP(0)"], t1:{1:"pAdd"}, hi:[1], ln:[6], m:`Bắt buộc gán (=) pAdd->pNext bằng NULL trước khi nối vào danh sách ✓` }
+        ]
+      },
+      {
+        grp: "6. Khai báo & Hàm phụ trợ (7 mẫu)", id:"dateCmp", label:"Date::somHon — So sánh & xuất ngày",
+        code:`bool Date::somHon(Date b) {\n  if (y != b.y)\n    return y < b.y;\n  if (m != b.m)\n    return m < b.m;\n  return d < b.d;\n}\nvoid Date::xuat() {\n  cout << d << "/" << m << "/" << y;\n}`,
+        steps:[
+          { l1:["20/11/2026","5/1/2027"], t1:{0:"this",1:"b"}, hi:[0], ln:[2], m:"So 20/11/2026 với 5/1/2027: kiểm tra năm (2026) khác (!=) 2027 → Đúng!" },
+          { l1:["20/11/2026","5/1/2027"], t1:{0:"this",1:"b"}, hi:[0], ln:[3], m:"Trả về (return) 2026 nhỏ hơn (<) 2027 → Đúng (true)" },
+          { l1:["5/1/2027","20/11/2027"], t1:{0:"this",1:"b"}, hi:[0], ln:[4], m:"So 5/1/2027 với 20/11/2027: cùng năm → kiểm tra tháng (1) khác (!=) 11 → Đúng!" },
+          { l1:["5/1/2027","20/11/2027"], t1:{0:"this",1:"b"}, hi:[0], ln:[5], m:"Trả về (return) 1 nhỏ hơn (<) 11 → Đúng (true)" },
+          { l1:["20/11/2026","5/11/2026"], t1:{0:"this",1:"b"}, w:[0], ln:[6], m:"Cùng năm và cùng tháng → so ngày: 20 nhỏ hơn (<) 5 → Sai (false)" },
+          { l1:["20/11/2026"], t1:{0:"this"}, hi:[0], out:["20/11/2026"], ln:[9], m:"Hàm xuat(): in định dạng ngày/tháng/năm ✓" }
+        ]
+      },
+      {
+        grp: "6. Khai báo & Hàm phụ trợ (7 mẫu)", id:"twoKey", label:"dungTruoc — So sánh theo hai tiêu chí",
+        code:`bool Node::dungTruoc(Node b) {\n  if (data1 != b.data1)\n    return data1 < b.data1;\n  return data2 < b.data2;\n}`,
+        steps:[
+          { l1:["(3, 5)","(4, 1)"], t1:{0:"this",1:"b"}, hi:[0], ln:[2], m:"So (3, 5) với (4, 1): tiêu chí 1 (3) khác (!=) 4 → Đúng!" },
+          { l1:["(3, 5)","(4, 1)"], t1:{0:"this",1:"b"}, hi:[0], ln:[3], m:"Trả về (return) 3 nhỏ hơn (<) 4 → Đúng (không cần xét tiêu chí 2)" },
+          { l1:["(3, 5)","(3, 7)"], t1:{0:"this",1:"b"}, hi:[0], ln:[2], m:"So (3, 5) với (3, 7): tiêu chí 1 (3) khác (!=) 3 → Sai (bằng nhau!)" },
+          { l1:["(3, 5)","(3, 7)"], t1:{0:"this",1:"b"}, hi:[0], ln:[4], m:"Xét tiếp tiêu chí 2: trả về (return) 5 nhỏ hơn (<) 7 → Đúng ✓" }
+        ]
+      },
+      {
+        grp: "6. Khai báo & Hàm phụ trợ (7 mẫu)", id:"doiCho", label:"doiCho(p, q) — Hoán vị dữ liệu hai node",
+        code:`void List::doiCho(Node* p, Node* q) {\n  swap(p->sTen, q->sTen);\n  swap(p->iDiem, q->iDiem);\n  // Hoán vị mọi thành phần dữ liệu, TRỪ pNext!\n}`,
+        steps:[
+          { l1:["An(40)","Binh(15)","Chi(4)","Dung(7)"], t1:{0:"p",2:"q"}, w:[0,2], ln:[1], m:"Cần đổi chỗ nút p (An: 40) và nút q (Chi: 4) mà không đứt liên kết" },
+          { l1:["Chi(40)","Binh(15)","An(4)","Dung(7)"], t1:{0:"p",2:"q"}, w:[0,2], ln:[2], m:"Hoán vị (swap) thuộc tính thứ nhất: sTen của p và q" },
+          { l1:["Chi(4)","Binh(15)","An(40)","Dung(7)"], t1:{0:"p",2:"q"}, hi:[0,2], ln:[3], m:"Hoán vị (swap) thuộc tính thứ hai: iDiem của p và q" },
+          { l1:["Chi(4)","Binh(15)","An(40)","Dung(7)"], t1:{0:"p",2:"q"}, hi:[0,2], ln:[4], m:"Giữ nguyên pNext của cả p và q → cấu trúc liên kết không bị đứt ✓" }
+        ]
+      },
+      {
+        grp: "6. Khai báo & Hàm phụ trợ (7 mẫu)", id:"hasList", label:"class HoaDon — Lớp có thành phần là danh sách",
+        code:`class HoaDon {\n  string sMaHD, sTenKhach;\n  ListMon dsMon; // thành phần là 1 DSLK\npublic:\n  void goiMon(Mon m) { dsMon.themMon(m); }\n  long tinhTien()    { return dsMon.tinhTong(); }\n};`,
+        steps:[
+          { l1:["Pho(45k)","Tra(15k)"], t1:{0:"dsMon.pHead",1:"dsMon.pTail"}, ln:[3], m:"HoaDon chứa đối tượng dsMon kiểu ListMon — không duyệt trực tiếp từ HoaDon" },
+          { l1:["Pho(45k)","Tra(15k)","Banh(20k)"], t1:{2:"pAdd/pTail"}, hi:[2], ln:[5], m:"HoaDon::goiMon(Banh) gọi ủy quyền dsMon.themMon(Banh) (theo mẫu addTail)" },
+          { l1:["Pho(45k)","Tra(15k)","Banh(20k)"], hi:[0,1,2], out:["80k"], ln:[6], m:"HoaDon::tinhTien() gọi ủy quyền dsMon.tinhTong() → trả về 80k ✓" }
+        ]
       }
     ];
     let lCur = LL_TPL[0], lIdx = 0;
     const groups = [...new Set(LL_TPL.map(d => d.grp))];
     const llSel = makeDropdown("llSelect", groups.map(g => ({
-      label: g, items: LL_TPL.filter(d=>d.grp===g).map(d=>({v:d.id, l:d.label}))
+      label: g, items: LL_TPL.filter(d=>d.grp===g).map(d => {
+        const [fn, name] = d.label.split(" — ");
+        return { v: d.id, l: name || d.label, fn: name ? fn : "" };
+      })
     })), v => loadLL(v));
     window.loadLL = id => {
       stop(); lCur = LL_TPL.find(x => x.id === id) || LL_TPL[0]; lIdx = 0;
